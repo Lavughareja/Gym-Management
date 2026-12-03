@@ -713,6 +713,8 @@ export function useMemberDashboard() {
   }];
   const downloadDietPDF = () => {
     const element = document.getElementById('diet-plan-container');
+    // Render with light theme tokens so the PDF is readable even in dark mode
+    element?.classList.add("pdf-export");
     if (!element) return;
     const loadHtml2Pdf = () => new Promise(resolve => {
       if ((window as any).html2pdf) return resolve((window as any).html2pdf);
@@ -739,7 +741,7 @@ export function useMemberDashboard() {
           orientation: 'portrait'
         }
       };
-      html2pdf().set(opt).from(element).save();
+      html2pdf().set(opt).from(element).save().then(() => element?.classList.remove("pdf-export"), () => element?.classList.remove("pdf-export"));
     });
   };
 

@@ -81,7 +81,7 @@ const SuperAdminLayout: React.FC<SuperAdminLayoutProps> = ({ children }) => {
                   activeTab === item.id
                     ? "3px solid var(--primary)"
                     : "3px solid transparent",
-                color: activeTab === item.id ? "var(--primary)" : "#475569",
+                color: activeTab === item.id ? "var(--primary)" : "var(--text-secondary)",
               }}
               onClick={() => navigate(`${ROUTES.superAdmin}/${item.id}`)}
             >
@@ -135,15 +135,15 @@ const styles: Record<string, React.CSSProperties> = {
     display: "flex",
     height: "100vh",
     overflow: "hidden",
-    background: "#f8fafc",
+    background: "var(--bg-soft)",
     fontFamily: "'Inter', 'Outfit', sans-serif",
-    color: "#0f172a",
+    color: "var(--text-primary)",
   },
   sidebar: {
     display: "flex",
     flexDirection: "column",
-    background: "#ffffff",
-    borderRight: "1px solid #e2e8f0",
+    background: "var(--bg-card)",
+    borderRight: "1px solid var(--border-color)",
     transition: "width 0.25s ease",
     overflow: "hidden",
     flexShrink: 0,
@@ -155,7 +155,7 @@ const styles: Record<string, React.CSSProperties> = {
     gap: 12,
     padding: "0 24px",
     height: "72px",
-    borderBottom: "1px solid #e2e8f0",
+    borderBottom: "1px solid var(--border-color)",
     flexShrink: 0,
   },
   logoIcon: {
@@ -166,7 +166,7 @@ const styles: Record<string, React.CSSProperties> = {
   logoText: {
     fontSize: 18,
     fontWeight: 800,
-    color: "#0f172a",
+    color: "var(--text-primary)",
     whiteSpace: "nowrap",
     letterSpacing: "-0.02em",
   },
@@ -197,7 +197,7 @@ const styles: Record<string, React.CSSProperties> = {
   navLabel: {},
   sidebarBottom: {
     padding: "12px 10px",
-    borderTop: "1px solid #e2e8f0",
+    borderTop: "1px solid var(--border-color)",
     display: "flex",
     flexDirection: "column",
     gap: 6,
@@ -205,7 +205,7 @@ const styles: Record<string, React.CSSProperties> = {
   collapseBtn: {
     background: "transparent",
     border: "none",
-    color: "#64748b",
+    color: "var(--text-secondary)",
     cursor: "pointer",
     padding: "8px",
     borderRadius: 8,
@@ -218,8 +218,8 @@ const styles: Record<string, React.CSSProperties> = {
     display: "flex",
     alignItems: "center",
     gap: 8,
-    background: "#fef2f2",
-    border: "1px solid #fecaca",
+    background: "color-mix(in srgb, #ef4444 8%, transparent)",
+    border: "1px solid color-mix(in srgb, #ef4444 28%, transparent)",
     borderRadius: 10,
     color: "#ef4444",
     fontSize: 13,
@@ -243,8 +243,8 @@ const styles: Record<string, React.CSSProperties> = {
     justifyContent: "space-between",
     padding: "0 28px",
     height: "72px",
-    background: "#ffffff",
-    borderBottom: "1px solid #e2e8f0",
+    background: "var(--bg-card)",
+    borderBottom: "1px solid var(--border-color)",
     flexShrink: 0,
   },
   topbarLeft: {
@@ -255,7 +255,7 @@ const styles: Record<string, React.CSSProperties> = {
   pageTitle: {
     fontSize: 17,
     fontWeight: 700,
-    color: "#0f172a",
+    color: "var(--text-primary)",
     letterSpacing: "-0.01em",
     display: "flex",
     alignItems: "center",
@@ -265,7 +265,7 @@ const styles: Record<string, React.CSSProperties> = {
     fontSize: 10,
     fontWeight: 700,
     letterSpacing: "0.08em",
-    background: "#e0e7ff",
+    background: "color-mix(in srgb, #6366f1 14%, transparent)",
     color: "#4f46e5",
     padding: "4px 8px",
     borderRadius: 6,
@@ -295,7 +295,7 @@ const styles: Record<string, React.CSSProperties> = {
   avatarName: {
     fontSize: 13,
     fontWeight: 600,
-    color: "#475569",
+    color: "var(--text-secondary)",
   },
   content: {
     flex: 1,

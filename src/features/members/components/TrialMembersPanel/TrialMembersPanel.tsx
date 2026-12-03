@@ -93,9 +93,9 @@ export default function TrialMembersPanel() {
   const filteredTrials = trials.filter(t => t.name.toLowerCase().includes(search.toLowerCase()) || t.phoneNumber.includes(search));
 
   const getStatusBadge = (status: string) => {
-    if (status === 'active') return <span className="py-1 px-2 [background:#dcfce7] text-[#166534] rounded-[20px] text-[12px] font-semibold">Active</span>;
-    if (status === 'expired') return <span className="py-1 px-2 [background:#fee2e2] text-[#991b1b] rounded-[20px] text-[12px] font-semibold">Expired</span>;
-    if (status === 'converted') return <span className="py-1 px-2 [background:#e0e7ff] text-[#3730a3] rounded-[20px] text-[12px] font-semibold">Converted</span>;
+    if (status === 'active') return <span className="py-1 px-2 [background:color-mix(in_srgb,#22c55e_14%,transparent)] text-[#166534] rounded-[20px] text-[12px] font-semibold">Active</span>;
+    if (status === 'expired') return <span className="py-1 px-2 [background:color-mix(in_srgb,#ef4444_14%,transparent)] text-[#991b1b] rounded-[20px] text-[12px] font-semibold">Expired</span>;
+    if (status === 'converted') return <span className="py-1 px-2 [background:color-mix(in_srgb,#6366f1_14%,transparent)] text-[#3730a3] rounded-[20px] text-[12px] font-semibold">Converted</span>;
     return null;
   };
 
@@ -103,8 +103,8 @@ export default function TrialMembersPanel() {
     <div className="py-7 px-8 min-h-full [font-family:inherit] flex flex-col gap-6">
       <div className="flex justify-between items-center flex-wrap gap-4 mb-1">
         <div>
-          <h2 className="text-[26px] font-extrabold text-[#0f172a] mt-0 mr-0 mb-1 ml-0 tracking-[-0.4px]">Trial Members</h2>
-          <p className="text-[13px] text-[#64748b] m-0 font-medium">Track members on temporary trials</p>
+          <h2 className="text-[26px] font-extrabold text-[color:var(--text-primary)] mt-0 mr-0 mb-1 ml-0 tracking-[-0.4px]">Trial Members</h2>
+          <p className="text-[13px] text-[color:var(--text-secondary)] m-0 font-medium">Track members on temporary trials</p>
         </div>
         <button className="py-2.25 px-5 [background:#4f46e5] [border:none] text-[#fff] rounded-[10px] text-[13px] font-bold cursor-pointer flex items-center gap-2 [box-shadow:0_4px_14px_rgba(79,70,229,0.3)]" 
           onClick={() => setShowAddModal(true)}

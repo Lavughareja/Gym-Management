@@ -320,7 +320,7 @@ const WorkoutLibraryPage: React.FC = () => {
                         onError={(e) => { (e.target as HTMLImageElement).style.display = "none"; }}
                       />
                       <div className="absolute inset-0 flex items-center justify-center">
-                        <div className="w-[48px] h-[48px] [background:#fff] rounded-[50%] flex items-center justify-center [box-shadow:0_4px_12px_rgba(0,0,0,0.15)]">
+                        <div className="w-[48px] h-[48px] [background:var(--bg-card)] rounded-[50%] flex items-center justify-center [box-shadow:0_4px_12px_rgba(0,0,0,0.15)]">
                           <Play size={24} fill="currentColor" className="text-primary" style={{ marginLeft: 3 }} />
                         </div>
                       </div>
@@ -448,7 +448,7 @@ const WorkoutLibraryPage: React.FC = () => {
                     <Clock size={12} /> {fmtDuration(playingVideo.durationSecs)}
                   </span>
                 )}
-                <span className="text-[12px] font-semibold py-1 px-3 rounded-[20px]" style={{ background: DIFF_STYLE[playingVideo.difficulty]?.bg || "#f1f5f9", color: DIFF_STYLE[playingVideo.difficulty]?.text || "#475569" }}>
+                <span className="text-[12px] font-semibold py-1 px-3 rounded-[20px]" style={{ background: DIFF_STYLE[playingVideo.difficulty]?.bg || "var(--bg-subtle)", color: DIFF_STYLE[playingVideo.difficulty]?.text || "var(--text-secondary)" }}>
                   {playingVideo.difficulty}
                 </span>
               </div>

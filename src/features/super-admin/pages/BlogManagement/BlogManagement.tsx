@@ -137,9 +137,9 @@ const BlogManagement: React.FC = () => {
         <div className="center"><Loader size={32} className="text-primary" style={{ animation: "spin 1s linear infinite" }} /></div>
       ) : blogs.length === 0 ? (
         <div className="empty">
-          <Globe size={48} color="#cbd5e1" />
-          <h3 className="mt-3 mr-0 mb-1 ml-0 text-[#64748b]">No Blogs Yet</h3>
-          <p className="text-[#94a3b8] text-[14px]">Create your first blog post to get started.</p>
+          <Globe size={48} className="text-[color:var(--text-muted)]" />
+          <h3 className="mt-3 mr-0 mb-1 ml-0 text-[color:var(--text-secondary)]">No Blogs Yet</h3>
+          <p className="text-[color:var(--text-muted)] text-[14px]">Create your first blog post to get started.</p>
           <button className="add-btn" onClick={openAdd}><Plus size={16} /> Create Blog</button>
         </div>
       ) : (
@@ -157,17 +157,17 @@ const BlogManagement: React.FC = () => {
               <div className="p-5 flex flex-col gap-3 flex-1">
                 <div className="flex justify-between items-start gap-3">
                   <div className="card-title">{b.title}</div>
-                  <span className="status-badge shrink-0" style={{ background: b.isPublished ? "#dcfce7" : "#f1f5f9", color: b.isPublished ? "#16a34a" : "#64748b" }}>
+                  <span className="status-badge shrink-0" style={{ background: b.isPublished ? "color-mix(in srgb, #22c55e 14%, transparent)" : "var(--bg-subtle)", color: b.isPublished ? "#16a34a" : "var(--text-secondary)" }}>
                     {b.isPublished ? <><Eye size={10} /> Published</> : <><EyeOff size={10} /> Draft</>}
                   </span>
                 </div>
                 
-                <div className="text-[13px] text-[#64748b] flex items-center gap-3">
+                <div className="text-[13px] text-[color:var(--text-secondary)] flex items-center gap-3">
                   <span className="flex items-center gap-1"><Clock size={12} /> {formatDate(b.createdAt)}</span>
                   <span className="flex items-center gap-1"><User size={12} /> {b.author}</span>
                 </div>
 
-                <div className="text-[12px] text-[#94a3b8] [font-family:monospace] [background:#f8fafc] py-1 px-2 rounded-sm w-fit">
+                <div className="text-[12px] text-[color:var(--text-muted)] [font-family:monospace] [background:var(--bg-soft)] py-1 px-2 rounded-sm w-fit">
                   /{b.slug}
                 </div>
 
@@ -211,7 +211,7 @@ const BlogManagement: React.FC = () => {
               <div className="form-group">
                 <label className="label">Cover Image (Optional)</label>
                 <div className="flex gap-2.5 items-center">
-                  <input className="flex-1 py-2 px-3 [border:1px_dashed_#cbd5e1] rounded-[10px] [background:#f8fafc] cursor-pointer text-[#64748b]" 
+                  <input className="flex-1 py-2 px-3 [border:1px_dashed_var(--border-strong)] rounded-[10px] [background:var(--bg-soft)] cursor-pointer text-[color:var(--text-secondary)]" 
                     type="file" 
                     accept="image/*"
                     onChange={async (e) => {
@@ -233,7 +233,7 @@ const BlogManagement: React.FC = () => {
                 </div>
                 {form.imageUrl && (
                   <div className="mt-2 flex items-center gap-3">
-                    <img className="h-[60px] w-[100px] rounded-lg object-cover [border:1px_solid_#e2e8f0]" src={form.imageUrl} alt="Cover" />
+                    <img className="h-[60px] w-[100px] rounded-lg object-cover [border:1px_solid_var(--border-color)]" src={form.imageUrl} alt="Cover" />
                     <button className="icon-btn" onClick={() => setForm({ ...form, imageUrl: "" })} title="Remove Image">
                       <X size={14} /> Remove
                     </button>

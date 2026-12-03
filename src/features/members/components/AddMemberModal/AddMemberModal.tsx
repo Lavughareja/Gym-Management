@@ -12,11 +12,11 @@ interface Props {
 const inputStyle: React.CSSProperties = {
   width: '100%',
   padding: '12px 16px',
-  border: '1.5px solid #e2e8f0',
+  border: '1.5px solid var(--border-color)',
   borderRadius: 10,
   fontSize: 15,
-  color: '#1e293b',
-  background: '#fff',
+  color: 'var(--text-primary)',
+  background: 'var(--bg-card)',
   outline: 'none',
   fontFamily: 'inherit',
   boxSizing: 'border-box',
@@ -26,7 +26,7 @@ const labelStyle: React.CSSProperties = {
   display: 'block',
   fontSize: 14,
   fontWeight: 700,
-  color: '#1e293b',
+  color: 'var(--text-primary)',
   marginBottom: 8,
 };
 
@@ -129,11 +129,11 @@ export const AddMemberModal: React.FC<Props> = ({ onClose, onSave }) => {
 
   return (
     <div className="fixed inset-0 [background:rgba(0,0,0,0.45)] z-1000 flex items-center justify-center p-4">
-      <div className="[background:#fff] rounded-[18px] w-full max-w-[520px] max-h-[90vh] flex flex-col overflow-hidden [box-shadow:0_8px_40px_rgba(0,0,0,0.18)]">
+      <div className="[background:var(--bg-card)] rounded-[18px] w-full max-w-[520px] max-h-[90vh] flex flex-col overflow-hidden [box-shadow:0_8px_40px_rgba(0,0,0,0.18)]">
         {/* Header */}
         <div className="pt-6 pr-7 pb-0 pl-7 flex items-center justify-between">
-          <h2 className="text-[20px] font-extrabold text-[#0f172a] m-0">Add New Member</h2>
-          <button className="[background:none] [border:none] cursor-pointer text-[#94a3b8] p-1 flex items-center"
+          <h2 className="text-[20px] font-extrabold text-[color:var(--text-primary)] m-0">Add New Member</h2>
+          <button className="[background:none] [border:none] cursor-pointer text-[color:var(--text-muted)] p-1 flex items-center"
             onClick={onClose}
           >
             <X size={22} />
@@ -261,7 +261,7 @@ export const AddMemberModal: React.FC<Props> = ({ onClose, onSave }) => {
           <div className="mb-4.5">
             <label style={labelStyle}>End Date (Auto Calculated)</label>
             <input
-              style={{ ...inputStyle, background: '#f0fdf4', border: '1.5px solid #bbf7d0', color: '#15803d', fontWeight: 700, cursor: 'not-allowed' }}
+              style={{ ...inputStyle, background: 'color-mix(in srgb, #22c55e 8%, transparent)', border: '1.5px solid color-mix(in srgb, #22c55e 28%, transparent)', color: '#15803d', fontWeight: 700, cursor: 'not-allowed' }}
               type={endDate ? "date" : "text"}
               placeholder="Select a plan to see end date"
               value={endDate || ''}
@@ -314,7 +314,7 @@ export const AddMemberModal: React.FC<Props> = ({ onClose, onSave }) => {
 
           {/* Created Result */}
           {createdResult && (
-            <div className="mt-3.5 py-3 px-3.5 [background:#f0fdf4] [border:1px_solid_#bbf7d0] rounded-[10px] text-[#166534] text-[13px]">
+            <div className="mt-3.5 py-3 px-3.5 [background:color-mix(in_srgb,#22c55e_8%,transparent)] [border:1px_solid_color-mix(in_srgb,#22c55e_28%,transparent)] rounded-[10px] text-[#166534] text-[13px]">
               <div className="flex items-center gap-1.5 font-bold mb-1">
                 <CheckCircle2 size={16} /> Member Created
               </div>
@@ -332,7 +332,7 @@ export const AddMemberModal: React.FC<Props> = ({ onClose, onSave }) => {
 
           {/* Error */}
           {error && (
-            <div className="mt-3 py-2.5 px-3.5 [background:#fef2f2] [border:1px_solid_#fecaca] rounded-lg text-[#dc2626] text-[13px] font-medium">
+            <div className="mt-3 py-2.5 px-3.5 [background:color-mix(in_srgb,#ef4444_8%,transparent)] [border:1px_solid_color-mix(in_srgb,#ef4444_28%,transparent)] rounded-lg text-[#dc2626] text-[13px] font-medium">
               {error}
             </div>
           )}
@@ -356,7 +356,7 @@ export const AddMemberModal: React.FC<Props> = ({ onClose, onSave }) => {
                 {loading && <Loader2 size={16} style={{ animation: 'spin 1s linear infinite' }} />}
                 {loading ? 'Adding...' : 'Add Member'}
               </button>
-              <button className="flex-1 py-3.25 px-0 [background:#fff] text-primary [border:1.5px_solid_var(--primary)] rounded-[10px] text-[15px] font-bold cursor-pointer"
+              <button className="flex-1 py-3.25 px-0 [background:var(--bg-card)] text-primary [border:1.5px_solid_var(--primary)] rounded-[10px] text-[15px] font-bold cursor-pointer"
                 onClick={onClose}
               >
                 Cancel

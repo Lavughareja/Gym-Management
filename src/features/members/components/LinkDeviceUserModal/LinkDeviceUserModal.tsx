@@ -68,18 +68,18 @@ export const LinkDeviceUserModal: React.FC<Props> = ({ member, onClose, onUpdate
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="[background:#fff] rounded-2xl w-full max-w-[440px] p-6 [box-shadow:0_12px_40px_rgba(0,0,0,0.2)]"
+      <div className="[background:var(--bg-card)] rounded-2xl w-full max-w-[440px] p-6 [box-shadow:0_12px_40px_rgba(0,0,0,0.2)]"
       >
         <div className="flex justify-between items-center mb-4">
           <div>
-            <h3 className="m-0 text-[18px] font-extrabold text-[#0f172a]">
+            <h3 className="m-0 text-[18px] font-extrabold text-[color:var(--text-primary)]">
               Link Machine User ID
             </h3>
-            <p className="mt-1 mr-0 mb-0 ml-0 text-[13px] text-[#64748b]">
+            <p className="mt-1 mr-0 mb-0 ml-0 text-[13px] text-[color:var(--text-secondary)]">
               {member?.fullName || member?.name}
             </p>
           </div>
-          <button className="[background:none] [border:none] cursor-pointer text-[#94a3b8] p-1"
+          <button className="[background:none] [border:none] cursor-pointer text-[color:var(--text-muted)] p-1"
             onClick={onClose}
           >
             <X size={20} />
@@ -88,7 +88,7 @@ export const LinkDeviceUserModal: React.FC<Props> = ({ member, onClose, onUpdate
 
         {result ? (
           <div>
-            <div className="p-3.5 rounded-[10px] [background:#f0fdf4] [border:1px_solid_#bbf7d0] text-[#166534] text-[13px] mb-4"
+            <div className="p-3.5 rounded-[10px] [background:color-mix(in_srgb,#22c55e_8%,transparent)] [border:1px_solid_color-mix(in_srgb,#22c55e_28%,transparent)] text-[#166534] text-[13px] mb-4"
             >
               <div className="font-bold mb-1">{result.message || "Machine User ID updated"}</div>
               <div>Device User ID: <strong>{result.member?.deviceUserId}</strong></div>
@@ -108,10 +108,10 @@ export const LinkDeviceUserModal: React.FC<Props> = ({ member, onClose, onUpdate
         ) : (
           <form className="flex flex-col gap-3.5" onSubmit={handleSubmit}>
             <div>
-              <label className="block text-[13px] font-bold text-[#1e293b] mb-1.5">
+              <label className="block text-[13px] font-bold text-[color:var(--text-primary)] mb-1.5">
                 Device User ID
               </label>
-              <input className="w-full py-2.5 px-3 [border:1.5px_solid_#e2e8f0] rounded-[10px] text-[14px] box-border"
+              <input className="w-full py-2.5 px-3 [border:1.5px_solid_var(--border-color)] rounded-[10px] text-[14px] box-border"
                 type="number"
                 min="1"
                 value={deviceUserId}
@@ -121,10 +121,10 @@ export const LinkDeviceUserModal: React.FC<Props> = ({ member, onClose, onUpdate
             </div>
 
             <div>
-              <label className="block text-[13px] font-bold text-[#1e293b] mb-1.5">
+              <label className="block text-[13px] font-bold text-[color:var(--text-primary)] mb-1.5">
                 Biometric Device (Optional)
               </label>
-              <select className="w-full py-2.5 px-3 [border:1.5px_solid_#e2e8f0] rounded-[10px] text-[14px] [background:#fff] box-border"
+              <select className="w-full py-2.5 px-3 [border:1.5px_solid_var(--border-color)] rounded-[10px] text-[14px] [background:var(--bg-card)] box-border"
                 value={biometricDeviceId}
                 onChange={(e) => setBiometricDeviceId(e.target.value)}
               >
@@ -137,7 +137,7 @@ export const LinkDeviceUserModal: React.FC<Props> = ({ member, onClose, onUpdate
               </select>
             </div>
 
-            <label className="flex items-center gap-2 text-[13px] text-[#334155] cursor-pointer">
+            <label className="flex items-center gap-2 text-[13px] text-[color:var(--text-secondary)] cursor-pointer">
               <input
                 type="checkbox"
                 checked={pushToDevice}
@@ -147,7 +147,7 @@ export const LinkDeviceUserModal: React.FC<Props> = ({ member, onClose, onUpdate
             </label>
 
             {error && (
-              <div className="py-2 px-3 [background:#fef2f2] [border:1px_solid_#fecaca] rounded-lg text-[#dc2626] text-[13px]">
+              <div className="py-2 px-3 [background:color-mix(in_srgb,#ef4444_8%,transparent)] [border:1px_solid_color-mix(in_srgb,#ef4444_28%,transparent)] rounded-lg text-[#dc2626] text-[13px]">
                 {error}
               </div>
             )}
@@ -161,7 +161,7 @@ export const LinkDeviceUserModal: React.FC<Props> = ({ member, onClose, onUpdate
                 {saving && <Loader2 size={15} style={{ animation: "spin 1s linear infinite" }} />}
                 {saving ? "Saving..." : "Save & Link"}
               </button>
-              <button className="flex-1 py-2.5 px-0 [background:#fff] text-[#475569] [border:1.5px_solid_#e2e8f0] rounded-[10px] font-bold cursor-pointer"
+              <button className="flex-1 py-2.5 px-0 [background:var(--bg-card)] text-[color:var(--text-secondary)] [border:1.5px_solid_var(--border-color)] rounded-[10px] font-bold cursor-pointer"
                 type="button"
                 onClick={onClose}
               >

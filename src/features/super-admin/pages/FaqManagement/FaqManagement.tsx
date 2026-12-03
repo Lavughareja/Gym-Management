@@ -122,9 +122,9 @@ const FaqManagement: React.FC = () => {
         <div className="center"><Loader size={32} className="text-primary" style={{ animation: "spin 1s linear infinite" }} /></div>
       ) : faqs.length === 0 ? (
         <div className="empty">
-          <MessageSquare size={48} color="#cbd5e1" />
-          <h3 className="mt-3 mr-0 mb-1 ml-0 text-[#64748b]">No FAQs Yet</h3>
-          <p className="text-[#94a3b8] text-[14px]">Create your first FAQ to get started.</p>
+          <MessageSquare size={48} className="text-[color:var(--text-muted)]" />
+          <h3 className="mt-3 mr-0 mb-1 ml-0 text-[color:var(--text-secondary)]">No FAQs Yet</h3>
+          <p className="text-[color:var(--text-muted)] text-[14px]">Create your first FAQ to get started.</p>
           <button className="add-btn" onClick={openAdd}><Plus size={16} /> Add FAQ</button>
         </div>
       ) : (
@@ -134,7 +134,7 @@ const FaqManagement: React.FC = () => {
               <div className="card-header">
                 <div className="card-title">{faq.question}</div>
                 <div className="flex items-center gap-2">
-                  <span className="status-badge" style={{background: faq.isActive ? "#dcfce7" : "#f1f5f9", color: faq.isActive ? "#16a34a" : "#64748b" }}>
+                  <span className="status-badge" style={{background: faq.isActive ? "color-mix(in srgb, #22c55e 14%, transparent)" : "var(--bg-subtle)", color: faq.isActive ? "#16a34a" : "var(--text-secondary)" }}>
                     {faq.isActive ? <><Eye size={10} /> Active</> : <><EyeOff size={10} /> Hidden</>}
                   </span>
                 </div>

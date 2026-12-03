@@ -187,35 +187,35 @@ const SettingsPanel: React.FC<Props> = ({ gymName }) => {
       <div style={overlayStyle}>
         <div className="[background:white] rounded-2xl w-full max-w-[900px] relative max-h-[90vh] overflow-y-auto">
           {/* Header */}
-          <div className="pt-7 pr-8 pb-5 pl-8 [border-bottom:1px_solid_#f1f5f9] sticky top-0 [background:white] z-1 rounded-[16px_16px_0_0]">
+          <div className="pt-7 pr-8 pb-5 pl-8 [border-bottom:1px_solid_var(--border-color)] sticky top-0 [background:white] z-1 rounded-[16px_16px_0_0]">
             <button className="absolute top-5 right-5 [background:none] [border:none] cursor-pointer p-1" onClick={() => setShowUpgradeModal(false)}>
-              <X size={22} color="#64748b" />
+              <X size={22} className="text-[color:var(--text-secondary)]" />
             </button>
-            <h2 className="text-[1.5rem] font-bold text-[#0f172a] m-0">Upgrade Your Plan</h2>
-            <p className="text-[#64748b] mt-1 mb-0">Simple, transparent pricing. No hidden fees.</p>
+            <h2 className="text-[1.5rem] font-bold text-[color:var(--text-primary)] m-0">Upgrade Your Plan</h2>
+            <p className="text-[color:var(--text-secondary)] mt-1 mb-0">Simple, transparent pricing. No hidden fees.</p>
           </div>
 
           {/* Plans Grid */}
           <div className="grid [grid-template-columns:1fr_1fr_1fr_1fr] gap-4 pt-6 pr-8 pb-8 pl-8">
             {upgradePlans.map(p => (
-              <div className="rounded-2xl p-6 relative flex flex-col" key={p.id} style={{ border: p.isPopular ? "2px solid var(--primary)" : "1px solid #e2e8f0", boxShadow: p.isPopular ? "0 8px 32px rgba(59,130,246,0.15)" : "0 1px 4px rgba(0,0,0,0.05)" }}>
+              <div className="rounded-2xl p-6 relative flex flex-col" key={p.id} style={{ border: p.isPopular ? "2px solid var(--primary)" : "1px solid var(--border-color)", boxShadow: p.isPopular ? "0 8px 32px rgba(59,130,246,0.15)" : "0 1px 4px rgba(0,0,0,0.05)" }}>
                 {p.isPopular && (
                   <div className="absolute -top-3.25 left-[50%] [transform:translateX(-50%)] [background:linear-gradient(90deg,var(--primary),#6366f1)] text-white py-0.75 px-3.5 rounded-[20px] text-[0.7rem] font-bold tracking-[0.08em] uppercase whitespace-nowrap">
                     Most Popular
                   </div>
                 )}
 
-                <h3 className="text-[1.05rem] font-bold text-[#0f172a] mb-1">{p.name}</h3>
-                <p className="text-[0.78rem] text-[#94a3b8] mb-4 min-h-[32px]">{p.desc}</p>
+                <h3 className="text-[1.05rem] font-bold text-[color:var(--text-primary)] mb-1">{p.name}</h3>
+                <p className="text-[0.78rem] text-[color:var(--text-muted)] mb-4 min-h-[32px]">{p.desc}</p>
 
                 <div className="mb-5">
-                  <span className="text-[1.8rem] font-extrabold text-[#0f172a]">{p.price}</span>
-                  <span className="text-[#94a3b8] text-[0.85rem]">/mo</span>
+                  <span className="text-[1.8rem] font-extrabold text-[color:var(--text-primary)]">{p.price}</span>
+                  <span className="text-[color:var(--text-muted)] text-[0.85rem]">/mo</span>
                 </div>
 
                 <ul className="[list-style:none] p-0 mt-0 mr-0 mb-5 ml-0 flex-1">
                   {p.features.map((feat, i) => (
-                    <li className="flex items-start gap-2 mb-2.5 text-[0.82rem] text-[#475569]" key={i}>
+                    <li className="flex items-start gap-2 mb-2.5 text-[0.82rem] text-[color:var(--text-secondary)]" key={i}>
                       <Check size={15} color="var(--primary)" style={{ flexShrink: 0, marginTop: 1 }} />
                       {feat}
                     </li>
@@ -862,7 +862,7 @@ const SettingsPanel: React.FC<Props> = ({ gymName }) => {
                   <input type="number" value={deviceForm.machineDeviceId} onChange={e => setDeviceForm({ ...deviceForm, machineDeviceId: e.target.value })} placeholder="1" className="form-input" />
                 </div>
               </div>
-              {deviceFormError && <div className="py-2 px-3 rounded-lg [background:#fef2f2] [border:1px_solid_#fecaca] text-[#dc2626] text-[0.82rem]">{deviceFormError}</div>}
+              {deviceFormError && <div className="py-2 px-3 rounded-lg [background:color-mix(in_srgb,#ef4444_8%,transparent)] [border:1px_solid_color-mix(in_srgb,#ef4444_28%,transparent)] text-[#dc2626] text-[0.82rem]">{deviceFormError}</div>}
               <div className="flex gap-2.5 mt-1">
                 <button className="btn-blue flex-1 justify-center" disabled={savingDevice} onClick={handleSaveDevice}>
                   {savingDevice ? <Loader size={15} style={{ animation: "spin 1s linear infinite" }} /> : (editingDevice ? "Update Device" : "Save Device")}
@@ -889,7 +889,7 @@ const SettingsPanel: React.FC<Props> = ({ gymName }) => {
             {machineUsersModal.loading ? (
               <div className="flex justify-center p-8"><Loader size={24} style={{ animation: "spin 1s linear infinite", color: "var(--primary)" }} /></div>
             ) : machineUsersModal.error ? (
-              <div className="p-3.5 rounded-lg [background:#fef2f2] [border:1px_solid_#fecaca] text-[#dc2626] text-[0.85rem]">{machineUsersModal.error}</div>
+              <div className="p-3.5 rounded-lg [background:color-mix(in_srgb,#ef4444_8%,transparent)] [border:1px_solid_color-mix(in_srgb,#ef4444_28%,transparent)] text-[#dc2626] text-[0.85rem]">{machineUsersModal.error}</div>
             ) : machineUsersModal.users.length === 0 ? (
               <div className="text-center p-7 text-[color:var(--text-muted)] text-[0.9rem]">No users found on this machine.</div>
             ) : (

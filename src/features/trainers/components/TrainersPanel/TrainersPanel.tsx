@@ -84,7 +84,7 @@ const TrainersPanel: React.FC<Props> = ({ role, showAddTrainer, setShowAddTraine
                   }}
                 >
                   <div style={{
-                    width: 20, height: 20, background: "#fff", borderRadius: "50%",
+                    width: 20, height: 20, background: "var(--bg-card)", borderRadius: "50%",
                     position: "absolute", top: 2, left: newTrainer.canAddMember ? 22 : 2,
                     transition: "all 0.3s ease", boxShadow: "0 2px 4px rgba(0,0,0,0.2)"
                   }} />

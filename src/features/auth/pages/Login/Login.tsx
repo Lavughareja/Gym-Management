@@ -214,7 +214,7 @@ const Login: React.FC = () => {
                 <p className="text-[color:var(--text-muted)] text-[0.9rem] mb-5">
                   Enter your email address and we'll send you a link to reset your password.
                 </p>
-                {forgotError && <div className="[background:#fee2e2] [border:1px_solid_#fca5a5] rounded-lg py-2.5 px-3.5 mb-4 text-[#dc2626] text-[0.85rem]">
+                {forgotError && <div className="[background:color-mix(in_srgb,#ef4444_14%,transparent)] [border:1px_solid_#fca5a5] rounded-lg py-2.5 px-3.5 mb-4 text-[#dc2626] text-[0.85rem]">
                     {forgotError}
                   </div>}
                 <div className="mb-4">

@@ -14,6 +14,7 @@
     --bg-primary: #ffffff;      /* sidebar, header, inputs */
     --bg-secondary: #f8fafc;    /* app canvas */
     --bg-card: #ffffff;
+    --bg-soft: #f8fafc;         /* light wells inside cards */
     --bg-subtle: #f1f5f9;       /* table headers, hovers, wells */
     --text-primary: #0f172a;
     --text-secondary: #475569;
@@ -70,6 +71,7 @@
     --bg-primary: #0b1120;
     --bg-secondary: #070b16;
     --bg-card: #0f172a;
+    --bg-soft: #0c1424;
     --bg-subtle: #172033;
     --text-primary: #f1f5f9;
     --text-secondary: #a5b1c4;
@@ -91,6 +93,24 @@
     --shadow-md: 0 6px 16px -4px rgba(0, 0, 0, 0.5);
     --shadow-lg: 0 20px 48px -12px rgba(0, 0, 0, 0.6);
     color-scheme: dark;
+  }
+
+  /* PDF capture (html2pdf) always renders with light tokens */
+  .pdf-export,
+  .dark-theme .pdf-export {
+    --bg-primary: #ffffff;
+    --bg-secondary: #f8fafc;
+    --bg-card: #ffffff;
+    --bg-soft: #f8fafc;
+    --bg-subtle: #f1f5f9;
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
+    --text-muted: #94a3b8;
+    --border-color: #e2e8f0;
+    --border-strong: #cbd5e1;
+    color-scheme: light;
+    background-color: #ffffff;
+    color: #0f172a;
   }
 
   * {

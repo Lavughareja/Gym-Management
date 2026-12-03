@@ -65,7 +65,7 @@ const GymTable: React.FC<GymTableProps> = ({
       {/* Search */}
       <div style={styles.toolbar}>
         <div style={styles.searchWrap}>
-          <span style={styles.searchIcon}><Search size={16} color="#64748b" /></span>
+          <span style={styles.searchIcon}><Search size={16} className="text-[color:var(--text-secondary)]" /></span>
           <input
             id="sa-gym-search"
             style={styles.searchInput}
@@ -100,7 +100,7 @@ const GymTable: React.FC<GymTableProps> = ({
           <tbody>
             {gyms.length === 0 && !loading ? (
               <tr>
-                <td colSpan={10} style={{ ...styles.td, textAlign: "center", padding: 40, color: "#64748b" }}>
+                <td colSpan={10} style={{ ...styles.td, textAlign: "center", padding: 40, color: "var(--text-secondary)" }}>
                   No gyms found.
                 </td>
               </tr>
@@ -215,7 +215,7 @@ const GymTable: React.FC<GymTableProps> = ({
       )}
 
       <style>{`
-        .sa-gym-row:hover td { background: #f8fafc !important; }
+        .sa-gym-row:hover td { background: var(--bg-soft) !important; }
       `}</style>
     </div>
   );
@@ -228,14 +228,14 @@ const styles: Record<string, React.CSSProperties> = {
     alignItems: "center",
     justifyContent: "space-between",
     padding: "16px 20px",
-    borderBottom: "1px solid #e2e8f0",
+    borderBottom: "1px solid var(--border-color)",
   },
   searchWrap: {
     display: "flex",
     alignItems: "center",
     gap: 8,
-    background: "#f8fafc",
-    border: "1px solid #cbd5e1",
+    background: "var(--bg-soft)",
+    border: "1px solid var(--border-strong)",
     borderRadius: 10,
     padding: "0 12px",
   },
@@ -244,7 +244,7 @@ const styles: Record<string, React.CSSProperties> = {
     background: "transparent",
     border: "none",
     outline: "none",
-    color: "#0f172a",
+    color: "var(--text-primary)",
     fontSize: 14,
     padding: "9px 4px",
     width: 260,
@@ -272,26 +272,26 @@ const styles: Record<string, React.CSSProperties> = {
   },
   th: {
     padding: "12px 16px",
-    color: "#64748b",
+    color: "var(--text-secondary)",
     fontWeight: 600,
     fontSize: 11,
     letterSpacing: "0.06em",
     textTransform: "uppercase",
     textAlign: "left",
-    borderBottom: "1px solid #e2e8f0",
+    borderBottom: "1px solid var(--border-color)",
     whiteSpace: "nowrap",
   },
   tr: { transition: "background 0.15s" },
   td: {
     padding: "12px 16px",
-    borderBottom: "1px solid #e2e8f0",
+    borderBottom: "1px solid var(--border-color)",
     verticalAlign: "middle",
-    color: "#475569",
+    color: "var(--text-secondary)",
   },
-  idx: { color: "#64748b", fontWeight: 600 },
-  gymName: { color: "#0f172a", fontWeight: 600, marginBottom: 2 },
-  gymEmail: { color: "#64748b", fontSize: 11 },
-  ownerName: { color: "#334155", fontWeight: 500 },
+  idx: { color: "var(--text-secondary)", fontWeight: 600 },
+  gymName: { color: "var(--text-primary)", fontWeight: 600, marginBottom: 2 },
+  gymEmail: { color: "var(--text-secondary)", fontSize: 11 },
+  ownerName: { color: "var(--text-secondary)", fontWeight: 500 },
   badge: {
     display: "inline-block",
     padding: "3px 8px",
@@ -300,9 +300,9 @@ const styles: Record<string, React.CSSProperties> = {
     fontWeight: 700,
     letterSpacing: "0.04em",
   },
-  na: { color: "#94a3b8" },
-  number: { fontWeight: 700, color: "#0f172a" },
-  date: { color: "#94a3b8", fontSize: 12 },
+  na: { color: "var(--text-muted)" },
+  number: { fontWeight: 700, color: "var(--text-primary)" },
+  date: { color: "var(--text-muted)", fontSize: 12 },
   dot: {
     display: "inline-block",
     width: 10,
@@ -323,19 +323,19 @@ const styles: Record<string, React.CSSProperties> = {
     justifyContent: "center",
     gap: 16,
     padding: "16px 20px",
-    borderTop: "1px solid #e2e8f0",
+    borderTop: "1px solid var(--border-color)",
   },
   pageBtn: {
-    background: "#f8fafc",
-    border: "1px solid #cbd5e1",
+    background: "var(--bg-soft)",
+    border: "1px solid var(--border-strong)",
     borderRadius: 8,
-    color: "#475569",
+    color: "var(--text-secondary)",
     fontSize: 13,
     padding: "7px 16px",
     cursor: "pointer",
     fontWeight: 600,
   },
-  pageInfo: { color: "#64748b", fontSize: 13 },
+  pageInfo: { color: "var(--text-secondary)", fontSize: 13 },
 };
 
 export default GymTable;

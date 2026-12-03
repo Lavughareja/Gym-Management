@@ -53,8 +53,8 @@ const styles: Record<string, React.CSSProperties> = {
     display: "flex",
     alignItems: "center",
     gap: 16,
-    background: "#ffffff",
-    border: "1px solid #e2e8f0",
+    background: "var(--bg-card)",
+    border: "1px solid var(--border-color)",
     borderRadius: 16,
     padding: "20px 24px",
     boxShadow: "0 1px 3px 0 rgba(0, 0, 0, 0.05)",
@@ -78,7 +78,7 @@ const styles: Record<string, React.CSSProperties> = {
   },
   label: {
     fontSize: 12,
-    color: "#475569",
+    color: "var(--text-secondary)",
     fontWeight: 500,
     letterSpacing: "0.05em",
     textTransform: "uppercase",
@@ -86,12 +86,12 @@ const styles: Record<string, React.CSSProperties> = {
   value: {
     fontSize: 26,
     fontWeight: 700,
-    color: "#0f172a",
+    color: "var(--text-primary)",
     lineHeight: 1.2,
   },
   sub: {
     fontSize: 12,
-    color: "#64748b",
+    color: "var(--text-secondary)",
   },
 };
 

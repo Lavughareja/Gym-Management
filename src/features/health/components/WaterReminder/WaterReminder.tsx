@@ -295,7 +295,7 @@ const WaterReminder: React.FC = () => {
         {/* Top Section: Intake Tracker */}
         <div className="flex gap-6 flex-wrap items-center justify-between [background:var(--bg-secondary)] p-6 rounded-2xl [border:1px_solid_var(--border-color)]">
           <div className="flex items-center gap-5">
-            <div className="relative w-[80px] h-[80px] flex items-center justify-center [background:#fff] rounded-[50%] [box-shadow:0_4px_12px_rgba(14,165,233,0.15)] [border:2px_solid_#0ea5e9]">
+            <div className="relative w-[80px] h-[80px] flex items-center justify-center [background:var(--bg-card)] rounded-[50%] [box-shadow:0_4px_12px_rgba(14,165,233,0.15)] [border:2px_solid_#0ea5e9]">
               <GlassWater size={36} color="#0ea5e9" />
               <div className="absolute -bottom-2.5 [background:#0ea5e9] text-white py-0.5 px-2 rounded-[10px] text-[0.75rem] font-extrabold">
                 {Math.round((intakeCount / intakeGoal) * 100)}%

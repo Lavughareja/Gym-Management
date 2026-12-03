@@ -201,7 +201,7 @@ export const OwnerOnboarding: React.FC = () => {
     priceStr: "9,999",
     desc: "For large franchises and networks."
   }];
-  return <div className="page-container min-h-screen flex flex-col [background:#f8fafc]">
+  return <div className="page-container min-h-screen flex flex-col [background:var(--bg-soft)]">
     {/* Header / Brand */}
     <div className="py-5 px-10 flex items-center justify-between [background:white] [border-bottom:1px_solid_var(--border)]">
       <div onClick={() => navigate("/")} className="flex items-center gap-3 cursor-pointer">
@@ -216,7 +216,7 @@ export const OwnerOnboarding: React.FC = () => {
       <div className="flex items-center mb-10 w-full max-w-[600px] justify-center">
         <StepBadge num={1} label="Account" active={step >= 1} current={step === 1} />
 
-        <div className="flex-1 h-[2px] [background:#e2e8f0] my-0 mx-5 relative rounded-xs">
+        <div className="flex-1 h-[2px] [background:var(--border-color)] my-0 mx-5 relative rounded-xs">
           <div style={{
             width: step >= 2 ? "100%" : "0%"
           }} className="absolute top-0 left-0 h-full [background:var(--primary)] rounded-xs [transition:width_0.5s_ease]"></div>
@@ -224,7 +224,7 @@ export const OwnerOnboarding: React.FC = () => {
 
         <StepBadge num={2} label="Your Gym" active={step >= 2} current={step === 2} />
 
-        <div className="flex-1 h-[2px] [background:#e2e8f0] my-0 mx-5 relative rounded-xs">
+        <div className="flex-1 h-[2px] [background:var(--border-color)] my-0 mx-5 relative rounded-xs">
           <div style={{
             width: step >= 3 ? "100%" : "0%"
           }} className="absolute top-0 left-0 h-full [background:var(--primary)] rounded-xs [transition:width_0.5s_ease]"></div>
@@ -238,7 +238,7 @@ export const OwnerOnboarding: React.FC = () => {
         maxWidth: step === 3 ? 900 : 480
       }}>
 
-        {error && <div className="[background:#fee2e2] [border:1px_solid_#fca5a5] rounded-lg p-3 mb-6 text-[#dc2626] text-[0.9rem]">
+        {error && <div className="[background:color-mix(in_srgb,#ef4444_14%,transparent)] [border:1px_solid_#fca5a5] rounded-lg p-3 mb-6 text-[#dc2626] text-[0.9rem]">
           {error}
         </div>}
 
@@ -324,7 +324,7 @@ export const OwnerOnboarding: React.FC = () => {
               {loading ? <Loader size={18} className="[animation:spin_1s_linear_infinite]" /> : "Send Verification OTPs"}
             </button>
           </div> : <>
-            <div className="[background:#f8fafc] p-5 rounded-xl [border:1px_solid_var(--border)]">
+            <div className="[background:var(--bg-soft)] p-5 rounded-xl [border:1px_solid_var(--border)]">
               <h4 className="text-[0.95rem] font-semibold mb-4">Verify Email & WhatsApp</h4>
 
               <div className="mb-4">
@@ -359,7 +359,7 @@ export const OwnerOnboarding: React.FC = () => {
           </div>
 
           <div className="grid [grid-template-columns:repeat(auto-fit,minmax(250px,1fr))] gap-6">
-            {plans.map(p => <div key={p.name} className="[border:1px_solid_var(--border)] rounded-2xl p-6 flex flex-col [background:#f8fafc]">
+            {plans.map(p => <div key={p.name} className="[border:1px_solid_var(--border)] rounded-2xl p-6 flex flex-col [background:var(--bg-soft)]">
               <h3 className="text-[1.25rem] font-bold mb-2">{p.name}</h3>
               <p className="text-[0.85rem] text-[color:var(--text-secondary)] min-h-[40px]">{p.desc}</p>
               <div className="my-5 mx-0">
@@ -401,15 +401,15 @@ const StepBadge = ({
   current: boolean;
 }) => <div className="flex items-center gap-2">
     <div style={{
-      background: active ? "var(--primary)" : "#f1f5f9",
-      color: active ? "white" : "#94a3b8",
+      background: active ? "var(--primary)" : "var(--bg-subtle)",
+      color: active ? "white" : "var(--text-muted)",
       boxShadow: current ? "0 0 0 6px rgba(99,102,241,0.15)" : "none"
     }} className="w-[32px] h-[32px] rounded-[50%] flex items-center justify-center font-semibold text-[0.9rem] [transition:all_0.3s_ease]">
       {active && !current ? <Check size={16} /> : num}
     </div>
     <span style={{
       fontWeight: current ? 700 : 500,
-      color: active ? "var(--text-primary)" : "#94a3b8"
+      color: active ? "var(--text-primary)" : "var(--text-muted)"
     }} className="text-[0.9rem]">
       {label}
     </span>

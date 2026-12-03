@@ -58,7 +58,7 @@ const ResetPassword: React.FC = () => {
             <h2 className="page-title text-[1.75rem] mb-2">Set New Password</h2>
             <p className="page-subtitle mb-8">Enter your new password below.</p>
 
-            {error && <div className="[background:#fee2e2] [border:1px_solid_#fca5a5] rounded-[10px] py-3 px-4 mb-5 text-[#dc2626] text-[0.9rem] text-left">
+            {error && <div className="[background:color-mix(in_srgb,#ef4444_14%,transparent)] [border:1px_solid_#fca5a5] rounded-[10px] py-3 px-4 mb-5 text-[#dc2626] text-[0.9rem] text-left">
                 {error}
               </div>}
 

@@ -39,23 +39,23 @@ export const CsvImportModal: React.FC<Props> = ({ onClose }) => {
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="[background:#fff] rounded-[18px] w-full max-w-[540px] p-7 [box-shadow:0_8px_40px_rgba(0,0,0,0.18)]"
+      <div className="[background:var(--bg-card)] rounded-[18px] w-full max-w-[540px] p-7 [box-shadow:0_8px_40px_rgba(0,0,0,0.18)]"
       >
         <div className="flex justify-between items-center mb-4">
           <div className="flex items-center gap-2.5">
             <FileSpreadsheet size={22} color="#4f46e5" />
-            <h2 className="m-0 text-[19px] font-extrabold text-[#0f172a]">Import Members from CSV</h2>
+            <h2 className="m-0 text-[19px] font-extrabold text-[color:var(--text-primary)]">Import Members from CSV</h2>
           </div>
-          <button className="[background:none] [border:none] cursor-pointer text-[#94a3b8] p-1"
+          <button className="[background:none] [border:none] cursor-pointer text-[color:var(--text-muted)] p-1"
             onClick={onClose}
           >
             <X size={20} />
           </button>
         </div>
 
-        <div className="[background:#f8fafc] [border:1px_solid_#e2e8f0] rounded-xl p-3.5 mb-4.5 text-[13px] text-[#334155] leading-[1.6]"
+        <div className="[background:var(--bg-soft)] [border:1px_solid_var(--border-color)] rounded-xl p-3.5 mb-4.5 text-[13px] text-[color:var(--text-secondary)] leading-[1.6]"
         >
-          <div className="font-bold text-[#0f172a] mb-1.5">CSV Column Instructions</div>
+          <div className="font-bold text-[color:var(--text-primary)] mb-1.5">CSV Column Instructions</div>
           <ul className="m-0 pl-4.5">
             <li>
               Standard columns: <code>fullName</code>, <code>email</code>, <code>mobileNo</code>, <code>dateOfBirth</code>, <code>bloodGroup</code>
@@ -71,7 +71,7 @@ export const CsvImportModal: React.FC<Props> = ({ onClose }) => {
 
         {result ? (
           <div>
-            <div className="p-3.5 rounded-[10px] [background:#f0fdf4] [border:1px_solid_#bbf7d0] text-[#166534] text-[13px] mb-4"
+            <div className="p-3.5 rounded-[10px] [background:color-mix(in_srgb,#22c55e_8%,transparent)] [border:1px_solid_color-mix(in_srgb,#22c55e_28%,transparent)] text-[#166534] text-[13px] mb-4"
             >
               <div className="font-bold">{result.message || "Import completed"}</div>
               {typeof result.importedCount === "number" && (
@@ -89,14 +89,14 @@ export const CsvImportModal: React.FC<Props> = ({ onClose }) => {
           </div>
         ) : (
           <>
-            <label className="flex flex-col items-center justify-center gap-2 py-7 px-4 [border:2px_dashed_#cbd5e1] rounded-xl cursor-pointer mb-3.5"
-              style={{ background: file ? "#eff6ff" : "#fff" }}
+            <label className="flex flex-col items-center justify-center gap-2 py-7 px-4 [border:2px_dashed_var(--border-strong)] rounded-xl cursor-pointer mb-3.5"
+              style={{ background: file ? "color-mix(in srgb, #3b82f6 8%, transparent)" : "var(--bg-card)" }}
             >
               <Upload size={24} color="#4f46e5" />
-              <span className="text-[14px] font-semibold text-[#1e293b]">
+              <span className="text-[14px] font-semibold text-[color:var(--text-primary)]">
                 {file ? file.name : "Click to choose a .csv file"}
               </span>
-              <span className="text-[12px] text-[#64748b]">CSV files only (.csv)</span>
+              <span className="text-[12px] text-[color:var(--text-secondary)]">CSV files only (.csv)</span>
               <input className="hidden"
                 type="file"
                 accept=".csv,text/csv"
@@ -108,7 +108,7 @@ export const CsvImportModal: React.FC<Props> = ({ onClose }) => {
             </label>
 
             {error && (
-              <div className="mb-3.5 py-2.5 px-3 [background:#fef2f2] [border:1px_solid_#fecaca] rounded-lg text-[#dc2626] text-[13px]">
+              <div className="mb-3.5 py-2.5 px-3 [background:color-mix(in_srgb,#ef4444_8%,transparent)] [border:1px_solid_color-mix(in_srgb,#ef4444_28%,transparent)] rounded-lg text-[#dc2626] text-[13px]">
                 {error}
               </div>
             )}
@@ -122,7 +122,7 @@ export const CsvImportModal: React.FC<Props> = ({ onClose }) => {
                 {loading && <Loader2 size={15} style={{ animation: "spin 1s linear infinite" }} />}
                 {loading ? "Importing..." : "Upload & Import"}
               </button>
-              <button className="flex-1 py-2.75 px-0 [background:#fff] text-[#475569] [border:1.5px_solid_#e2e8f0] rounded-[10px] font-bold cursor-pointer"
+              <button className="flex-1 py-2.75 px-0 [background:var(--bg-card)] text-[color:var(--text-secondary)] [border:1.5px_solid_var(--border-color)] rounded-[10px] font-bold cursor-pointer"
                 onClick={onClose}
               >
                 Cancel

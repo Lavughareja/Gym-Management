@@ -53,11 +53,11 @@ const MembersPanel: React.FC<Props> = ({ role, canAddMember, showAddMember, setS
   }).length;
 
   const stats = [
-    { label: "Total Members", value: totalMembers, icon: Users, iconColor: '#2563eb', iconBg: '#eff6ff', iconBorder: '#bfdbfe', trend: null },
-    { label: "Active Members", value: activeMembers, icon: UserCheck, iconColor: '#16a34a', iconBg: '#f0fdf4', iconBorder: '#bbf7d0', trend: null },
-    { label: "Expired", value: expiredMembers, icon: AlertTriangle, iconColor: '#dc2626', iconBg: '#fff1f2', iconBorder: '#fecdd3', trend: null },
-    { label: "Expiring Soon", value: expiringMembers, icon: Clock, iconColor: '#ea580c', iconBg: '#fff7ed', iconBorder: '#fed7aa', trend: null },
-    { label: "New This Month", value: newThisMonth, icon: UserPlus, iconColor: '#7c3aed', iconBg: '#f5f3ff', iconBorder: '#ddd6fe', trend: null },
+    { label: "Total Members", value: totalMembers, icon: Users, iconColor: '#2563eb', iconBg: 'color-mix(in srgb, #3b82f6 8%, transparent)', iconBorder: 'color-mix(in srgb, #3b82f6 28%, transparent)', trend: null },
+    { label: "Active Members", value: activeMembers, icon: UserCheck, iconColor: '#16a34a', iconBg: 'color-mix(in srgb, #22c55e 8%, transparent)', iconBorder: 'color-mix(in srgb, #22c55e 28%, transparent)', trend: null },
+    { label: "Expired", value: expiredMembers, icon: AlertTriangle, iconColor: '#dc2626', iconBg: 'color-mix(in srgb, #f43f5e 8%, transparent)', iconBorder: 'color-mix(in srgb, #f43f5e 28%, transparent)', trend: null },
+    { label: "Expiring Soon", value: expiringMembers, icon: Clock, iconColor: '#ea580c', iconBg: 'color-mix(in srgb, #f97316 8%, transparent)', iconBorder: 'color-mix(in srgb, #f97316 28%, transparent)', trend: null },
+    { label: "New This Month", value: newThisMonth, icon: UserPlus, iconColor: '#7c3aed', iconBg: 'color-mix(in srgb, #8b5cf6 8%, transparent)', iconBorder: 'color-mix(in srgb, #8b5cf6 28%, transparent)', trend: null },
   ];
 
   const filteredMembers = members.filter((m: any) =>
@@ -76,18 +76,18 @@ const MembersPanel: React.FC<Props> = ({ role, canAddMember, showAddMember, setS
       {/* ── Header ── */}
       <div className="flex justify-between items-center flex-wrap gap-4 mb-7">
         <div>
-          <h1 className="text-[26px] font-extrabold text-[#0f172a] mt-0 mr-0 mb-1 ml-0 tracking-[-0.4px]">Member Management</h1>
-          <p className="text-[13px] text-[#64748b] m-0 font-medium">Manage all gym members from one centralized dashboard.</p>
+          <h1 className="text-[26px] font-extrabold text-[color:var(--text-primary)] mt-0 mr-0 mb-1 ml-0 tracking-[-0.4px]">Member Management</h1>
+          <p className="text-[13px] text-[color:var(--text-secondary)] m-0 font-medium">Manage all gym members from one centralized dashboard.</p>
         </div>
 
         {((canAddMember || role === "admin" || role === "superadmin" || role === "owner") && !['gymmanager', 'manager', 'trainer'].includes(role?.toLowerCase())) && (
           <div className="flex items-center gap-2.5">
-            <button className="py-2.25 px-4 [background:#fff] [border:1px_solid_#e2e8f0] text-[#475569] rounded-[10px] text-[13px] font-semibold cursor-pointer flex items-center gap-1.75 [box-shadow:0_1px_4px_rgba(0,0,0,0.06)]"
+            <button className="py-2.25 px-4 [background:var(--bg-card)] [border:1px_solid_var(--border-color)] text-[color:var(--text-secondary)] rounded-[10px] text-[13px] font-semibold cursor-pointer flex items-center gap-1.75 [box-shadow:0_1px_4px_rgba(0,0,0,0.06)]"
               onClick={handleDownloadTemplate}
             >
               <Download size={14} /> Template
             </button>
-            <button className="py-2.25 px-4 [background:#fff] [border:1px_solid_#e2e8f0] text-[#475569] rounded-[10px] text-[13px] font-semibold cursor-pointer flex items-center gap-1.75 [box-shadow:0_1px_4px_rgba(0,0,0,0.06)]"
+            <button className="py-2.25 px-4 [background:var(--bg-card)] [border:1px_solid_var(--border-color)] text-[color:var(--text-secondary)] rounded-[10px] text-[13px] font-semibold cursor-pointer flex items-center gap-1.75 [box-shadow:0_1px_4px_rgba(0,0,0,0.06)]"
               onClick={() => setShowCsvImport(true)}
             >
               <Upload size={14} /> Import
@@ -104,7 +104,7 @@ const MembersPanel: React.FC<Props> = ({ role, canAddMember, showAddMember, setS
       {/* ── Stats Grid – 5 cols ── */}
       <div className="grid [grid-template-columns:repeat(5,1fr)] gap-3.5 mb-6">
         {stats.map((s, i) => (
-          <div className="[background:#fff] rounded-xl py-3.5 px-4 [border:1px_solid_#f1f5f9] [box-shadow:0_1px_8px_rgba(0,0,0,0.05)] min-w-0"
+          <div className="[background:var(--bg-card)] rounded-xl py-3.5 px-4 [border:1px_solid_var(--border-color)] [box-shadow:0_1px_8px_rgba(0,0,0,0.05)] min-w-0"
             key={i}
           >
             <div className="flex justify-between items-start mb-3">
@@ -112,16 +112,16 @@ const MembersPanel: React.FC<Props> = ({ role, canAddMember, showAddMember, setS
                 <s.icon size={18} strokeWidth={2.5} />
               </div>
             </div>
-            <p className="text-[26px] font-extrabold text-[#0f172a] mt-0 mr-0 mb-1 ml-0 leading-[1] tracking-[-0.5px]">
+            <p className="text-[26px] font-extrabold text-[color:var(--text-primary)] mt-0 mr-0 mb-1 ml-0 leading-[1] tracking-[-0.5px]">
               {loading ? '—' : s.value}
             </p>
-            <p className="text-[10px] font-bold text-[#94a3b8] uppercase tracking-[0.07em] m-0">{s.label}</p>
+            <p className="text-[10px] font-bold text-[color:var(--text-muted)] uppercase tracking-[0.07em] m-0">{s.label}</p>
           </div>
         ))}
       </div>
 
       {/* ── Table & Filter Card ── */}
-      <div className="[background:#fff] rounded-2xl [box-shadow:0_2px_12px_rgba(0,0,0,0.04)] [border:1px_solid_#f1f5f9] overflow-hidden w-full">
+      <div className="[background:var(--bg-card)] rounded-2xl [box-shadow:0_2px_12px_rgba(0,0,0,0.04)] [border:1px_solid_var(--border-color)] overflow-hidden w-full">
         <div className="p-5">
           <MembersFilter searchTerm={searchTerm} setSearchTerm={setSearchTerm} />
         </div>

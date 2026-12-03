@@ -14,7 +14,7 @@
     align-items: center;
     justify-content: space-between;
     padding-bottom: 16px;
-    border-bottom: 2px solid #d1d5db;
+    border-bottom: 2px solid var(--border-strong);
   }
 
   .dr-header-left {
@@ -44,7 +44,7 @@
 
   .dr-header-text p {
     font-size: 13px;
-    color: #6b7280;
+    color: var(--text-secondary);
     margin: 2px 0 0 0;
   }
 
@@ -60,8 +60,8 @@
 
   /* ===== Table Container ===== */
   .dr-table-container {
-    background: #ffffff;
-    border: 1px solid #d1d5db;
+    background: var(--bg-card);
+    border: 1px solid var(--border-strong);
     border-radius: 8px;
     overflow: hidden;
     box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
@@ -90,7 +90,7 @@
 
   /* ===== Table Body ===== */
   .dr-table tbody tr {
-    border-bottom: 1px solid #e5e7eb;
+    border-bottom: 1px solid var(--border-color);
     transition: background 0.15s;
   }
 
@@ -99,20 +99,20 @@
   }
 
   .dr-table tbody tr:hover {
-    background: #f8fafc;
+    background: var(--bg-soft);
   }
 
   .dr-table td {
     padding: 14px 16px;
     font-size: 13.5px;
-    color: #374151;
+    color: var(--text-secondary);
     vertical-align: middle;
   }
 
   /* ===== Serial Number ===== */
   .dr-sr {
     font-size: 12px;
-    color: #9ca3af;
+    color: var(--text-muted);
     font-weight: 600;
     width: 40px;
   }
@@ -120,7 +120,7 @@
   /* ===== Date Cell ===== */
   .dr-date {
     font-size: 13px;
-    color: #4b5563;
+    color: var(--text-secondary);
     white-space: nowrap;
   }
 
@@ -133,7 +133,7 @@
 
   .dr-gym {
     font-size: 13px;
-    color: #374151;
+    color: var(--text-secondary);
   }
 
   /* ===== Contact ===== */
@@ -145,7 +145,7 @@
 
   .dr-phone {
     font-size: 12px;
-    color: #6b7280;
+    color: var(--text-secondary);
     margin-top: 2px;
   }
 
@@ -169,28 +169,28 @@
   }
 
   .dr-badge-pending {
-    background: #fef3c7;
+    background: color-mix(in srgb, #f59e0b 14%, transparent);
     color: #92400e;
-    border-color: #fde68a;
+    border-color: color-mix(in srgb, #f59e0b 28%, transparent);
   }
   .dr-badge-pending .dr-badge-dot { background: #d97706; }
 
   .dr-badge-trial {
-    background: #d1fae5;
+    background: color-mix(in srgb, #10b981 14%, transparent);
     color: #065f46;
-    border-color: #a7f3d0;
+    border-color: color-mix(in srgb, #10b981 28%, transparent);
   }
   .dr-badge-trial .dr-badge-dot { background: #059669; }
 
   .dr-badge-contacted {
-    background: #dbeafe;
+    background: color-mix(in srgb, #3b82f6 14%, transparent);
     color: #1e40af;
-    border-color: #bfdbfe;
+    border-color: color-mix(in srgb, #3b82f6 28%, transparent);
   }
   .dr-badge-contacted .dr-badge-dot { background: #3b82f6; }
 
   .dr-badge-rejected {
-    background: #fee2e2;
+    background: color-mix(in srgb, #ef4444 14%, transparent);
     color: #991b1b;
     border-color: #fca5a5;
   }
@@ -204,8 +204,8 @@
     gap: 5px;
     font-size: 11.5px;
     color: #065f46;
-    background: #ecfdf5;
-    border: 1px solid #a7f3d0;
+    background: color-mix(in srgb, #10b981 8%, transparent);
+    border: 1px solid color-mix(in srgb, #10b981 28%, transparent);
     border-radius: 4px;
     padding: 3px 8px;
     width: fit-content;
@@ -221,7 +221,7 @@
 
   .dr-trial-expired {
     color: #991b1b;
-    background: #fee2e2;
+    background: color-mix(in srgb, #ef4444 14%, transparent);
     border-color: #fca5a5;
   }
 
@@ -237,9 +237,9 @@
     display: inline-flex;
     align-items: center;
     gap: 5px;
-    background: #fff;
-    color: #374151;
-    border: 1px solid #d1d5db;
+    background: var(--bg-card);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-strong);
     padding: 6px 12px;
     border-radius: 5px;
     font-size: 12.5px;
@@ -250,7 +250,7 @@
   }
 
   .dr-btn-update:hover {
-    background: #f3f4f6;
+    background: var(--bg-subtle);
     border-color: #9ca3af;
   }
 
@@ -287,7 +287,7 @@
   }
 
   .dr-modal {
-    background: #fff;
+    background: var(--bg-card);
     border-radius: 10px;
     padding: 28px 32px;
     width: 380px;
@@ -303,20 +303,20 @@
 
   .dr-modal p {
     font-size: 13px;
-    color: #6b7280;
+    color: var(--text-secondary);
     margin: 0 0 20px 0;
   }
 
   .dr-modal-select {
     width: 100%;
     padding: 9px 12px;
-    border: 1px solid #d1d5db;
+    border: 1px solid var(--border-strong);
     border-radius: 6px;
     font-size: 14px;
     color: #1a202c;
     margin-bottom: 20px;
     outline: none;
-    background: #fff;
+    background: var(--bg-card);
   }
 
   .dr-modal-select:focus {
@@ -331,9 +331,9 @@
   }
 
   .dr-modal-cancel {
-    background: #fff;
-    color: #374151;
-    border: 1px solid #d1d5db;
+    background: var(--bg-card);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-strong);
     padding: 8px 18px;
     border-radius: 6px;
     font-size: 13px;
@@ -342,7 +342,7 @@
   }
 
   .dr-modal-cancel:hover {
-    background: #f3f4f6;
+    background: var(--bg-subtle);
   }
 
   .dr-modal-save {
@@ -364,14 +364,14 @@
   .dr-empty {
     text-align: center;
     padding: 48px 16px;
-    color: #9ca3af;
+    color: var(--text-muted);
     font-size: 14px;
   }
 
   .dr-loading {
     text-align: center;
     padding: 48px 16px;
-    color: #6b7280;
+    color: var(--text-secondary);
     font-size: 14px;
   }
 }

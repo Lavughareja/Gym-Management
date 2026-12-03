@@ -16,7 +16,7 @@
   .page-title {
     font-size: 22px;
     font-weight: 800;
-    color: #0f172a;
+    color: var(--text-primary);
     display: flex;
     align-items: center;
     gap: 10px;
@@ -24,7 +24,7 @@
 
   .page-sub {
     font-size: 14px;
-    color: #64748b;
+    color: var(--text-secondary);
     margin-top: 4px;
   }
 
@@ -56,9 +56,9 @@
     justify-content: center;
     padding: 60px;
     gap: 8px;
-    background: #fff;
+    background: var(--bg-card);
     border-radius: 16px;
-    border: 1px dashed #cbd5e1;
+    border: 1px dashed var(--border-strong);
     box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
   }
 
@@ -69,8 +69,8 @@
   }
 
   .card {
-    background: #fff;
-    border: 1px solid #e2e8f0;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
     border-radius: 16px;
     display: flex;
     flex-direction: column;
@@ -81,7 +81,7 @@
   .card-title {
     font-size: 16px;
     font-weight: 700;
-    color: #0f172a;
+    color: var(--text-primary);
     line-height: 1.4;
   }
 
@@ -101,14 +101,14 @@
     gap: 16px;
     margin-top: 12px;
     padding-top: 16px;
-    border-top: 1px solid #f1f5f9;
+    border-top: 1px solid var(--border-color);
   }
 
   .icon-btn {
     background: none;
     border: none;
     padding: 0px;
-    color: #64748b;
+    color: var(--text-secondary);
     cursor: pointer;
     display: flex;
     align-items: center;
@@ -134,7 +134,7 @@
   }
 
   .modal {
-    background: #fff;
+    background: var(--bg-card);
     border-radius: 20px;
     width: 100%;
     box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25);
@@ -145,7 +145,7 @@
 
   .modal-header {
     padding: 20px 24px;
-    border-bottom: 1px solid #e2e8f0;
+    border-bottom: 1px solid var(--border-color);
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -154,14 +154,14 @@
   .modal-title {
     font-size: 18px;
     font-weight: 800;
-    color: #0f172a;
+    color: var(--text-primary);
     margin: 0px;
   }
 
   .close-btn {
-    background: #f1f5f9;
+    background: var(--bg-subtle);
     border: none;
-    color: #64748b;
+    color: var(--text-secondary);
     cursor: pointer;
     display: flex;
     padding: 6px;
@@ -179,39 +179,39 @@
   .label {
     font-size: 13px;
     font-weight: 600;
-    color: #475569;
+    color: var(--text-secondary);
   }
 
   .input {
     padding: 12px 16px;
-    border: 1px solid #cbd5e1;
+    border: 1px solid var(--border-strong);
     border-radius: 10px;
     font-size: 14px;
-    color: #0f172a;
+    color: var(--text-primary);
     outline: none;
     transition: border-color 0.2s;
-    background: #f8fafc;
+    background: var(--bg-soft);
   }
 
   .modal-footer {
     padding: 20px 24px;
-    border-top: 1px solid #e2e8f0;
+    border-top: 1px solid var(--border-color);
     display: flex;
     justify-content: flex-end;
     gap: 12px;
-    background: #f8fafc;
+    background: var(--bg-soft);
     border-bottom-left-radius: 20px;
     border-bottom-right-radius: 20px;
   }
 
   .cancel-btn {
     padding: 10px 18px;
-    background: #fff;
-    border: 1px solid #cbd5e1;
+    background: var(--bg-card);
+    border: 1px solid var(--border-strong);
     border-radius: 10px;
     font-size: 14px;
     font-weight: 600;
-    color: #475569;
+    color: var(--text-secondary);
     cursor: pointer;
     transition: all 0.2s;
   }

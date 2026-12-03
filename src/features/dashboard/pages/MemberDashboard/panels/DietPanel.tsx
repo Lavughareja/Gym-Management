@@ -74,6 +74,8 @@ export function DietPanel() {
                 </div>
                 <button onClick={() => {
             const element = document.getElementById('normal-diet-plan-container');
+            // Render with light theme tokens so the PDF is readable even in dark mode
+            element?.classList.add("pdf-export");
             if (!element) return;
             const loadHtml2Pdf = () => new Promise(resolve => {
               if ((window as any).html2pdf) return resolve((window as any).html2pdf);
@@ -99,7 +101,7 @@ export function DietPanel() {
                   format: 'a4',
                   orientation: 'portrait'
                 }
-              }).from(element).save();
+              }).from(element).save().then(() => element?.classList.remove("pdf-export"), () => element?.classList.remove("pdf-export"));
             });
           }} onMouseOver={e => e.currentTarget.style.background = "var(--bg-hover)"} onMouseOut={e => e.currentTarget.style.background = "var(--bg-card)"} className="[background:var(--bg-card)] [border:1px_solid_var(--border-color)] py-2 px-4 rounded-[10px] text-[color:var(--text-primary)] font-semibold cursor-pointer text-[0.85rem] [box-shadow:0_1px_2px_rgba(0,0,0,0.05)] [transition:all_0.2s]">
                   Download PDF
@@ -368,13 +370,13 @@ export function DietPanel() {
             {dietPlans.length > 0 && dietPlans[0].days ? <div id="diet-plan-container">
                 {/* General Recommendations & Foods to Avoid */}
                 <div className="flex gap-4 flex-wrap mb-6">
-                  {dietPlans[0].foodsToAvoid?.length > 0 && <div className="flex-1 min-w-[280px] [background:#fef2f2] [border:1px_solid_#fecaca] p-4 rounded-xl">
+                  {dietPlans[0].foodsToAvoid?.length > 0 && <div className="flex-1 min-w-[280px] [background:color-mix(in_srgb,#ef4444_8%,transparent)] [border:1px_solid_color-mix(in_srgb,#ef4444_28%,transparent)] p-4 rounded-xl">
                       <h4 className="text-[#dc2626] font-extrabold mb-2 text-[0.95rem] flex items-center gap-1.5">🚫 Foods to Avoid</h4>
                       <ul className="pl-5 m-0 text-[0.85rem] text-[#7f1d1d] leading-[1.5]">
                         {dietPlans[0].foodsToAvoid.map((food: string, i: number) => <li key={i}>{food}</li>)}
                       </ul>
                     </div>}
-                  {dietPlans[0].generalRecommendations?.length > 0 && <div className="flex-1 min-w-[280px] [background:#ecfdf5] [border:1px_solid_#a7f3d0] p-4 rounded-xl">
+                  {dietPlans[0].generalRecommendations?.length > 0 && <div className="flex-1 min-w-[280px] [background:color-mix(in_srgb,#10b981_8%,transparent)] [border:1px_solid_color-mix(in_srgb,#10b981_28%,transparent)] p-4 rounded-xl">
                       <h4 className="text-[#059669] font-extrabold mb-2 text-[0.95rem] flex items-center gap-1.5">💡 General Recommendations</h4>
                       <ul className="pl-5 m-0 text-[0.85rem] text-[#065f46] leading-[1.5]">
                         {dietPlans[0].generalRecommendations.map((rec: string, i: number) => <li key={i}>{rec}</li>)}

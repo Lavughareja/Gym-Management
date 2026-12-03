@@ -116,7 +116,7 @@ const OverviewPanel: React.FC<Props> = ({
       </div>
 
       {expiringTrials.length > 0 && (
-        <div className="[background:#fffbeb] [border:1px_solid_#fef3c7] rounded-xl py-4 px-5 mb-5 flex items-center gap-3">
+        <div className="[background:color-mix(in_srgb,#f59e0b_8%,transparent)] [border:1px_solid_color-mix(in_srgb,#f59e0b_14%,transparent)] rounded-xl py-4 px-5 mb-5 flex items-center gap-3">
           <AlertTriangle size={24} color="#d97706" />
           <div className="flex-1">
             <h4 className="m-0 text-[#92400e] text-[16px]">{expiringTrials.length} Trial(s) Expiring Today!</h4>

@@ -161,6 +161,8 @@ const BMICalculator: React.FC = () => {
 
   const downloadReport = () => {
     const element = document.getElementById('bmi-report-content');
+    // Render with light theme tokens so the PDF is readable even in dark mode
+    element?.classList.add("pdf-export");
     if (!element) return;
     const loadHtml2Pdf = () => new Promise((resolve) => {
       if ((window as any).html2pdf) return resolve((window as any).html2pdf);
@@ -173,7 +175,7 @@ const BMICalculator: React.FC = () => {
       html2pdf().set({
         margin: 10, filename: 'Health_Monitor_Report.pdf', image: { type: 'jpeg', quality: 0.98 },
         html2canvas: { scale: 2, useCORS: true }, jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
-      }).from(element).save();
+      }).from(element).save().then(() => element?.classList.remove("pdf-export"), () => element?.classList.remove("pdf-export"));
     });
   };
 
@@ -289,7 +291,7 @@ const BMICalculator: React.FC = () => {
             </div>
 
             {estimatorError && (
-              <div className="[background:#fef2f2] [border:1px_solid_#fecaca] p-2 rounded-md text-[#dc2626] mb-4 text-[0.85rem]">
+              <div className="[background:color-mix(in_srgb,#ef4444_8%,transparent)] [border:1px_solid_color-mix(in_srgb,#ef4444_28%,transparent)] p-2 rounded-md text-[#dc2626] mb-4 text-[0.85rem]">
                 {estimatorError}
               </div>
             )}
@@ -333,17 +335,17 @@ const BMICalculator: React.FC = () => {
             </button>
           </div>
 
-          <div id="bmi-report-content" className="gym-card p-10 [border:1px_solid_var(--border-color)] rounded-[20px] [box-shadow:0_4px_12px_rgba(0,0,0,0.03)] [background:#fff]">
+          <div id="bmi-report-content" className="gym-card p-10 [border:1px_solid_var(--border-color)] rounded-[20px] [box-shadow:0_4px_12px_rgba(0,0,0,0.03)] [background:var(--bg-card)]">
             {/* Using #fff for pdf export clarity if body is dark, but normally would use var(--bg-card) */}
-            <div className="flex justify-between items-center [border-bottom:2px_solid_#e5e7eb] pb-5 mb-8">
-              <h2 className="text-[1.8rem] font-extrabold m-0 text-[#111827]">Health Report</h2>
+            <div className="flex justify-between items-center [border-bottom:2px_solid_var(--border-color)] pb-5 mb-8">
+              <h2 className="text-[1.8rem] font-extrabold m-0 text-[color:var(--text-primary)]">Health Report</h2>
               <img className="h-[40px] object-contain" src="/gym_logo.png" alt="GymInvite" />
             </div>
 
             <div className="grid [grid-template-columns:repeat(auto-fit,minmax(320px,1fr))] gap-8 mb-10">
               {/* BMI Widget */}
-              <div className="[background:#fff] p-6 rounded-2xl flex flex-col items-center">
-                <h3 className="text-[1.2rem] font-bold mt-0 mr-0 mb-6 ml-0 text-[#111827]">BMI Result</h3>
+              <div className="[background:var(--bg-card)] p-6 rounded-2xl flex flex-col items-center">
+                <h3 className="text-[1.2rem] font-bold mt-0 mr-0 mb-6 ml-0 text-[color:var(--text-primary)]">BMI Result</h3>
                 
                 {/* Visual Gauge */}
                 <div className="w-full relative mb-8 py-0 px-2.5">
@@ -372,7 +374,7 @@ const BMICalculator: React.FC = () => {
                   
                   {/* Ticks */}
                   {!useAsianCutoff ? (
-                    <div className="flex justify-between text-[0.75rem] text-[#6b7280] mt-2 py-0 px-[5%]">
+                    <div className="flex justify-between text-[0.75rem] text-[color:var(--text-secondary)] mt-2 py-0 px-[5%]">
                       <span>16</span>
                       <span>17</span>
                       <span>18.5</span>
@@ -382,7 +384,7 @@ const BMICalculator: React.FC = () => {
                       <span>40</span>
                     </div>
                   ) : (
-                    <div className="flex justify-between text-[0.75rem] text-[#6b7280] mt-2 py-0 px-[15%]">
+                    <div className="flex justify-between text-[0.75rem] text-[color:var(--text-secondary)] mt-2 py-0 px-[15%]">
                       <span>18.5</span>
                       <span>23</span>
                       <span>25</span>
@@ -408,15 +410,15 @@ const BMICalculator: React.FC = () => {
                 </div>
 
                 <div className="text-center mb-6">
-                  <span className="text-[1rem] text-[#6b7280] block mb-1">Your BMI is...</span>
-                  <div className="text-[2.5rem] font-extrabold text-[#111827] leading-[1]">{report.bmi.toFixed(2)}<span className="text-[1.2rem] font-bold">kg/m2</span></div>
+                  <span className="text-[1rem] text-[color:var(--text-secondary)] block mb-1">Your BMI is...</span>
+                  <div className="text-[2.5rem] font-extrabold text-[color:var(--text-primary)] leading-[1]">{report.bmi.toFixed(2)}<span className="text-[1.2rem] font-bold">kg/m2</span></div>
                   <div className="font-semibold text-[1.1rem] mt-2" style={{ color: report.bmiColor }}>{report.bmiCategory}</div>
                 </div>
 
                 {/* BMI Table */}
-                <div className="w-full [background:#fff] [border:1px_solid_#f3f4f6] rounded-2xl p-5 [box-shadow:0_4px_6px_-1px_rgba(0,0,0,0.05)]">
-                  <h4 className="mt-0 mr-0 mb-4 ml-0 text-[1.1rem] font-semibold text-[#111827]">BMI table for adults</h4>
-                  <div className="flex justify-between text-[#111827] font-semibold mb-3 text-[0.9rem]">
+                <div className="w-full [background:var(--bg-card)] [border:1px_solid_var(--border-color)] rounded-2xl p-5 [box-shadow:0_4px_6px_-1px_rgba(0,0,0,0.05)]">
+                  <h4 className="mt-0 mr-0 mb-4 ml-0 text-[1.1rem] font-semibold text-[color:var(--text-primary)]">BMI table for adults</h4>
+                  <div className="flex justify-between text-[color:var(--text-primary)] font-semibold mb-3 text-[0.9rem]">
                     <span>Category</span>
                     <span>BMI range -kg/m2</span>
                   </div>
@@ -433,7 +435,7 @@ const BMICalculator: React.FC = () => {
                         { label: "Obese Class II", range: "35-40" },
                         { label: "Obese Class III", range: ">40" }
                       ].map((item, i) => (
-                        <div className="flex justify-between" key={i} style={{ color: report.bmiCategory === item.label ? report.bmiColor : '#374151' }}>
+                        <div className="flex justify-between" key={i} style={{ color: report.bmiCategory === item.label ? report.bmiColor : 'var(--text-secondary)' }}>
                           <span className="flex items-center gap-1.5">
                             {report.bmiCategory === item.label ? <div className="w-0 h-0 [border-top:5px_solid_transparent] [border-bottom:5px_solid_transparent]" style={{ borderLeft: `6px solid ${report.bmiColor}` }}></div> : <div className="w-[6px]"></div>}
                             {item.label}
@@ -448,7 +450,7 @@ const BMICalculator: React.FC = () => {
                         { label: "Overweight", range: "23-25" },
                         { label: "Obese", range: "≥25" }
                       ].map((item, i) => (
-                        <div className="flex justify-between" key={i} style={{ color: report.bmiCategory === item.label ? report.bmiColor : '#374151' }}>
+                        <div className="flex justify-between" key={i} style={{ color: report.bmiCategory === item.label ? report.bmiColor : 'var(--text-secondary)' }}>
                           <span className="flex items-center gap-1.5">
                             {report.bmiCategory === item.label ? <div className="w-0 h-0 [border-top:5px_solid_transparent] [border-bottom:5px_solid_transparent]" style={{ borderLeft: `6px solid ${report.bmiColor}` }}></div> : <div className="w-[6px]"></div>}
                             {item.label}
@@ -462,15 +464,15 @@ const BMICalculator: React.FC = () => {
               </div>
 
               {/* Body Fat Widget */}
-              <div className="[background:#f9fafb] p-6 rounded-2xl [border:1px_solid_#e5e7eb] flex flex-col items-center text-center">
-                <span className="text-[0.9rem] text-[#6b7280] font-bold uppercase tracking-[1px] mb-2">Body Fat %</span>
+              <div className="[background:var(--bg-soft)] p-6 rounded-2xl [border:1px_solid_var(--border-color)] flex flex-col items-center text-center">
+                <span className="text-[0.9rem] text-[color:var(--text-secondary)] font-bold uppercase tracking-[1px] mb-2">Body Fat %</span>
                 {report.bodyFat !== null ? (
                   <>
                     <div className="text-[3.5rem] font-black leading-[1]" style={{ color: report.bfColor }}>{report.bodyFat}<span className="text-[1.5rem]">%</span></div>
                     <div className="py-1 px-3 rounded-[20px] font-extrabold text-[0.9rem] mt-3" style={{ background: `${report.bfColor}20`, color: report.bfColor }}>{report.bfCategory}</div>
                   </>
                 ) : (
-                  <div className="flex-1 flex flex-col items-center justify-center text-[#9ca3af]">
+                  <div className="flex-1 flex flex-col items-center justify-center text-[color:var(--text-muted)]">
                     <Info size={32} style={{ marginBottom: '8px' }} />
                     <span className="text-[0.9rem]">Not Provided</span>
                   </div>
@@ -479,7 +481,7 @@ const BMICalculator: React.FC = () => {
             </div>
 
             {/* Ideal Weight */}
-            <div className="[background:#ecfdf5] [border:1px_solid_#a7f3d0] rounded-2xl p-5 flex items-center gap-4 mb-8">
+            <div className="[background:color-mix(in_srgb,#10b981_8%,transparent)] [border:1px_solid_color-mix(in_srgb,#10b981_28%,transparent)] rounded-2xl p-5 flex items-center gap-4 mb-8">
               <div className="[background:#10b981] text-white p-3 rounded-[50%]">
                 <CheckCircle2 size={24} />
               </div>
@@ -490,7 +492,7 @@ const BMICalculator: React.FC = () => {
             </div>
 
             {/* Disclaimer */}
-            <div className="text-[0.8rem] text-[#6b7280] leading-[1.5] [border-top:1px_solid_#e5e7eb] pt-5">
+            <div className="text-[0.8rem] text-[color:var(--text-secondary)] leading-[1.5] [border-top:1px_solid_var(--border-color)] pt-5">
               <strong>Disclaimer:</strong> BMI and body fat estimates provided by this calculator are for informational purposes only and do not constitute a medical diagnosis. The standard BMI categories are intended for adults (18+). For a comprehensive health assessment, please consult a healthcare professional.
             </div>
           </div>

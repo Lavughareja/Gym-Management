@@ -81,8 +81,10 @@ const CaloriesCalculator: React.FC = () => {
 
   const handleExportPDF = async () => {
     setExportingPDF(true);
+    const element = document.getElementById("calories-report-content");
     try {
-      const element = document.getElementById("calories-report-content");
+      // Render with light theme tokens so the PDF is readable even in dark mode
+      element?.classList.add("pdf-export");
       if (!element) return;
 
       const loadHtml2Pdf = () => new Promise((resolve) => {
@@ -107,6 +109,7 @@ const CaloriesCalculator: React.FC = () => {
     } catch (err) {
       console.error("PDF export failed:", err);
     } finally {
+      element?.classList.remove("pdf-export");
       setExportingPDF(false);
     }
   };
@@ -201,7 +204,7 @@ const CaloriesCalculator: React.FC = () => {
         <div className="flex min-h-[80px] relative">
           
           {/* Left Side */}
-          <div className="flex-1 [background:#fff] py-4 px-5 flex flex-col justify-center">
+          <div className="flex-1 [background:var(--bg-card)] py-4 px-5 flex flex-col justify-center">
             <div className="flex items-center gap-2">
               <h4 className="m-0 text-[1.1rem] font-extrabold text-[color:var(--text-primary)]">{title}</h4>
               {isMaintain && <CheckCircle2 size={18} color="#10b981" />}
@@ -224,7 +227,7 @@ const CaloriesCalculator: React.FC = () => {
 
         {/* Expanded Macro Breakdown */}
         {isExpanded && (
-          <div className="pt-0 pr-5 pb-5 pl-5 [background:#fff] [border-top:1px_dashed_var(--border-color)]">
+          <div className="pt-0 pr-5 pb-5 pl-5 [background:var(--bg-card)] [border-top:1px_dashed_var(--border-color)]">
             {renderMacroBreakdown(value)}
           </div>
         )}

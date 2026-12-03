@@ -541,7 +541,7 @@ const PtManagementPanel: React.FC<Props> = ({ role, userId }) => {
           ["all", "All Members", <Users size={16} />]
         ].map(([key, label, icon]) => (
           <button className="flex items-center gap-2 py-2 px-4 rounded-lg cursor-pointer font-semibold text-[14px] [background:transparent] [transition:all_0.2s]" key={key as string} onClick={() => setViewTab(key as any)}
-            style={{ border: viewTab === key ? "1px solid #c7d2fe" : "1px solid var(--border-color)", color: viewTab === key ? "#6366f1" : "var(--text-muted)" }}>
+            style={{ border: viewTab === key ? "1px solid color-mix(in srgb, #6366f1 28%, transparent)" : "1px solid var(--border-color)", color: viewTab === key ? "#6366f1" : "var(--text-muted)" }}>
             {icon}
             {label as string}
           </button>
@@ -591,10 +591,10 @@ const PtManagementPanel: React.FC<Props> = ({ role, userId }) => {
                 )}
 
                 <div className="shrink-0 flex gap-3 items-center">
-                  <button className="py-2 px-4 rounded-lg [background:#eff6ff] text-[#6366f1] [border:1px_solid_#dbeafe] text-[13px] font-semibold flex items-center gap-1.5 cursor-pointer">
+                  <button className="py-2 px-4 rounded-lg [background:color-mix(in_srgb,#3b82f6_8%,transparent)] text-[#6366f1] [border:1px_solid_color-mix(in_srgb,#3b82f6_14%,transparent)] text-[13px] font-semibold flex items-center gap-1.5 cursor-pointer">
                     <Eye size={16} /> View Details
                   </button>
-                  <button className="p-2 rounded-lg [border:1px_solid_#fecaca] [background:none] text-[#f87171] cursor-pointer flex items-center"
+                  <button className="p-2 rounded-lg [border:1px_solid_color-mix(in_srgb,#ef4444_28%,transparent)] [background:none] text-[#f87171] cursor-pointer flex items-center"
                     onClick={e => { e.stopPropagation(); dispatch(removePtAssignmentAction(assignment._id)); }}>
                     <UserMinus size={16} />
                   </button>

@@ -206,13 +206,13 @@ const UserProfileModal: React.FC<Props> = ({ user, onClose, onSuccess }) => {
 
               <form onSubmit={handleProfileSubmit}>
                 {profileError && (
-                  <div className="[background:#fee2e2] [border:1px_solid_#fca5a5] rounded-lg py-2.5 px-3.5 mb-5 text-[#dc2626] text-[0.85rem]">
+                  <div className="[background:color-mix(in_srgb,#ef4444_14%,transparent)] [border:1px_solid_#fca5a5] rounded-lg py-2.5 px-3.5 mb-5 text-[#dc2626] text-[0.85rem]">
                     {profileError}
                   </div>
                 )}
                 
                 {profileSuccess && (
-                  <div className="[background:#dcfce7] [border:1px_solid_#86efac] rounded-lg py-2.5 px-3.5 mb-5 text-[#16a34a] text-[0.85rem]">
+                  <div className="[background:color-mix(in_srgb,#22c55e_14%,transparent)] [border:1px_solid_#86efac] rounded-lg py-2.5 px-3.5 mb-5 text-[#16a34a] text-[0.85rem]">
                     Profile updated successfully!
                   </div>
                 )}
@@ -276,7 +276,7 @@ const UserProfileModal: React.FC<Props> = ({ user, onClose, onSuccess }) => {
             <div className="flex-1 flex flex-col justify-center">
               {passSuccess ? (
                 <div className="text-center py-5 px-0">
-                  <div className="w-[56px] h-[56px] rounded-[50%] [background:#dcfce7] flex items-center justify-center mt-0 mr-auto mb-4 ml-auto">
+                  <div className="w-[56px] h-[56px] rounded-[50%] [background:color-mix(in_srgb,#22c55e_14%,transparent)] flex items-center justify-center mt-0 mr-auto mb-4 ml-auto">
                     <span className="text-[1.5rem] text-[#16a34a]">✓</span>
                   </div>
                   <p className="font-semibold text-[#16a34a] text-[1.1rem]">Password changed successfully!</p>
@@ -285,7 +285,7 @@ const UserProfileModal: React.FC<Props> = ({ user, onClose, onSuccess }) => {
               ) : (
                 <form onSubmit={handlePasswordSubmit}>
                   {passError && (
-                    <div className="[background:#fee2e2] [border:1px_solid_#fca5a5] rounded-lg py-2.5 px-3.5 mb-5 text-[#dc2626] text-[0.85rem]">
+                    <div className="[background:color-mix(in_srgb,#ef4444_14%,transparent)] [border:1px_solid_#fca5a5] rounded-lg py-2.5 px-3.5 mb-5 text-[#dc2626] text-[0.85rem]">
                       {passError}
                     </div>
                   )}

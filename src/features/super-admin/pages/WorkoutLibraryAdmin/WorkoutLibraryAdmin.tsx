@@ -90,7 +90,7 @@ const ImageUploader: React.FC<ImageUploaderProps> = ({ value, onChange, label, r
 
   return (
     <div className="mb-0">
-      <label className="text-[13px] font-semibold text-[#475569] mb-1.5 block">
+      <label className="text-[13px] font-semibold text-[color:var(--text-secondary)] mb-1.5 block">
         {label}{required && " *"}
       </label>
 
@@ -101,15 +101,15 @@ const ImageUploader: React.FC<ImageUploaderProps> = ({ value, onChange, label, r
           onDrop={(e) => { e.preventDefault(); setDragOver(false); const f = e.dataTransfer.files[0]; if (f) handleFile(f); }}
           onDragOver={(e) => { e.preventDefault(); setDragOver(true); }}
           onDragLeave={() => setDragOver(false)}
-          style={{ border: `2px dashed ${dragOver ? "var(--primary)" : "#cbd5e1"}`, background: dragOver ? "#eff6ff" : "#f8fafc", cursor: uploading ? "not-allowed" : "pointer" }}
+          style={{ border: `2px dashed ${dragOver ? "var(--primary)" : "var(--border-strong)"}`, background: dragOver ? "color-mix(in srgb, #3b82f6 8%, transparent)" : "var(--bg-soft)", cursor: uploading ? "not-allowed" : "pointer" }}
         >
           {uploading ? (
             <><Loader size={24} className="text-primary" style={{ animation: "spin 1s linear infinite", marginBottom: 8 }} />
-            <div className="text-[13px] text-[#64748b]">Uploading to Cloudinary…</div></>
+            <div className="text-[13px] text-[color:var(--text-secondary)]">Uploading to Cloudinary…</div></>
           ) : (
-            <><Upload size={24} color="#94a3b8" style={{ marginBottom: 8 }} />
-            <div className="text-[13px] font-semibold text-[#475569] mb-1">Click or drag & drop image</div>
-            <div className="text-[11px] text-[#94a3b8]">JPG, PNG, WEBP · Max 5MB</div></>
+            <><Upload size={24} className="text-[color:var(--text-muted)]" style={{ marginBottom: 8 }} />
+            <div className="text-[13px] font-semibold text-[color:var(--text-secondary)] mb-1">Click or drag & drop image</div>
+            <div className="text-[11px] text-[color:var(--text-muted)]">JPG, PNG, WEBP · Max 5MB</div></>
           )}
         </div>
       )}
@@ -117,7 +117,7 @@ const ImageUploader: React.FC<ImageUploaderProps> = ({ value, onChange, label, r
       {/* Preview */}
       {value && (
         <div className="relative">
-          <img className="w-full h-[140px] object-cover rounded-[10px] [border:1px_solid_#e2e8f0] block"
+          <img className="w-full h-[140px] object-cover rounded-[10px] [border:1px_solid_var(--border-color)] block"
             src={value} alt="preview"
           />
           <button className="absolute top-2 right-2 [background:rgba(0,0,0,0.6)] [border:none] rounded-[50%] text-[#fff] w-[28px] h-[28px] flex items-center justify-center cursor-pointer"
@@ -183,7 +183,7 @@ const VideoUploader: React.FC<VideoUploaderProps> = ({ value, onChange, label, r
 
   return (
     <div className="mb-0">
-      <label className="text-[13px] font-semibold text-[#475569] mb-1.5 block">
+      <label className="text-[13px] font-semibold text-[color:var(--text-secondary)] mb-1.5 block">
         {label}{required && " *"}
       </label>
 
@@ -194,18 +194,18 @@ const VideoUploader: React.FC<VideoUploaderProps> = ({ value, onChange, label, r
           onDrop={(e) => { e.preventDefault(); setDragOver(false); const f = e.dataTransfer.files[0]; if (f) handleFile(f); }}
           onDragOver={(e) => { e.preventDefault(); setDragOver(true); }}
           onDragLeave={() => setDragOver(false)}
-          style={{ border: `2px dashed ${dragOver ? "var(--primary)" : "#cbd5e1"}`, background: dragOver ? "#eff6ff" : "#f8fafc", cursor: uploading ? "not-allowed" : "pointer" }}
+          style={{ border: `2px dashed ${dragOver ? "var(--primary)" : "var(--border-strong)"}`, background: dragOver ? "color-mix(in srgb, #3b82f6 8%, transparent)" : "var(--bg-soft)", cursor: uploading ? "not-allowed" : "pointer" }}
         >
           {uploading ? (
             <><Loader size={24} className="text-primary" style={{ animation: "spin 1s linear infinite", marginBottom: 8 }} />
-            <div className="text-[13px] text-[#64748b] mb-1">Uploading video... {progress}%</div>
-            <div className="w-full [background:#e2e8f0] rounded-sm h-[6px] overflow-hidden mt-2">
+            <div className="text-[13px] text-[color:var(--text-secondary)] mb-1">Uploading video... {progress}%</div>
+            <div className="w-full [background:var(--border-color)] rounded-sm h-[6px] overflow-hidden mt-2">
               <div className="h-full bg-primary [transition:width_0.2s]" style={{ width: `${progress}%` }} />
             </div></>
           ) : (
-            <><Upload size={24} color="#94a3b8" style={{ marginBottom: 8 }} />
-            <div className="text-[13px] font-semibold text-[#475569] mb-1">Click or drag & drop video</div>
-            <div className="text-[11px] text-[#94a3b8]">MP4, WEBM · Max 50MB</div></>
+            <><Upload size={24} className="text-[color:var(--text-muted)]" style={{ marginBottom: 8 }} />
+            <div className="text-[13px] font-semibold text-[color:var(--text-secondary)] mb-1">Click or drag & drop video</div>
+            <div className="text-[11px] text-[color:var(--text-muted)]">MP4, WEBM · Max 50MB</div></>
           )}
         </div>
       )}
@@ -213,7 +213,7 @@ const VideoUploader: React.FC<VideoUploaderProps> = ({ value, onChange, label, r
       {/* Preview */}
       {value && (
         <div className="relative">
-          <video className="w-full h-[180px] object-contain rounded-[10px] [border:1px_solid_#e2e8f0] block [background:#000]"
+          <video className="w-full h-[180px] object-contain rounded-[10px] [border:1px_solid_var(--border-color)] block [background:#000]"
             src={value} controls
           />
           <button className="absolute top-2 right-2 [background:rgba(0,0,0,0.6)] [border:none] rounded-[50%] text-[#fff] w-[28px] h-[28px] flex items-center justify-center cursor-pointer z-10"
@@ -471,9 +471,9 @@ const WorkoutLibrary: React.FC = () => {
           <div className="center"><Loader size={32} className="text-primary" style={{ animation: "spin 1s linear infinite" }} /></div>
         ) : categories.length === 0 ? (
           <div className="empty">
-            <BookOpen size={48} color="#cbd5e1" />
-            <h3 className="mt-3 mr-0 mb-1 ml-0 text-[#64748b]">No Categories Yet</h3>
-            <p className="text-[#94a3b8] text-[14px]">Create your first workout category to get started.</p>
+            <BookOpen size={48} className="text-[color:var(--text-muted)]" />
+            <h3 className="mt-3 mr-0 mb-1 ml-0 text-[color:var(--text-secondary)]">No Categories Yet</h3>
+            <p className="text-[color:var(--text-muted)] text-[14px]">Create your first workout category to get started.</p>
             <button className="add-btn" onClick={openAddCat}><Plus size={16} /> Add Category</button>
           </div>
         ) : (
@@ -497,7 +497,7 @@ const WorkoutLibrary: React.FC = () => {
                   <div className="cat-name">{cat.name}</div>
                   <div className="cat-meta">
                     <span className="cat-count"><Video size={12} /> {cat.videoCount} video{cat.videoCount !== 1 ? "s" : ""}</span>
-                    <span className="pub-badge" style={{background: cat.isPublished ? "#dcfce7" : "#f1f5f9", color: cat.isPublished ? "#16a34a" : "#64748b" }}>
+                    <span className="pub-badge" style={{background: cat.isPublished ? "color-mix(in srgb, #22c55e 14%, transparent)" : "var(--bg-subtle)", color: cat.isPublished ? "#16a34a" : "var(--text-secondary)" }}>
                       {cat.isPublished ? <><Eye size={10} /> Published</> : <><EyeOff size={10} /> Draft</>}
                     </span>
                   </div>
@@ -528,9 +528,9 @@ const WorkoutLibrary: React.FC = () => {
           <div className="center"><Loader size={32} className="text-primary" style={{ animation: "spin 1s linear infinite" }} /></div>
         ) : videos.length === 0 ? (
           <div className="empty">
-            <Video size={48} color="#cbd5e1" />
-            <h3 className="mt-3 mr-0 mb-1 ml-0 text-[#64748b]">No Exercises Yet</h3>
-            <p className="text-[#94a3b8] text-[14px]">Add your first exercise to this category.</p>
+            <Video size={48} className="text-[color:var(--text-muted)]" />
+            <h3 className="mt-3 mr-0 mb-1 ml-0 text-[color:var(--text-secondary)]">No Exercises Yet</h3>
+            <p className="text-[color:var(--text-muted)] text-[14px]">Add your first exercise to this category.</p>
             <button className="add-btn" onClick={openAddVid}><Plus size={16} /> Add Exercise</button>
           </div>
         ) : (
@@ -544,7 +544,7 @@ const WorkoutLibrary: React.FC = () => {
                     <img src={v.thumbnailUrl} alt={v.title} className="vid-thumb"
                       onError={(e) => { (e.target as HTMLImageElement).style.display = "none"; }} />
                   ) : (
-                    <div className="vid-thumb-placeholder"><Video size={24} color="#94a3b8" /></div>
+                    <div className="vid-thumb-placeholder"><Video size={24} className="text-[color:var(--text-muted)]" /></div>
                   )}
                   <div className="vid-info">
                     <div className="vid-title">{v.title}</div>
