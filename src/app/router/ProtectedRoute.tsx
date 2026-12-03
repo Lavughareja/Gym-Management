@@ -1,5 +1,6 @@
 import React from "react";
 import { Navigate, useLocation } from "react-router-dom";
+import { ROUTES } from "./paths";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Types
@@ -37,14 +38,14 @@ export function isAuthenticated(): boolean {
 export function getDashboardRoot(role: UserRole): string {
   switch (role) {
     case "member":
-      return "/member/overview";
+      return ROUTES.memberHome;
     case "admin":
     case "owner":
     case "gymmanager":
     case "trainer":
-      return "/dashboard/overview";
+      return ROUTES.dashboardHome;
     default:
-      return "/login";
+      return ROUTES.login;
   }
 }
 
@@ -57,7 +58,7 @@ const ProtectedRoute: React.FC<ProtectedRouteProps> = ({ children, allowedRoles 
 
   // Not authenticated → go to login
   if (!isAuthenticated()) {
-    return <Navigate to="/login" state={{ from: location }} replace />;
+    return <Navigate to={ROUTES.login} state={{ from: location }} replace />;
   }
 
   const user = getStoredUser();

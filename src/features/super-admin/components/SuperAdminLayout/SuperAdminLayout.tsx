@@ -1,4 +1,5 @@
-import React, { useState } from "react";
+import React from "react";
+import { Navigate, useNavigate, useParams } from "react-router-dom";
 import { useDispatch } from "react-redux";
 import { 
   LayoutDashboard, 
@@ -9,12 +10,14 @@ import {
 } from "lucide-react";
 import type { AppDispatch } from "@/app/store";
 import { saLogout } from "@/features/super-admin/superAdminSlice";
+import { ROUTES, isSuperAdminTab } from "@/app/router/paths";
+import type { SuperAdminTab } from "@/app/router/paths";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // SuperAdminLayout — Sidebar + topbar shell for all super admin pages
 // ─────────────────────────────────────────────────────────────────────────────
 
-type NavTab = "dashboard" | "gyms" | "workout-library" | "faq" | "blogs" | "demo-requests";
+type NavTab = SuperAdminTab;
 
 interface SuperAdminLayoutProps {
   children: (tab: NavTab) => React.ReactNode;
@@ -30,14 +33,19 @@ const NAV_ITEMS: { id: NavTab; label: string; icon: React.ReactNode }[] = [
 ];
 
 const SuperAdminLayout: React.FC<SuperAdminLayoutProps> = ({ children }) => {
-  const [activeTab, setActiveTab] = useState<NavTab>("dashboard");
+  const { tab } = useParams<{ tab: string }>();
+  const navigate = useNavigate();
   const sidebarOpen = true;
   const dispatch = useDispatch<AppDispatch>();
+
+  // Active tab comes from the URL: /super-admin/:tab
+  if (!isSuperAdminTab(tab)) return <Navigate to={ROUTES.superAdminHome} replace />;
+  const activeTab: NavTab = tab;
 
   const handleLogout = () => {
     dispatch(saLogout());
     localStorage.removeItem("gym_auth_token");
-    window.history.pushState({}, "", "/super-admin");
+    window.history.pushState({}, "", ROUTES.superAdmin);
     window.location.reload();
   };
 
@@ -75,7 +83,7 @@ const SuperAdminLayout: React.FC<SuperAdminLayoutProps> = ({ children }) => {
                     : "3px solid transparent",
                 color: activeTab === item.id ? "#3b82f6" : "#475569",
               }}
-              onClick={() => setActiveTab(item.id)}
+              onClick={() => navigate(`${ROUTES.superAdmin}/${item.id}`)}
             >
               <span style={styles.navIcon}>{item.icon}</span>
               {sidebarOpen && <span style={styles.navLabel}>{item.label}</span>}
