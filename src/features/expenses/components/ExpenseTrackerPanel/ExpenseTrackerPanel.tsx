@@ -1,9 +1,14 @@
 import React, { useState, useEffect } from "react";
-import { Plus, X, Trash2, DollarSign, Loader, TrendingUp } from "lucide-react";
+import { Plus, X, Trash2, DollarSign, Loader } from "lucide-react";
 import { useAppDispatch } from "@/app/hooks";
 import { showSnackbar } from "@/components/GlobalSnackbar/snackbarSlice";
 import { getExpensesApi, getExpenseSummaryApi, addExpenseApi, deleteExpenseApi } from "@/features/expenses/expenseApi";
 import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from "recharts";
+import ChartCard from "@/components/charts/ChartCard";
+import ChartTooltip from "@/components/charts/ChartTooltip";
+import { SERIES, gridProps, xAxisProps, yAxisProps, areaProps, cursorLine, formatCompact, formatINR } from "@/components/charts/chartTheme";
+
+const shortDate = (val: string) => new Date(val).toLocaleDateString("en-GB", { day: "2-digit", month: "short" });
 
 const overlayStyle: React.CSSProperties = {
   position: "fixed", top: 0, left: 0, right: 0, bottom: 0,
@@ -100,40 +105,30 @@ const ExpenseTrackerPanel: React.FC = () => {
         </button>
       </div>
 
-      <div className="flex gap-5 mb-6 flex-wrap">
-        <div className="gym-card [flex:1_1_300px]">
-          <div className="flex items-center gap-3 mb-4">
-            <div className="w-[48px] h-[48px] rounded-xl [background:rgba(239,68,68,0.1)] flex items-center justify-center">
-              <TrendingUp size={24} style={{ color: "#ef4444" }} />
-            </div>
-            <div>
-              <p className="text-[0.9rem] text-[color:var(--text-secondary)] font-semibold">Total Spent (Last 30 Days)</p>
-              <h3 className="text-[1.8rem] font-bold text-[color:var(--text-primary)]">₹{totalSpent.toLocaleString()}</h3>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div className="gym-card mb-6">
-        <h3 className="text-[1.1rem] font-bold mb-4">Spending Trends</h3>
-        <div className="h-[300px] w-full">
-          <ResponsiveContainer width="100%" height="100%">
-            <AreaChart data={summary} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
-              <defs>
-                <linearGradient id="colorExpense" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="5%" stopColor="#ef4444" stopOpacity={0.3} />
-                  <stop offset="95%" stopColor="#ef4444" stopOpacity={0} />
-                </linearGradient>
-              </defs>
-              <XAxis dataKey="date" tickFormatter={(val) => new Date(val).toLocaleDateString('en-GB', { day: '2-digit', month: 'short' })} style={{ fontSize: 12, fill: "var(--text-secondary)" }} axisLine={false} tickLine={false} />
-              <YAxis style={{ fontSize: 12, fill: "var(--text-secondary)" }} axisLine={false} tickLine={false} />
-              <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="var(--border-color)" />
-              <Tooltip contentStyle={{ borderRadius: 8, border: "none", boxShadow: "0 4px 12px rgba(0,0,0,0.1)", background: "var(--bg-primary)", color: "var(--text-primary)" }} />
-              <Area type="monotone" dataKey="amount" name="Amount Spent" stroke="#ef4444" strokeWidth={2} fillOpacity={1} fill="url(#colorExpense)" />
-            </AreaChart>
-          </ResponsiveContainer>
-        </div>
-      </div>
+      <ChartCard
+        className="mb-6"
+        title="Spending"
+        description="Daily expenses, last 30 days"
+        value={formatINR(totalSpent)}
+        valueCaption={`spent · avg ${formatINR(totalSpent / 30)}/day`}
+        table={{
+          columns: ["Date", "Amount (₹)"],
+          rows: (summary || []).map((d: any) => [shortDate(d.date), Math.round(d.amount ?? 0)])
+        }}
+        empty={!summary?.length}
+        emptyMessage="No expenses recorded in the last 30 days."
+        height={240}
+      >
+        <ResponsiveContainer width="100%" height="100%">
+          <AreaChart data={summary} margin={{ top: 4, right: 4, left: -4, bottom: 0 }}>
+            <CartesianGrid {...gridProps} />
+            <XAxis dataKey="date" tickFormatter={shortDate} {...xAxisProps} />
+            <YAxis {...yAxisProps} width={52} tickFormatter={(v: number) => `₹${formatCompact(v)}`} />
+            <Tooltip content={<ChartTooltip labelFormatter={l => shortDate(String(l))} valueFormatter={formatINR} />} cursor={cursorLine} />
+            <Area dataKey="amount" name="Spent" {...areaProps(SERIES[0])} />
+          </AreaChart>
+        </ResponsiveContainer>
+      </ChartCard>
 
       <div className="gym-card">
         <h3 className="text-[1.1rem] font-bold mb-4">Recent Purchases</h3>

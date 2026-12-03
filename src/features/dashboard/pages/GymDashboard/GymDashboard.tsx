@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { LogOut, Settings, Sun, Moon, Dumbbell, Users, ClipboardList, LayoutDashboard, UserCog, UserCheck, Menu, Megaphone, Target, UserPlus, HeartPulse, Wallet, CalendarCheck } from "lucide-react";
+import { LogOut, Settings, Dumbbell, Users, ClipboardList, LayoutDashboard, UserCog, UserCheck, Megaphone, Target, UserPlus, HeartPulse, Wallet, CalendarCheck } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { useNavigate, useLocation, Navigate } from "react-router-dom";
 import { useAppDispatch, useAppSelector } from "@/app/hooks";
@@ -32,6 +32,7 @@ import TrialMembersPanel from "@/features/members/components/TrialMembersPanel/T
 import ExpenseTrackerPanel from "@/features/expenses/components/ExpenseTrackerPanel/ExpenseTrackerPanel";
 import UserProfileModal from "@/components/UserProfileModal/UserProfileModal";
 import TrialBanner from "@/components/TrialBanner/TrialBanner";
+import AppTopbar from "@/components/AppTopbar/AppTopbar";
 
 // â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 // Route Map â€” maps URL segments to panel IDs
@@ -190,8 +191,6 @@ const GymDashboard: React.FC<GymDashboardProps> = ({
     ]
   }];
   const settingsItem = { id: "settings", label: "Settings", icon: Settings, hide: role === "trainer" };
-  const activeLabel = [...navSections.flatMap(s => s.items), settingsItem].find(i => i.id === activeTab)?.label ?? "";
-  const initials = (userObj?.name || "U").split(" ").map((p: string) => p[0]).join("").slice(0, 2).toUpperCase();
   const renderNavItem = (item: { id: string; label: string; icon: LucideIcon }) => <li key={item.id}>
       <button type="button" className={`sidebar-menu-item w-full ${activeTab === item.id ? "active" : ""}`} aria-current={activeTab === item.id ? "page" : undefined} onClick={() => goToPanel(item.id)}>
         <item.icon />
@@ -223,48 +222,30 @@ const GymDashboard: React.FC<GymDashboardProps> = ({
 
         <div className="sidebar-footer">
           {!settingsItem.hide && <ul className="list-none">{renderNavItem(settingsItem)}</ul>}
-          <div className="profile-card">
-            <button type="button" className="flex items-center gap-2.5 min-w-0 flex-1 text-left cursor-pointer" onClick={() => setShowProfileModal(true)} title="Edit profile">
-              <div className="profile-avatar overflow-hidden" style={{
-              background: userObj.profilePicture ? "transparent" : "var(--primary)"
-            }}>
-                {userObj.profilePicture ? <img src={userObj.profilePicture} alt="" className="w-full h-full object-cover" /> : initials}
-              </div>
-              <div className="profile-info">
-                <span className="profile-name">{userObj?.name || "User"}</span>
-                <span className="profile-email capitalize">{role === "gymmanager" ? "Manager" : role || "Admin"}</span>
-              </div>
-            </button>
-            <button type="button" onClick={handleLogout} title="Log out" aria-label="Log out" className="btn-icon shrink-0">
-              <LogOut size={16} />
-            </button>
-          </div>
+          <button type="button" className="sidebar-menu-item is-danger w-full" onClick={handleLogout}>
+            <LogOut />
+            <span>Log out</span>
+          </button>
         </div>
       </aside>
 
       {/* Main Content */}
       <main className="main-content">
-        <header className="app-topbar">
-          <div className="flex items-center gap-2 min-w-0">
-            <button type="button" className="menu-toggle-btn" onClick={() => setSidebarOpen(true)} aria-label="Open menu">
-              <Menu />
-            </button>
-            <div className="min-w-0">
-              <p className="app-topbar-eyebrow truncate">{branding.gymName}</p>
-              <h2 className="app-topbar-title truncate">{activeLabel}</h2>
-            </div>
-          </div>
-          <div className="flex items-center gap-1.5">
-            <button type="button" className="btn-icon" onClick={() => setIsDarkMode(!isDarkMode)} aria-label={isDarkMode ? "Switch to light mode" : "Switch to dark mode"} title={isDarkMode ? "Light mode" : "Dark mode"}>
-              {isDarkMode ? <Sun size={18} /> : <Moon size={18} />}
-            </button>
-            <button type="button" className="app-topbar-avatar" onClick={() => setShowProfileModal(true)} aria-label="Edit profile" style={{
-            background: userObj.profilePicture ? "transparent" : "var(--primary)"
-          }}>
-              {userObj.profilePicture ? <img src={userObj.profilePicture} alt="" className="w-full h-full object-cover" /> : initials}
-            </button>
-          </div>
-        </header>
+        <AppTopbar
+          brandName={branding.gymName}
+          brandLogo={branding.logoUrl}
+          isDarkMode={isDarkMode}
+          onThemeChange={setIsDarkMode}
+          user={{
+            name: userObj?.name || "User",
+            email: userObj?.email,
+            roleLabel: role === "gymmanager" ? "Manager" : role ? role.charAt(0).toUpperCase() + role.slice(1) : "Admin",
+            picture: userObj.profilePicture
+          }}
+          onOpenMenu={() => setSidebarOpen(true)}
+          onEditProfile={() => setShowProfileModal(true)}
+          onLogout={handleLogout}
+        />
 
         {/* Trial countdown banner — only visible to unpaid admin/owner users */}
         <TrialBanner

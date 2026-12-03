@@ -2,9 +2,10 @@ import React, { useEffect } from "react";
 import { useAppDispatch, useAppSelector } from "@/app/hooks";
 import { fetchCrmDashboardAction } from "@/features/crm/crmActions";
 import { Users, PhoneCall, CalendarClock, UserCheck, TrendingUp, AlertTriangle } from "lucide-react";
-import { PieChart, Pie, Cell, Tooltip, ResponsiveContainer, BarChart, Bar, XAxis, YAxis, CartesianGrid, Legend } from "recharts";
-
-const COLORS = ['#0088FE', '#00C49F', '#FFBB28', '#FF8042', '#a28bfe', '#fd79a8'];
+import ChartCard from "@/components/charts/ChartCard";
+import BarList from "@/components/charts/BarList";
+import type { BarListItem } from "@/components/charts/BarList";
+import { formatCompact } from "@/components/charts/chartTheme";
 
 const CrmDashboard: React.FC = () => {
   const dispatch = useAppDispatch();
@@ -18,13 +19,12 @@ const CrmDashboard: React.FC = () => {
     return <div className="p-10 text-center">Loading dashboard...</div>;
   }
 
-  const formatDataForPie = (dataArray: any[]) => {
-    if (!dataArray || dataArray.length === 0) return [];
-    return dataArray.map((item) => ({ name: item._id, value: item.count }));
-  };
+  const toItems = (dataArray: { _id: string; count: number }[] | undefined): BarListItem[] =>
+    (dataArray ?? []).map((item) => ({ label: item._id || "Unknown", value: item.count }));
 
-  const sourceData = formatDataForPie(dashboard.sourceDistribution);
-  const statusData = formatDataForPie(dashboard.statusDistribution);
+  const sourceData = toItems(dashboard.sourceDistribution);
+  const statusData = toItems(dashboard.statusDistribution);
+  const totalLeads = sourceData.reduce((s, d) => s + d.value, 0);
 
   return (
     <div className="crm-dashboard">
@@ -85,54 +85,34 @@ const CrmDashboard: React.FC = () => {
         </div>
       </div>
 
-      <div className="dashboard-grid">
-        <div className="gym-card">
-          <h3 className="text-[1rem] font-bold text-[color:var(--text-primary)] mb-4">Lead Sources</h3>
-          {sourceData.length > 0 ? (
-             <div className="h-[300px]">
-              <ResponsiveContainer width="100%" height="100%">
-                <PieChart>
-                  <Pie
-                    data={sourceData}
-                    cx="50%"
-                    cy="50%"
-                    outerRadius={100}
-                    fill="#8884d8"
-                    dataKey="value"
-                    label={({ name, percent }) => `${name} ${((percent ?? 0) * 100).toFixed(0)}%`}
-                  >
-                    {sourceData.map((_, index) => (
-                      <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
-                    ))}
-                  </Pie>
-                  <Tooltip />
-                  <Legend />
-                </PieChart>
-              </ResponsiveContainer>
-            </div>
-          ) : (
-            <p className="text-muted">No data available.</p>
-          )}
-        </div>
+      <div className="grid gap-5 [grid-template-columns:repeat(auto-fit,minmax(320px,1fr))]">
+        <ChartCard
+          title="Lead sources"
+          description="Where your leads come from"
+          value={formatCompact(totalLeads)}
+          valueCaption="leads"
+          table={{ columns: ["Source", "Leads", "Share"], rows: sourceData.map(d => [d.label, d.value, `${Math.round((d.value / (totalLeads || 1)) * 100)}%`]) }}
+          empty={sourceData.length === 0}
+          emptyMessage="No leads yet."
+          height={180}
+          fluid
+        >
+          <BarList items={sourceData} showShare />
+        </ChartCard>
 
-        <div className="gym-card">
-          <h3 className="text-[1rem] font-bold text-[color:var(--text-primary)] mb-4">Lead Statuses</h3>
-          {statusData.length > 0 ? (
-             <div className="h-[300px]">
-              <ResponsiveContainer width="100%" height="100%">
-                <BarChart data={statusData}>
-                  <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="var(--border-color)" />
-                  <XAxis dataKey="name" stroke="var(--text-muted)" fontSize={12} />
-                  <YAxis stroke="var(--text-muted)" fontSize={12} />
-                  <Tooltip cursor={{ fill: 'rgba(255, 255, 255, 0.1)' }} contentStyle={{ backgroundColor: 'var(--panel-bg)', borderColor: 'var(--border-color)' }} />
-                  <Bar dataKey="value" fill="#00C49F" radius={[4, 4, 0, 0]} />
-                </BarChart>
-              </ResponsiveContainer>
-            </div>
-          ) : (
-            <p className="text-muted">No data available.</p>
-          )}
-        </div>
+        <ChartCard
+          title="Lead pipeline"
+          description="Leads at each status"
+          value={`${dashboard.conversionRate ?? 0}%`}
+          valueCaption="conversion rate"
+          table={{ columns: ["Status", "Leads"], rows: statusData.map(d => [d.label, d.value]) }}
+          empty={statusData.length === 0}
+          emptyMessage="No leads yet."
+          height={180}
+          fluid
+        >
+          <BarList items={statusData} sort={false} color="var(--chart-2)" />
+        </ChartCard>
       </div>
     </div>
   );

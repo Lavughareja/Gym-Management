@@ -1,6 +1,11 @@
-import { BarChart3, Loader, ChevronRight, CheckCircle2 } from "lucide-react";
+import { Loader, ChevronRight, CheckCircle2 } from "lucide-react";
 import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from "recharts";
 import { useMemberDashboardContext } from "../MemberDashboardContext";
+import ChartCard from "@/components/charts/ChartCard";
+import ChartTooltip from "@/components/charts/ChartTooltip";
+import { SERIES, gridProps, xAxisProps, yAxisProps, areaProps, cursorLine } from "@/components/charts/chartTheme";
+
+const weekday = (val: string) => new Date(val).toLocaleDateString(undefined, { weekday: "short" });
 
 export function OverviewPanel() {
   const {
@@ -20,6 +25,10 @@ export function OverviewPanel() {
     selectedDateLogs,
     weeklyStats,
   } = useMemberDashboardContext();
+  const weekDays: { gymMinutes?: number; workoutMinutes?: number }[] = weeklyStats?.dailyData ?? [];
+  const weekGymMinutes = weekDays.reduce((s, d) => s + (d.gymMinutes ?? 0), 0);
+  const weekWorkoutMinutes = weekDays.reduce((s, d) => s + (d.workoutMinutes ?? 0), 0);
+
   return (
     <div className="page-container">
       <header className="page-header">
@@ -128,48 +137,21 @@ export function OverviewPanel() {
           </div>
 
           {/* Weekly Stats side */}
-          {weeklyStats && <div className="gym-card [flex:2_1_500px] p-6">
-              <h3 className="text-[1.2rem] font-bold mb-4 flex items-center gap-2">
-                <BarChart3 size={20} color="var(--primary)" /> Weekly Overview
-              </h3>
-
-              <div className="h-[300px] w-full mb-6">
-                <ResponsiveContainer width="100%" height="100%">
-                  <AreaChart data={weeklyStats.dailyData} margin={{
-                top: 10,
-                right: 10,
-                left: -20,
-                bottom: 0
-              }}>
-                    <defs>
-                      <linearGradient id="colorGym" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="5%" stopColor="var(--primary)" stopOpacity={0.3} />
-                        <stop offset="95%" stopColor="var(--primary)" stopOpacity={0} />
-                      </linearGradient>
-                      <linearGradient id="colorWorkout" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="5%" stopColor="#10b981" stopOpacity={0.3} />
-                        <stop offset="95%" stopColor="#10b981" stopOpacity={0} />
-                      </linearGradient>
-                    </defs>
-                    <XAxis dataKey="date" tickFormatter={val => new Date(val).toLocaleDateString(undefined, {
-                  weekday: 'short'
-                })} axisLine={false} tickLine={false} className="text-[12px] [fill:var(--text-secondary)]" />
-                    <YAxis axisLine={false} tickLine={false} className="text-[12px] [fill:var(--text-secondary)]" />
-                    <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="var(--border-color)" />
-                    <Tooltip contentStyle={{
-                  borderRadius: 8,
-                  border: "none",
-                  boxShadow: "0 4px 12px rgba(0,0,0,0.1)",
-                  background: "var(--bg-primary)",
-                  color: "var(--text-primary)"
-                }} />
-                    <Area type="monotone" dataKey="gymMinutes" name="Gym Time (min)" stroke="var(--primary)" strokeWidth={2} fillOpacity={1} fill="url(#colorGym)" />
-                    <Area type="monotone" dataKey="workoutMinutes" name="Workout Time (min)" stroke="#10b981" strokeWidth={2} fillOpacity={1} fill="url(#colorWorkout)" />
-                  </AreaChart>
-                </ResponsiveContainer>
-              </div>
-
-              <h4 className="text-[1rem] font-semibold mb-3">Muscle Group Trends (vs Last Week)</h4>
+          {weeklyStats && <ChartCard
+              className="[flex:2_1_500px]"
+              title="Weekly overview"
+              description="Minutes in the gym and minutes training, last 7 days"
+              value={`${weekGymMinutes.toLocaleString("en-IN")} min`}
+              valueCaption={`in the gym · ${weekWorkoutMinutes.toLocaleString("en-IN")} min training`}
+              legend={[{ label: "Gym time", color: SERIES[0] }, { label: "Workout time", color: SERIES[1] }]}
+              table={{
+                columns: ["Day", "Gym time (min)", "Workout time (min)"],
+                rows: (weeklyStats.dailyData || []).map((d: any) => [weekday(d.date), d.gymMinutes ?? 0, d.workoutMinutes ?? 0])
+              }}
+              empty={!weeklyStats.dailyData?.length}
+              height={240}
+              footer={<div className="border-t border-[color:var(--border-color)] pt-4">
+              <h4 className="text-[14px] font-semibold mb-3 text-[color:var(--text-primary)]">Muscle group trends <span className="font-normal text-[color:var(--text-secondary)]">vs last week</span></h4>
               {weeklyStats.trends.length === 0 ? <div className="text-[0.9rem] text-[color:var(--text-muted)]">No trend data available yet.</div> : <div className="grid [grid-template-columns:repeat(auto-fill,minmax(180px,1fr))] gap-3">
                   {weeklyStats.trends.map((t: any) => <div key={t.bodyPart} className="[background:var(--bg-secondary)] p-3 rounded-xl [border:1px_solid_var(--border-color)]">
                       <div className="text-[0.85rem] text-[color:var(--text-secondary)] mb-1 font-semibold">{t.bodyPart}</div>
@@ -183,7 +165,19 @@ export function OverviewPanel() {
                       </div>
                     </div>)}
                 </div>}
-            </div>}
+              </div>}
+            >
+              <ResponsiveContainer width="100%" height="100%">
+                <AreaChart data={weeklyStats.dailyData} margin={{ top: 4, right: 4, left: -8, bottom: 0 }}>
+                  <CartesianGrid {...gridProps} />
+                  <XAxis dataKey="date" tickFormatter={weekday} {...xAxisProps} />
+                  <YAxis {...yAxisProps} />
+                  <Tooltip content={<ChartTooltip labelFormatter={l => weekday(String(l))} valueFormatter={v => `${v} min`} />} cursor={cursorLine} />
+                  <Area dataKey="gymMinutes" name="Gym time" {...areaProps(SERIES[0])} />
+                  <Area dataKey="workoutMinutes" name="Workout time" {...areaProps(SERIES[1])} />
+                </AreaChart>
+              </ResponsiveContainer>
+            </ChartCard>}
         </div>
       </div>
     </div>

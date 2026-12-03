@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Download, Calculator, CheckCircle2, AlertCircle, ChevronDown, ChevronRight, Zap } from 'lucide-react';
-import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip } from 'recharts';
+import SegmentedBar from '@/components/charts/SegmentedBar';
 
 const ACTIVITY_MULTIPLIERS: Record<string, number> = {
   BMR: 1,
@@ -13,9 +13,10 @@ const ACTIVITY_MULTIPLIERS: Record<string, number> = {
 };
 
 const MACRO_COLORS = {
-  protein: "#3b82f6", // Blue
-  carbs: "#f97316",   // Orange
-  fat: "#10b981",     // Green
+  // Reference palette slots 1-3 (validated all-pairs, white label ink)
+  protein: "#257de0", // blue
+  carbs: "#f47230",   // orange
+  fat: "#00b894",     // aqua
 };
 
 const CaloriesCalculator: React.FC = () => {
@@ -126,62 +127,32 @@ const CaloriesCalculator: React.FC = () => {
 
   const renderMacroBreakdown = (calories: number) => {
     const macros = getMacros(calories);
-    const data = [
-      { name: 'Protein', value: macros.protein, color: MACRO_COLORS.protein },
-      { name: 'Carbs', value: macros.carbs, color: MACRO_COLORS.carbs },
-      { name: 'Fat', value: macros.fat, color: MACRO_COLORS.fat }
+    // Split by calories (protein/carbs 4 kcal/g, fat 9 kcal/g) so the bar matches 30/40/30
+    const rows = [
+      { label: "Protein", grams: macros.protein, kcal: macros.protein * 4, color: MACRO_COLORS.protein },
+      { label: "Carbs", grams: macros.carbs, kcal: macros.carbs * 4, color: MACRO_COLORS.carbs },
+      { label: "Fat", grams: macros.fat, kcal: macros.fat * 9, color: MACRO_COLORS.fat }
     ];
+    const totalKcal = rows.reduce((s, r) => s + r.kcal, 0) || 1;
 
     return (
-      <div className="flex items-center gap-6 p-4 [background:rgba(0,0,0,0.02)] rounded-xl mt-3">
-        <div className="w-[120px] h-[120px]">
-          <ResponsiveContainer width="100%" height="100%">
-            <PieChart>
-              <Pie
-                data={data}
-                cx="50%"
-                cy="50%"
-                innerRadius={35}
-                outerRadius={55}
-                paddingAngle={2}
-                dataKey="value"
-                stroke="none"
-              >
-                {data.map((entry, index) => (
-                  <Cell key={`cell-${index}`} fill={entry.color} />
-                ))}
-              </Pie>
-              <Tooltip formatter={(value) => `${Number(value ?? 0).toFixed(1)}g`} />
-            </PieChart>
-          </ResponsiveContainer>
+      <div className="mt-3 flex flex-col gap-3 rounded-xl border border-[color:var(--border-color)] bg-[color:var(--bg-soft)] p-4">
+        <div className="flex items-baseline justify-between gap-2">
+          <span className="text-[13px] font-semibold text-[color:var(--text-primary)]">Recommended macros</span>
+          <span className="text-[12px] text-[color:var(--text-secondary)]">share of calories</span>
         </div>
-        <div className="flex flex-col gap-3 flex-1">
-          <div className="text-[0.85rem] font-bold text-[color:var(--text-secondary)] mb-1">Recommended Macros (30/40/30)</div>
-          
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2">
-              <div className="w-[12px] h-[12px] rounded-[3px]" style={{ background: MACRO_COLORS.protein }} />
-              <span className="text-[0.9rem] font-semibold text-[color:var(--text-primary)]">Protein (30%)</span>
-            </div>
-            <span className="font-extrabold">{macros.protein.toFixed(0)}g</span>
-          </div>
-
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2">
-              <div className="w-[12px] h-[12px] rounded-[3px]" style={{ background: MACRO_COLORS.carbs }} />
-              <span className="text-[0.9rem] font-semibold text-[color:var(--text-primary)]">Carbs (40%)</span>
-            </div>
-            <span className="font-extrabold">{macros.carbs.toFixed(0)}g</span>
-          </div>
-
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2">
-              <div className="w-[12px] h-[12px] rounded-[3px]" style={{ background: MACRO_COLORS.fat }} />
-              <span className="text-[0.9rem] font-semibold text-[color:var(--text-primary)]">Fat (30%)</span>
-            </div>
-            <span className="font-extrabold">{macros.fat.toFixed(0)}g</span>
-          </div>
-        </div>
+        <SegmentedBar label="Recommended macro split" segments={rows.map(r => ({ label: r.label, value: r.kcal, color: r.color }))} />
+        <ul className="grid list-none grid-cols-3 gap-2">
+          {rows.map(r => (
+            <li key={r.label} className="flex flex-col gap-0.5">
+              <span className="flex items-center gap-1.5 text-[12px] text-[color:var(--text-secondary)]">
+                <span className="h-2.5 w-2.5 rounded-[3px]" style={{ background: r.color }} />
+                {r.label} · {Math.round((r.kcal / totalKcal) * 100)}%
+              </span>
+              <span className="text-[15px] font-semibold tabular-nums text-[color:var(--text-primary)]">{r.grams.toFixed(0)} g</span>
+            </li>
+          ))}
+        </ul>
       </div>
     );
   };

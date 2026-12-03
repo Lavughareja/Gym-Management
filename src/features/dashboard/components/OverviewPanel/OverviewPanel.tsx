@@ -4,6 +4,9 @@ import { useAppSelector } from "@/app/hooks";
 import { getDashboardOverviewApi } from "@/features/dashboard/dashboardApi";
 import { getTrialsApi } from "@/features/members/trialApi";
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from "recharts";
+import ChartCard from "@/components/charts/ChartCard";
+import ChartTooltip from "@/components/charts/ChartTooltip";
+import { SERIES, gridProps, xAxisProps, yAxisProps, barProps, cursorBand, formatCompact } from "@/components/charts/chartTheme";
 
 interface Props {
   ownerName: string;
@@ -108,6 +111,22 @@ const OverviewPanel: React.FC<Props> = ({
     );
   }
 
+  // ── Joins chart data: merge member + PT monthly series by month name ──────
+  const isTrainer = role === 'trainer';
+  const memberSeries: { name: string; joined: number }[] = dashboardData.chartData || [];
+  const ptSeries: { name: string; joined: number }[] = dashboardData.ptChartData || [];
+  const joinSeries = isTrainer
+    ? [{ key: "members", label: "PT members", color: SERIES[0] }]
+    : [{ key: "members", label: "Members", color: SERIES[0] }, { key: "pt", label: "PT members", color: SERIES[1] }];
+  const monthNames = [...memberSeries.map(d => d.name), ...ptSeries.map(d => d.name).filter(n => !memberSeries.some(d => d.name === n))];
+  const joinData = monthNames.map(name => ({
+    name,
+    members: memberSeries.find(d => d.name === name)?.joined ?? 0,
+    pt: ptSeries.find(d => d.name === name)?.joined ?? 0,
+  }));
+  const totalJoined = joinData.reduce((s, d) => s + d.members, 0);
+  const totalPt = joinData.reduce((s, d) => s + d.pt, 0);
+
   return (
     <div className="page-container">
       <div className="page-header">
@@ -146,48 +165,33 @@ const OverviewPanel: React.FC<Props> = ({
         ))}
       </div>
 
-      {/* Chart Section */}
-      <div className="gym-card mb-5">
-        <h3 className="text-[1rem] font-bold text-[color:var(--text-primary)] mb-5">
-          {role === 'trainer' ? "PT Member Joins (This Year)" : "Member Joins (This Year)"}
-        </h3>
-        <div className="w-full h-[300px]">
-          <ResponsiveContainer width="100%" height="100%">
-            <BarChart data={dashboardData.chartData || []}>
-              <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="var(--border-color, #e5e7eb)" />
-              <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{ fontSize: 12, fill: "var(--text-muted, #6b7280)" }} />
-              <YAxis axisLine={false} tickLine={false} tick={{ fontSize: 12, fill: "var(--text-muted, #6b7280)" }} />
-              <Tooltip
-                contentStyle={{ borderRadius: 8, border: "none", boxShadow: "0 4px 6px -1px rgba(0, 0, 0, 0.1)" }}
-                cursor={{ fill: "rgba(37,99,235,0.05)" }}
-              />
-              <Bar dataKey="joined" fill="#2563eb" radius={[4, 4, 0, 0]} barSize={30} />
-            </BarChart>
-          </ResponsiveContainer>
-        </div>
-      </div>
-
-      {role !== 'trainer' && (
-        <div className="gym-card mb-5">
-          <h3 className="text-[1rem] font-bold text-[color:var(--text-primary)] mb-5">
-            PT Member Joins (This Year)
-          </h3>
-          <div className="w-full h-[300px]">
-            <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={dashboardData.ptChartData || []}>
-                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="var(--border-color, #e5e7eb)" />
-                <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{ fontSize: 12, fill: "var(--text-muted, #6b7280)" }} />
-                <YAxis axisLine={false} tickLine={false} tick={{ fontSize: 12, fill: "var(--text-muted, #6b7280)" }} />
-                <Tooltip
-                  contentStyle={{ borderRadius: 8, border: "none", boxShadow: "0 4px 6px -1px rgba(0, 0, 0, 0.1)" }}
-                  cursor={{ fill: "rgba(16,185,129,0.05)" }}
-                />
-                <Bar dataKey="joined" fill="#10b981" radius={[4, 4, 0, 0]} barSize={30} />
-              </BarChart>
-            </ResponsiveContainer>
-          </div>
-        </div>
-      )}
+      {/* Joins chart — members + PT as one grouped column chart */}
+      <ChartCard
+        className="mb-5"
+        title={isTrainer ? "PT member joins" : "Member joins"}
+        description={isTrainer ? "New PT members per month, this year" : "New members and PT members per month, this year"}
+        value={formatCompact(totalJoined)}
+        valueCaption={isTrainer ? "PT members this year" : `members this year · ${formatCompact(totalPt)} PT`}
+        legend={joinSeries.map(s => ({ label: s.label, color: s.color }))}
+        table={{
+          columns: ["Month", ...joinSeries.map(s => s.label)],
+          rows: joinData.map((d: Record<string, any>) => [d.name, ...joinSeries.map(s => d[s.key] ?? 0)])
+        }}
+        empty={joinData.length === 0}
+        height={260}
+      >
+        <ResponsiveContainer width="100%" height="100%">
+          <BarChart data={joinData} barGap={2} barCategoryGap="28%" margin={{ top: 4, right: 4, left: -8, bottom: 0 }}>
+            <CartesianGrid {...gridProps} />
+            <XAxis dataKey="name" {...xAxisProps} />
+            <YAxis {...yAxisProps} />
+            <Tooltip content={<ChartTooltip />} cursor={cursorBand} />
+            {joinSeries.map(s => (
+              <Bar key={s.key} dataKey={s.key} name={s.label} fill={s.color} {...barProps} />
+            ))}
+          </BarChart>
+        </ResponsiveContainer>
+      </ChartCard>
 
       <div className="dashboard-grid" style={{ gridTemplateColumns: role === 'trainer' ? '1fr' : undefined }}>
         {role !== 'trainer' && (
