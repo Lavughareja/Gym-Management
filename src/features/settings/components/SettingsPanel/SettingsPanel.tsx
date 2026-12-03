@@ -1,5 +1,6 @@
 import React, { useEffect, useState, useRef } from "react";
-import { Plus, X, Laptop, ShieldCheck, Wifi, MapPin, Loader, Image, Copy, Check, RefreshCw, Users, Pencil, Plug } from "lucide-react";
+import { Plus, X, Laptop, ShieldCheck, Wifi, MapPin, Loader, Image, Copy, Check, RefreshCw, Users, Pencil, Plug, Lock } from "lucide-react";
+import { useSearchParams } from "react-router-dom";
 import { useAppDispatch, useAppSelector } from "@/app/hooks";
 import { useSelector } from "react-redux";
 import type { RootState } from "@/app/store";
@@ -19,7 +20,8 @@ import { getOwnerBrandingApi, updateOwnerBrandingApi, uploadOwnerLogoApi, checkS
 import { setGymBranding } from "@/features/branding/whiteLabelSlice";
 import { showSnackbar } from "@/components/GlobalSnackbar/snackbarSlice";
 import { upgradeOrderApi, verifyUpgradeApi } from "@/features/payments/paymentApi";
-import { SUBSCRIPTION_PLANS, formatPlanPrice } from "@/config/plans";
+import { SUBSCRIPTION_PLANS, formatPlanPrice, planName, FEATURE_INFO, FEATURE_MIN_PLAN, CORE_FEATURES, type Feature } from "@/config/plans";
+import UpgradePrompt from "@/components/UpgradePrompt/UpgradePrompt";
 import { loadRazorpay } from "@/features/payments/utils/razorpay";
 
 interface Props {
@@ -68,14 +70,29 @@ const SettingsPanel: React.FC<Props> = ({ gymName }) => {
   const [subdomainStatus, setSubdomainStatus] = useState<"available" | "taken" | null>(null);
   const [copiedCode, setCopiedCode] = useState(false);
 
+  // Gym plan: which sections are unlocked
+  const subscription = useAppSelector((state) => state.subscription);
+  const hasFeature = (f: Feature) => !subscription.loaded || subscription.features.includes(f);
+  const hasBiometric = hasFeature("biometric");
+  const hasBranding = hasFeature("branding");
+
   useEffect(() => {
-    dispatch(fetchDevicesAction());
     fetchInvoiceSettings();
     fetchBranding();
   }, [dispatch]);
 
+  // Load devices only once the plan is known to include them (avoids a 403 on smaller plans)
+  useEffect(() => {
+    if (subscription.loaded && hasBiometric) dispatch(fetchDevicesAction());
+  }, [dispatch, subscription.loaded, hasBiometric]);
 
-  const [showUpgradeModal, setShowUpgradeModal] = useState(false);
+
+  // "Upgrade" buttons on locked pages open Settings with ?upgrade=1
+  const [searchParams, setSearchParams] = useSearchParams();
+  const [showUpgradeModal, setShowUpgradeModal] = useState(() => searchParams.get("upgrade") === "1");
+  useEffect(() => {
+    if (searchParams.get("upgrade") === "1") setSearchParams({}, { replace: true });
+  }, [searchParams, setSearchParams]);
   const [upgrading, setUpgrading] = useState(false);
 
   const handleUpgradePlan = async (plan: string) => {
@@ -155,13 +172,15 @@ const SettingsPanel: React.FC<Props> = ({ gymName }) => {
     price: formatPlanPrice(p.price),
     features: p.features,
     isPopular: !!p.popular,
+    // A paid owner cannot re-buy the plan they are on; during the trial they can.
+    isCurrent: !!user?.paymentStatus && subscription.plan === p.id,
   }));
 
   const renderUpgradePlanModal = () => {
     if (!showUpgradeModal) return null;
     return (
       <div style={overlayStyle}>
-        <div className="[background:white] rounded-2xl w-full max-w-[900px] relative max-h-[90vh] overflow-y-auto">
+        <div className="[background:var(--bg-card)] rounded-2xl w-full max-w-[760px] relative max-h-[90vh] overflow-y-auto">
           {/* Header */}
           <div className="pt-7 pr-8 pb-5 pl-8 [border-bottom:1px_solid_var(--border-color)] sticky top-0 [background:white] z-1 rounded-[16px_16px_0_0]">
             <button className="absolute top-5 right-5 [background:none] [border:none] cursor-pointer p-1" onClick={() => setShowUpgradeModal(false)}>
@@ -172,7 +191,7 @@ const SettingsPanel: React.FC<Props> = ({ gymName }) => {
           </div>
 
           {/* Plans Grid */}
-          <div className="grid [grid-template-columns:1fr_1fr_1fr_1fr] gap-4 pt-6 pr-8 pb-8 pl-8">
+          <div className="grid [grid-template-columns:repeat(auto-fit,minmax(240px,1fr))] gap-4 pt-6 pr-8 pb-8 pl-8">
             {upgradePlans.map(p => (
               <div className="rounded-2xl p-6 relative flex flex-col" key={p.id} style={{ border: p.isPopular ? "2px solid var(--primary)" : "1px solid var(--border-color)", boxShadow: p.isPopular ? "0 8px 32px rgba(59,130,246,0.15)" : "0 1px 4px rgba(0,0,0,0.05)" }}>
                 {p.isPopular && (
@@ -181,12 +200,12 @@ const SettingsPanel: React.FC<Props> = ({ gymName }) => {
                   </div>
                 )}
 
-                <h3 className="text-[1.05rem] font-bold text-[color:var(--text-primary)] mb-1">{p.name}</h3>
+                <h3 className="text-[1.05rem] font-bold text-[color:var(--text-primary)] mb-1">{p.name}{p.isCurrent && <span className="ml-2 align-middle text-[0.68rem] font-semibold py-0.5 px-2 rounded-full [background:var(--bg-secondary)] text-[color:var(--text-secondary)]">Current</span>}</h3>
                 <p className="text-[0.78rem] text-[color:var(--text-muted)] mb-4 min-h-[32px]">{p.desc}</p>
 
                 <div className="mb-5">
                   <span className="text-[1.8rem] font-extrabold text-[color:var(--text-primary)]">{p.price}</span>
-                  <span className="text-[color:var(--text-muted)] text-[0.85rem]">/mo</span>
+                  <span className="text-[color:var(--text-muted)] text-[0.85rem]">/year</span>
                 </div>
 
                 <ul className="[list-style:none] p-0 mt-0 mr-0 mb-5 ml-0 flex-1">
@@ -200,10 +219,10 @@ const SettingsPanel: React.FC<Props> = ({ gymName }) => {
 
                 <button className="w-full py-2.5 px-0 rounded-[10px] [border:none] font-semibold text-[0.9rem] text-white [transition:opacity_0.2s] flex items-center justify-center gap-1.5"
                   onClick={() => handleUpgradePlan(p.id)}
-                  disabled={upgrading}
-                  style={{ cursor: upgrading ? "not-allowed" : "pointer", background: p.isPopular ? "var(--primary)" : "#0f172a", opacity: upgrading ? 0.7 : 1 }}
+                  disabled={upgrading || p.isCurrent}
+                  style={{ cursor: upgrading || p.isCurrent ? "not-allowed" : "pointer", background: p.isPopular ? "var(--primary)" : "#0f172a", opacity: upgrading || p.isCurrent ? 0.6 : 1 }}
                 >
-                  {upgrading ? <Loader size={16} style={{ animation: "spin 1s linear infinite" }} /> : "Select Plan"}
+                  {upgrading ? <Loader size={16} style={{ animation: "spin 1s linear infinite" }} /> : p.isCurrent ? "Current Plan" : "Select Plan"}
                 </button>
               </div>
             ))}
@@ -389,15 +408,29 @@ const SettingsPanel: React.FC<Props> = ({ gymName }) => {
             <div>
               <h3 className="text-[1.1rem] font-bold text-[color:var(--text-primary)]">Subscription Plan</h3>
               <p className="text-[0.85rem] text-[color:var(--text-secondary)] mt-1">
-                Current Plan: <span className="font-semibold text-[color:var(--primary)]">{user.paymentStatus ? "Premium" : "Free Trial"}</span> 
+                Current Plan: <span className="font-semibold text-[color:var(--primary)]">{planName(subscription.plan)}{user.paymentStatus ? "" : " (Free Trial)"}</span>
                 {user.planEndDate && ` (Expires on ${new Date(user.planEndDate).toLocaleDateString('en-GB')})`}
               </p>
+              {subscription.loaded && (
+                <ul className="flex flex-wrap gap-x-4 gap-y-1.5 mt-3 mb-0 p-0 [list-style:none] text-[0.8rem]">
+                  {CORE_FEATURES.map((label) => (
+                    <li key={label} className="flex items-center gap-1.5 text-[color:var(--text-secondary)]"><Check size={13} color="var(--primary)" />{label}</li>
+                  ))}
+                  {(Object.keys(FEATURE_INFO) as Feature[]).map((f) => (
+                    <li key={f} className={`flex items-center gap-1.5 ${hasFeature(f) ? "text-[color:var(--text-secondary)]" : "text-[color:var(--text-muted)]"}`}
+                      title={hasFeature(f) ? undefined : `Available on the ${planName(FEATURE_MIN_PLAN[f])} plan`}>
+                      {hasFeature(f) ? <Check size={13} color="var(--primary)" /> : <Lock size={12} />}{FEATURE_INFO[f].label}
+                    </li>
+                  ))}
+                </ul>
+              )}
             </div>
             <button className="btn-blue" onClick={() => setShowUpgradeModal(true)}>
               Upgrade / Manage Plan
             </button>
           </div>
         )}
+        {!hasBiometric ? <UpgradePrompt feature="biometric" canUpgrade={user?.role === "admin" || user?.role === "owner"} compact onUpgrade={() => setShowUpgradeModal(true)} /> : (
         <div className="gym-card [grid-column:1_/_-1]">
           <div className="flex justify-between items-center flex-wrap gap-2.5 mb-5">
             <div>
@@ -492,6 +525,7 @@ const SettingsPanel: React.FC<Props> = ({ gymName }) => {
           )}
           <BridgeAgentManager />
         </div>
+        )}
 
         <div className="gym-card">
           <h3 className="text-[1.1rem] font-bold text-[color:var(--text-primary)] mb-5">Preferences</h3>
@@ -571,6 +605,7 @@ const SettingsPanel: React.FC<Props> = ({ gymName }) => {
       </div>
 
       {/* ── Gym Branding ─────────────────────────────────────────────── */}
+      {!hasBranding ? <div className="dashboard-grid mt-6"><UpgradePrompt feature="branding" canUpgrade={user?.role === "admin" || user?.role === "owner"} compact onUpgrade={() => setShowUpgradeModal(true)} /></div> : (
       <div className="gym-card [grid-column:1_/_-1]">
         <h3 className="text-[1.1rem] font-bold text-[color:var(--text-primary)] mb-1">Gym Branding</h3>
         <p className="text-[0.85rem] text-[color:var(--text-secondary)] mb-5">Customize your gym logo, colors, and subdomain</p>
@@ -743,6 +778,7 @@ const SettingsPanel: React.FC<Props> = ({ gymName }) => {
           {savingBranding ? <><Loader size={16} style={{ animation: "spin 1s linear infinite" }} /> Saving...</> : "Save Branding"}
         </button>
       </div>
+      )}
 
       {renderUpgradePlanModal()}
 

@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { LogOut, Settings, Dumbbell, Users, ClipboardList, LayoutDashboard, UserCog, UserCheck, Megaphone, Target, UserPlus, HeartPulse, Wallet, CalendarCheck } from "lucide-react";
+import { LogOut, Settings, Dumbbell, Users, ClipboardList, LayoutDashboard, UserCog, UserCheck, Megaphone, Target, UserPlus, HeartPulse, Wallet, CalendarCheck, Lock } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { useNavigate, useLocation, Navigate } from "react-router-dom";
 import { useAppDispatch, useAppSelector } from "@/app/hooks";
@@ -33,6 +33,9 @@ import ExpenseTrackerPanel from "@/features/expenses/components/ExpenseTrackerPa
 import UserProfileModal from "@/components/UserProfileModal/UserProfileModal";
 import TrialBanner from "@/components/TrialBanner/TrialBanner";
 import AppTopbar from "@/components/AppTopbar/AppTopbar";
+import UpgradePrompt from "@/components/UpgradePrompt/UpgradePrompt";
+import { fetchSubscriptionAction } from "@/features/subscription/subscriptionSlice";
+import type { Feature } from "@/config/plans";
 
 // â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 // Route Map â€” maps URL segments to panel IDs
@@ -115,6 +118,13 @@ const GymDashboard: React.FC<GymDashboardProps> = ({
     dispatch(fetchPlansAction());
   }, [dispatch, userObj?.role]);
 
+  // Gym plan → which modules are unlocked
+  useEffect(() => {
+    dispatch(fetchSubscriptionAction());
+  }, [dispatch]);
+  const subscription = useAppSelector(state => state.subscription);
+  const hasFeature = (feature?: Feature) => !feature || !subscription.loaded || subscription.features.includes(feature);
+
   // If at exactly /dashboard, redirect to /dashboard/overview
   useEffect(() => {
     if (location.pathname === "/dashboard" || location.pathname === "/dashboard/") {
@@ -163,38 +173,43 @@ const GymDashboard: React.FC<GymDashboardProps> = ({
   };
   const role = userObj?.role;
   const isOwner = role === "admin" || role === "owner";
-  const navSections: { title: string; items: { id: string; label: string; icon: LucideIcon; hide?: boolean }[] }[] = [{
+  type NavItem = { id: string; label: string; icon: LucideIcon; hide?: boolean; feature?: Feature };
+  const navSections: { title: string; items: NavItem[] }[] = [{
     title: "Workspace",
     items: [{ id: "overview", label: "Overview", icon: LayoutDashboard }]
   }, {
     title: "Members",
     items: [
       { id: "members", label: "Members", icon: Users },
-      { id: "crm", label: "Leads (CRM)", icon: Target, hide: !isOwner },
+      { id: "crm", label: "Leads (CRM)", icon: Target, hide: !isOwner, feature: "crm" },
       { id: "trial_members", label: "Trial Members", icon: UserPlus, hide: !isOwner },
       { id: "attendance", label: "Attendance", icon: CalendarCheck },
-      { id: "bmi", label: "BMI & Diet", icon: HeartPulse }
+      { id: "bmi", label: "BMI & Diet", icon: HeartPulse, feature: "health" }
     ]
   }, {
     title: "Team",
     items: [
       { id: "trainers", label: "Trainers", icon: Dumbbell, hide: role === "trainer" },
       { id: "managers", label: "Managers", icon: UserCog, hide: role === "gymmanager" || role === "trainer" },
-      { id: "pt", label: "Personal Training", icon: UserCheck }
+      { id: "pt", label: "Personal Training", icon: UserCheck, feature: "pt" }
     ]
   }, {
     title: "Business",
     items: [
       { id: "plans", label: "Plans", icon: ClipboardList },
-      { id: "expenses", label: "Expenses", icon: Wallet, hide: !isOwner },
-      { id: "events", label: "Announcements", icon: Megaphone }
+      { id: "expenses", label: "Expenses", icon: Wallet, hide: !isOwner, feature: "expenses" },
+      { id: "events", label: "Announcements", icon: Megaphone, feature: "announcements" }
     ]
   }];
-  const settingsItem = { id: "settings", label: "Settings", icon: Settings, hide: role === "trainer" };
-  const renderNavItem = (item: { id: string; label: string; icon: LucideIcon }) => <li key={item.id}>
+  const settingsItem: NavItem = { id: "settings", label: "Settings", icon: Settings, hide: role === "trainer" };
+  // Locked modules stay visible (with a lock) so owners can see what an upgrade adds.
+  const panelFeature = navSections.flatMap(s => s.items).find(i => i.id === activeTab)?.feature;
+  const lockedFeature = panelFeature && !hasFeature(panelFeature) ? panelFeature : null;
+  const renderNavItem = (item: NavItem) => <li key={item.id}>
       <button type="button" className={`sidebar-menu-item w-full ${activeTab === item.id ? "active" : ""}`} aria-current={activeTab === item.id ? "page" : undefined} onClick={() => goToPanel(item.id)}>
         <item.icon />
         <span>{item.label}</span>
+        {!hasFeature(item.feature) && <Lock size={13} className="ml-auto opacity-60" aria-label="Upgrade required" />}
       </button>
     </li>;
   return <div className="app-container">
@@ -254,6 +269,8 @@ const GymDashboard: React.FC<GymDashboardProps> = ({
           role={userObj.role || 'admin'}
         />
 
+        {lockedFeature && <UpgradePrompt feature={lockedFeature} canUpgrade={isOwner} />}
+        {!lockedFeature && <>
         {activeTab === "overview" && <OverviewPanel ownerName={userObj?.name || "Admin"} gymName={userObj?.gymId?.name || userObj?.name + "'s Gym" || "Your Gym"} role={userObj?.role || "admin"} canAddMember={!!userObj?.canAddMember} setActiveTab={(id: string) => goToPanel(id)} setShowAddMember={setShowAddMember} setShowAddTrainer={setShowAddTrainer} />}
         {activeTab === "crm" && <CrmPanel role={userObj?.role || "admin"} gymName={userObj?.gymId?.name || "Your Gym"} />}
         {activeTab === "trial_members" && <TrialMembersPanel />}
@@ -270,6 +287,7 @@ const GymDashboard: React.FC<GymDashboardProps> = ({
               <h2 className="text-[24px] mb-2.5">Coming Soon</h2>
               <p className="text-[color:var(--text-secondary)]">Your profile settings will be available here shortly.</p>
             </div>)}
+        </>}
       </main>
 
       {showProfileModal && <UserProfileModal user={{

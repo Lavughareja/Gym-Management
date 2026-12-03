@@ -11,7 +11,7 @@ import type { FeatureCategoryId, ShotKey } from "../content/features";
 import { TONES } from "../content/theme";
 import { SITE, CORE_KEYWORDS } from "../content/site";
 import { INTEGRATIONS } from "../content/integrations";
-import { SUBSCRIPTION_PLANS, formatPlanPrice } from "@/config/plans";
+import { SUBSCRIPTION_PLANS, formatPlanPrice, PRICE_SUFFIX } from "@/config/plans";
 import { usePublicFaqs } from "../hooks/usePublicFaqs";
 
 const AUDIENCE = [
@@ -333,8 +333,8 @@ const HomePage = () => {
 
       {/* ── Pricing teaser ───────────────────────────────────────────── */}
       <Section id="pricing" tone="soft">
-        <SectionHeading eyebrow="Pricing" title={<>Simple monthly pricing in <GradientText>₹</GradientText></>} lead={`Every plan starts with a ${SITE.trialDays}-day free trial. Pay monthly and upgrade whenever you grow.`} />
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <SectionHeading eyebrow="Pricing" title={<>Simple yearly pricing in <GradientText>₹</GradientText></>} lead={`Every plan starts with a ${SITE.trialDays}-day free trial. Pay once a year and upgrade to Premium whenever you need it.`} />
+        <div className="mx-auto grid max-w-[880px] gap-5 sm:grid-cols-2">
           {SUBSCRIPTION_PLANS.map((p) => {
             const card = (
               <div className="relative flex h-full flex-col rounded-[15px] bg-white p-6">
@@ -347,9 +347,9 @@ const HomePage = () => {
                 <p className="mt-1 text-[13.5px] text-slate-500">{p.tagline}</p>
                 <p className="mt-5 flex items-baseline gap-1">
                   <span className="text-[32px] font-extrabold tracking-[-0.02em] text-[#0b1020]">{formatPlanPrice(p.price)}</span>
-                  <span className="text-[14px] text-slate-500">/month</span>
+                  <span className="text-[14px] text-slate-500">{PRICE_SUFFIX}</span>
                 </p>
-                <p className="mt-3 text-[13.5px] text-[#334155]">{p.features[0]}</p>
+                <p className="mt-3 text-[13.5px] text-[#334155]">{p.highlight}</p>
               </div>
             );
             return p.popular ? (

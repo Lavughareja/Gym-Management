@@ -23,6 +23,9 @@ export const apiRoutes = {
   inviteManager: "/managers/invite",
   resendInvitation: "/managers/resend-invitation",
 
+  // ── Subscription (gym plan & unlocked features) ───────────────────────────
+  subscription: "/subscription",
+
   // ── Biometric Devices ─────────────────────────────────────────────────────
   devices: "/manager/devices",
 

@@ -11,6 +11,7 @@ import {
   Timer, Trophy, HeartPulse, Salad,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
+import type { Feature as PlanFeature } from "@/config/plans";
 
 export type FeatureCategoryId = "members" | "operations" | "billing" | "fitness";
 
@@ -41,6 +42,8 @@ export interface Feature {
   steps: { title: string; description: string }[];
   faqs: { q: string; a: string }[];
   related: string[];
+  /** Plan-gated module this feature belongs to (omit = included in every plan). Source of truth: config/plans.ts */
+  access?: PlanFeature;
 }
 
 export const FEATURES: Feature[] = [
@@ -83,6 +86,7 @@ export const FEATURES: Feature[] = [
   },
   {
     slug: "crm-leads",
+    access: "crm",
     name: "CRM & Leads",
     category: "members",
     icon: Target,
@@ -152,6 +156,7 @@ export const FEATURES: Feature[] = [
   },
   {
     slug: "pt-management",
+    access: "pt",
     name: "Personal Training (PT)",
     category: "members",
     icon: UserCheck,
@@ -185,6 +190,7 @@ export const FEATURES: Feature[] = [
   },
   {
     slug: "announcements",
+    access: "announcements",
     name: "Announcements",
     category: "members",
     icon: Megaphone,
@@ -284,6 +290,7 @@ export const FEATURES: Feature[] = [
   },
   {
     slug: "biometric-qr",
+    access: "biometric",
     name: "Biometric Integration",
     category: "operations",
     icon: Fingerprint,
@@ -351,6 +358,7 @@ export const FEATURES: Feature[] = [
   },
   {
     slug: "white-label-branding",
+    access: "branding",
     name: "Gym Branding (White-label)",
     category: "operations",
     icon: Palette,
@@ -363,13 +371,13 @@ export const FEATURES: Feature[] = [
     hero: {
       eyebrow: "Gym branding",
       title: "Your gym's brand, not ours",
-      lead: "Add your gym name, logo and colours. Staff and members see your brand across the dashboard and the member app, and Enterprise gyms get their own subdomain.",
+      lead: "Add your gym name, logo and colours. Staff and members see your brand across the dashboard and the member app, and Premium gyms get their own subdomain.",
     },
     shot: { key: "branding", alt: "GymInvite gym branding settings with logo and colours" },
     highlights: [
       { title: "Name and logo", description: "Shown in the sidebar, the member app and the browser tab." },
       { title: "Brand colours", description: "Buttons, charts and highlights follow your colours." },
-      { title: "Own subdomain", description: "Enterprise gyms run on their own subdomain, e.g. yourgym.gyminvite.com." },
+      { title: "Own subdomain", description: "Premium gyms run on their own subdomain, e.g. yourgym.gyminvite.com." },
     ],
     steps: [
       { title: "Upload your logo", description: "In Settings → Gym Branding." },
@@ -382,6 +390,7 @@ export const FEATURES: Feature[] = [
   },
   {
     slug: "expense-tracking",
+    access: "expenses",
     name: "Expense Tracking",
     category: "operations",
     icon: Wallet,
@@ -638,6 +647,7 @@ export const FEATURES: Feature[] = [
   },
   {
     slug: "bmi-macro-reports",
+    access: "health",
     name: "BMI & Health Reports",
     category: "fitness",
     icon: HeartPulse,
@@ -673,6 +683,7 @@ export const FEATURES: Feature[] = [
   },
   {
     slug: "ai-diet-generation",
+    access: "health",
     name: "AI Diet Plans",
     category: "fitness",
     icon: Salad,

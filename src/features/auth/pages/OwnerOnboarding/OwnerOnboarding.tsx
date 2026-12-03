@@ -4,6 +4,7 @@ import { useAppDispatch } from "@/app/hooks";
 import { registerOwnerAction } from "@/features/auth/authActions";
 import { createOrderAction, verifySignatureAction } from "@/features/payments/paymentActions";
 import { Check, Loader, Lock, Mail, Smartphone, Globe, Eye, EyeOff } from "lucide-react";
+import { SUBSCRIPTION_PLANS, PRICE_SUFFIX } from "@/config/plans";
 import type { PlanType } from "@/utils/constants";
 declare global {
   interface Window {
@@ -176,31 +177,16 @@ export const OwnerOnboarding: React.FC = () => {
     const rzp = new window.Razorpay(rzpOptions);
     rzp.open();
   };
-  const plans = [{
-    name: "Starter",
-    apiPlan: "starter" as PlanType,
-    price: 1999,
-    priceStr: "1,999",
-    desc: "For small gyms just getting started."
-  }, {
-    name: "Plus",
-    apiPlan: "plus" as PlanType,
-    price: 2999,
-    priceStr: "2,999",
-    desc: "Perfect for growing fitness centers."
-  }, {
-    name: "Professional",
-    apiPlan: "professional" as PlanType,
-    price: 4999,
-    priceStr: "4,999",
-    desc: "Everything you need to scale rapidly."
-  }, {
-    name: "Enterprise",
-    apiPlan: "enterprise" as PlanType,
-    price: 9999,
-    priceStr: "9,999",
-    desc: "For large franchises and networks."
-  }];
+  // Plans come from the shared config so signup, the website and Settings always match
+  const plans = SUBSCRIPTION_PLANS.map(p => ({
+    name: p.name,
+    apiPlan: p.id,
+    price: p.price,
+    priceStr: p.price.toLocaleString("en-IN"),
+    desc: p.tagline,
+    features: p.features,
+    popular: !!p.popular
+  }));
   return <div className="page-container min-h-screen flex flex-col [background:var(--bg-soft)]">
     {/* Header / Brand */}
     <div className="py-5 px-10 flex items-center justify-between [background:white] [border-bottom:1px_solid_var(--border)]">
@@ -355,7 +341,7 @@ export const OwnerOnboarding: React.FC = () => {
         {step === 3 && <div>
           <div className="text-center mb-8">
             <h2 className="text-[1.75rem] font-bold text-[color:var(--text-primary)]">Select Your Plan</h2>
-            <p className="text-[color:var(--text-secondary)] mt-2">Choose a plan to continue. You can upgrade or downgrade later.</p>
+            <p className="text-[color:var(--text-secondary)] mt-2">Choose a yearly plan to continue. You can upgrade to Premium later.</p>
           </div>
 
           <div className="grid [grid-template-columns:repeat(auto-fit,minmax(250px,1fr))] gap-6">
@@ -364,11 +350,10 @@ export const OwnerOnboarding: React.FC = () => {
               <p className="text-[0.85rem] text-[color:var(--text-secondary)] min-h-[40px]">{p.desc}</p>
               <div className="my-5 mx-0">
                 <span className="text-[2rem] font-extrabold">₹{p.priceStr}</span>
-                <span className="text-[color:var(--text-secondary)]">/mo</span>
+                <span className="text-[color:var(--text-secondary)]">{PRICE_SUFFIX}</span>
               </div>
               <ul className="[list-style:none] p-0 mt-0 mr-0 mb-6 ml-0 gap-3 flex flex-col flex-1">
-                <li className="flex items-center gap-2 text-[0.85rem]"><Check size={16} color="var(--primary)" /> No setup fees</li>
-                <li className="flex items-center gap-2 text-[0.85rem]"><Check size={16} color="var(--primary)" /> Full Access</li>
+                {p.features.map(f => <li key={f} className="flex items-center gap-2 text-[0.85rem]"><Check size={16} color="var(--primary)" /> {f}</li>)}
               </ul>
               <button className="btn-blue w-full justify-center mt-auto" onClick={() => handleStartTrial(p.apiPlan, p.price)} disabled={loading}>
                 {loading ? <Loader size={16} className="[animation:spin_1s_linear_infinite]" /> : "Pay Now"}

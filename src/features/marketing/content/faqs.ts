@@ -32,6 +32,6 @@ export const GENERAL_FAQS: { q: string; a: string }[] = [
   },
   {
     q: "How do I pay for GymInvite?",
-    a: "Plans are billed monthly in INR and paid securely online through Razorpay.",
+    a: "Plans are billed yearly in INR (Standard ₹15,999, Premium ₹19,999) and paid securely online through Razorpay.",
   },
 ];

@@ -94,7 +94,7 @@ const TrialExpired: React.FC = () => {
         currency: order.currency || 'INR',
         order_id: order.orderId,
         name: 'Gym Management',
-        description: `${plan.name} Plan - Monthly`,
+        description: `${plan.name} Plan - Yearly`,
         prefill: { email: order.email || '' },
         handler: async (response: any) => {
           // Step 4: Verify payment
@@ -180,7 +180,7 @@ const TrialExpired: React.FC = () => {
             <div className="te-plan-price">
               <span className="te-plan-currency">Rs.</span>
               <span className="te-plan-amount">{plan.priceDisplay}</span>
-              <span className="te-plan-period">/ month</span>
+              <span className="te-plan-period">/ year</span>
             </div>
 
             <hr className="te-plan-divider" />

@@ -13,6 +13,7 @@ import deviceReducer from "@/features/devices/deviceSlice";
 import ptReducer from "@/features/pt/ptSlice";
 import crmReducer from "@/features/crm/crmSlice";
 import whiteLabelReducer from "@/features/branding/whiteLabelSlice";
+import subscriptionReducer from "@/features/subscription/subscriptionSlice";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Redux Store
@@ -34,6 +35,7 @@ export const store = configureStore({
     pt:         ptReducer,
     crm:        crmReducer,
     whiteLabel: whiteLabelReducer,
+    subscription: subscriptionReducer,
   },
 });
 

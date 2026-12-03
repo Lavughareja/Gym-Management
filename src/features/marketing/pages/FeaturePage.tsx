@@ -1,12 +1,12 @@
 import { Link, Navigate, useParams } from "react-router-dom";
-import { ArrowRight, Check } from "lucide-react";
+import { ArrowRight, Check, Crown } from "lucide-react";
 import Seo from "../components/Seo";
 import { breadcrumbLd, faqLd, softwareLd } from "../content/structuredData";
 import { Breadcrumbs, ButtonLink, Container, CtaBanner, Eyebrow, FaqList, IconTile, ProductShot, Section, SectionHeading } from "../components/ui";
 import { FEATURE_CATEGORIES, getFeature } from "../content/features";
 import { TONES } from "../content/theme";
 import { SITE } from "../content/site";
-import { SUBSCRIPTION_PLANS } from "@/config/plans";
+import { SUBSCRIPTION_PLANS, FEATURE_MIN_PLAN, PLAN_ORDER, planName } from "@/config/plans";
 
 /** Template for every /features/:slug page — content comes from content/features.ts. */
 const FeaturePage = () => {
@@ -59,9 +59,23 @@ const FeaturePage = () => {
                   Book a demo
                 </ButtonLink>
               </div>
-              <p className="mt-4 text-[13.5px] text-slate-500">
-                {SITE.trialDays}-day free trial · No credit card required
-              </p>
+              <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-[13.5px] text-slate-500">
+                {feature.access && FEATURE_MIN_PLAN[feature.access] !== PLAN_ORDER[0] ? (
+                  <Link
+                    to="/pricing"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-amber-200 bg-amber-50 px-3 py-1 font-semibold text-amber-700 no-underline hover:bg-amber-100"
+                  >
+                    <Crown size={14} /> {planName(FEATURE_MIN_PLAN[feature.access])} plan
+                  </Link>
+                ) : (
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 font-semibold text-emerald-700">
+                    <Check size={14} strokeWidth={3} /> Included in every plan
+                  </span>
+                )}
+                <span>
+                  {SITE.trialDays}-day free trial · No credit card required
+                </span>
+              </div>
             </div>
             <div>
               {feature.shot.key === "mobile" ? (

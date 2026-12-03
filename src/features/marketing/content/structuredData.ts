@@ -19,7 +19,7 @@ export const softwareLd = (lowPrice: number, highPrice: number) => ({
   operatingSystem: "Web, Android, iOS (browser)",
   description: SITE.description,
   url: SITE.url,
-  offers: { "@type": "AggregateOffer", priceCurrency: "INR", lowPrice, highPrice, offerCount: 4 },
+  offers: { "@type": "AggregateOffer", priceCurrency: "INR", lowPrice, highPrice, offerCount: 2 },
 });
 
 export const faqLd = (faqs: { q: string; a: string }[]) => ({

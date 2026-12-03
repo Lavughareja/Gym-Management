@@ -29,10 +29,11 @@ export const PAYMENT_TOKEN_KEY = "gym_payment_token";
 
 // Plan identifiers
 export const PLANS = {
-  STARTER:      "starter",
-  PLUS:         "plus",
-  PROFESSIONAL: "professional",
-  ENTERPRISE:   "enterprise",
+  STANDARD: "standard",
+  PREMIUM:  "premium",
 } as const;
+
+/** Plan IDs used before the two-plan pricing. Old gyms are mapped onto the new plans (see config/plans.ts). */
+export type LegacyPlanType = "starter" | "plus" | "professional" | "enterprise";
 
 export type PlanType = (typeof PLANS)[keyof typeof PLANS];

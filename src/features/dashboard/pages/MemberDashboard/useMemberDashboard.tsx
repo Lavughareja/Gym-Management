@@ -14,6 +14,7 @@ import { getLatestBmiReportApi, uploadBmiReportApi } from "@/features/health/bmi
 import { getMemberDietHistoryApi, generateDietPlanApi, generateDietPlanFromWorkoutApi } from "@/features/health/dietApi";
 import { fetchMemberPtInfoAction, fetchPtWorkoutPlansAction, fetchPtDietPlansAction, fetchPtMeasurementsAction } from "@/features/pt/ptActions";
 import { DEFAULT_WORKOUTS, MEMBER_PANEL_ROUTES, getMemberPanelFromPath } from "./memberDashboardData";
+import { fetchSubscriptionAction } from "@/features/subscription/subscriptionSlice";
 import type { Tab } from "./memberDashboardData";
 
 /**
@@ -28,6 +29,11 @@ export function useMemberDashboard() {
     user
   } = useAppSelector(state => state.auth);
   const ptState = useAppSelector(s => s.pt);
+  // The gym's plan decides which member modules exist
+  const subscription = useAppSelector(s => s.subscription);
+  useEffect(() => {
+    dispatch(fetchSubscriptionAction());
+  }, [dispatch]);
   const {
     branding
   } = useSelector((state: RootState) => state.whiteLabel);
@@ -660,7 +666,7 @@ export function useMemberDashboard() {
   const currentXp = profile?.xp || 0;
   const nextLevelXp = currentLevel * 500;
   const progressPercent = Math.min(100, currentXp / nextLevelXp * 100);
-  const navItems: {
+  const allNavItems: {
     id: Tab;
     label: string;
     icon: React.FC<{
@@ -711,6 +717,12 @@ export function useMemberDashboard() {
     label: "Personal Trainer",
     icon: UserCheck as any
   }];
+  // Hide modules the gym's plan does not include (diet: BMI & diet feature; PT: personal training)
+  const memberTabFeature: Partial<Record<string, "health" | "pt">> = { diet: "health", pt: "pt" };
+  const navItems = allNavItems.filter(item => {
+    const feature = memberTabFeature[item.id];
+    return !feature || !subscription.loaded || subscription.features.includes(feature);
+  });
   const downloadDietPDF = () => {
     const element = document.getElementById('diet-plan-container');
     // Render with light theme tokens so the PDF is readable even in dark mode

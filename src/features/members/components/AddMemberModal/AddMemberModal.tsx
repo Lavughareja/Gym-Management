@@ -3,6 +3,7 @@ import { X, Loader2, CheckCircle2 } from 'lucide-react';
 import { useAppDispatch, useAppSelector } from '@/app/hooks';
 import { addMemberAction } from '@/features/members/memberActions';
 import { fetchDevicesAction } from '@/features/devices/deviceActions';
+import { selectHasFeature } from '@/features/subscription/subscriptionSlice';
 
 interface Props {
   onClose: () => void;
@@ -57,11 +58,15 @@ export const AddMemberModal: React.FC<Props> = ({ onClose, onSave }) => {
   const plans: any[] = Array.isArray(rawPlans) ? rawPlans : [];
   const devices: any[] = Array.isArray(rawDevices) ? rawDevices : [];
 
+  // Device fields only on plans with biometric integration
+  const hasBiometric = useAppSelector(selectHasFeature('biometric'));
+  const planLoaded = useAppSelector((state: any) => state.subscription.loaded);
+
   useEffect(() => {
-    if (devices.length === 0) {
+    if (planLoaded && hasBiometric && devices.length === 0) {
       dispatch(fetchDevicesAction());
     }
-  }, [dispatch, devices.length]);
+  }, [dispatch, devices.length, planLoaded, hasBiometric]);
 
   // Default website plans to show if user hasn't created any yet
   const defaultPlans = [
@@ -283,7 +288,7 @@ export const AddMemberModal: React.FC<Props> = ({ onClose, onSave }) => {
           </div>
 
           {/* Biometric Device User ID + Device */}
-          <div className="grid [grid-template-columns:1fr_1fr] gap-3.5 mb-2">
+          {hasBiometric && <div className="grid [grid-template-columns:1fr_1fr] gap-3.5 mb-2">
             <div>
               <label style={labelStyle}>Device User ID</label>
               <input
@@ -310,7 +315,7 @@ export const AddMemberModal: React.FC<Props> = ({ onClose, onSave }) => {
                 ))}
               </select>
             </div>
-          </div>
+          </div>}
 
           {/* Created Result */}
           {createdResult && (

@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
 import { Users, Plus, UserCircle, MoreVertical, Link2, UploadCloud } from 'lucide-react';
-import { useAppDispatch } from '@/app/hooks';
+import { useAppDispatch, useAppSelector } from '@/app/hooks';
 import { syncMemberToDeviceAction } from '@/features/members/memberActions';
 import { LinkDeviceUserModal } from '@/features/members/components/LinkDeviceUserModal/LinkDeviceUserModal';
+import { selectHasFeature } from '@/features/subscription/subscriptionSlice';
 
 interface MembersTableProps {
   members: any[];
@@ -48,6 +49,7 @@ export const MembersTable: React.FC<MembersTableProps> = ({ members, onAddMember
   const dispatch = useAppDispatch();
   const [contextMenu, setContextMenu] = useState<{ x: number, y: number, member: any } | null>(null);
   const [linkModalMember, setLinkModalMember] = useState<any>(null);
+  const hasBiometric = useAppSelector(selectHasFeature('biometric'));
 
   return (
     <div className="w-full">
@@ -190,6 +192,7 @@ export const MembersTable: React.FC<MembersTableProps> = ({ members, onAddMember
             >
               <UserCircle size={16} /> User Details
             </button>
+            {hasBiometric && <>
             <button className="w-full py-2.5 px-3 text-left [background:none] [border:none] text-[13px] font-semibold text-[color:var(--text-secondary)] cursor-pointer flex items-center gap-2.5 rounded-lg [transition:background_0.1s]"
               onClick={() => {
                 setLinkModalMember(contextMenu.member);
@@ -212,6 +215,7 @@ export const MembersTable: React.FC<MembersTableProps> = ({ members, onAddMember
             >
               <UploadCloud size={16} /> Push to Machine
             </button>
+            </>}
           </div>
         </>
       )}
