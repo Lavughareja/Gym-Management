@@ -277,9 +277,11 @@
     color: var(--danger);
   }
 
-  .sidebar-menu-item.is-danger:hover,
-  .sidebar-menu-item.is-danger:hover svg {
+  .sidebar-menu-item.is-danger:hover {
     background-color: var(--danger-light);
+  }
+
+  .sidebar-menu-item.is-danger:hover svg {
     color: var(--danger);
   }
 
