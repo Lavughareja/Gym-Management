@@ -11,6 +11,8 @@ export type DeviceProvider =
   | "custom"
   | "mock";
 
+export type ConnectionMode = "adms" | "agent" | "direct" | "webhook";
+
 export interface BiometricDevice {
   _id: string;
   id?: string;
@@ -25,6 +27,11 @@ export interface BiometricDevice {
   status?: string;
   lastPing?: string;
   lastSyncAt?: string;
+  lastPunchAt?: string | null;
+  connectionMode?: ConnectionMode;
+  timezoneOffsetMinutes?: number;
+  deviceKey?: string;
+  pendingCommands?: number;
 }
 
 export interface DevicePayload {
@@ -35,6 +42,22 @@ export interface DevicePayload {
   port?: number;
   commPassword?: string;
   machineDeviceId?: number;
+  connectionMode?: ConnectionMode;
+  timezoneOffsetMinutes?: number;
+}
+
+export interface ConnectionInfo {
+  adms: { host: string; port: number; path: string; note: string };
+  webhook: { url: string; header: string };
+  bridge: { apiBase: string };
+}
+
+export interface BridgeAgentInfo {
+  id: string;
+  name: string;
+  version?: string | null;
+  lastSeenAt?: string | null;
+  online: boolean;
 }
 
 export interface MachineUser {
@@ -82,3 +105,11 @@ export const getMachineUsersApi = async (id: string) => {
 export const syncAllDevicesApi = async () => {
   return await AxiosInstance.post(`${apiRoutes.devices}/sync-all`);
 };
+
+export const getConnectionInfoApi = async () => AxiosInstance.get(`${apiRoutes.devices}/connection-info`);
+export const getDiscoveredDevicesApi = async () => AxiosInstance.get(`${apiRoutes.devices}/discovered`);
+export const requestMachineUsersApi = async (id: string) => AxiosInstance.post(`${apiRoutes.devices}/${id}/request-users`);
+export const rotateDeviceKeyApi = async (id: string) => AxiosInstance.post(`${apiRoutes.devices}/${id}/rotate-key`);
+export const listBridgeAgentsApi = async () => AxiosInstance.get(`${apiRoutes.devices}/agents`);
+export const createBridgeAgentApi = async (name: string) => AxiosInstance.post(`${apiRoutes.devices}/agents`, { name });
+export const deleteBridgeAgentApi = async (id: string) => AxiosInstance.delete(`${apiRoutes.devices}/agents/${id}`);

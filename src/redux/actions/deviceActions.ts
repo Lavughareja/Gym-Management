@@ -73,9 +73,10 @@ export const testDeviceConnectionAction = (id: string) => async (dispatch: AppDi
 export const syncDeviceLogsAction = (id: string) => async (dispatch: AppDispatch) => {
   try {
     const res = await syncDeviceLogsApi(id);
-    const { message, totalFetched, matchedAndSaved, duplicatesSkipped } = res.data || {};
+    const { message, totalFetched, matchedAndSaved, duplicatesSkipped, mode } = res.data || {};
+    // Only direct sync returns real counts; cloud/agent modes just request a sync, so show the note instead.
     const summary =
-      typeof totalFetched === "number"
+      mode === "direct" && typeof totalFetched === "number"
         ? `Fetched ${totalFetched}, saved ${matchedAndSaved ?? 0}, skipped ${duplicatesSkipped ?? 0}`
         : message || "Logs synced successfully";
     dispatch(showSnackbar({ message: summary, type: "success" }));

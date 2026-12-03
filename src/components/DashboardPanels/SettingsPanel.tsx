@@ -12,7 +12,8 @@ import {
   syncDeviceLogsAction,
   syncAllDevicesAction,
 } from "../../redux/actions/deviceActions";
-import { getMachineUsersApi, type MachineUser, type DeviceProvider } from "../../services/apis/biometricApis";
+import { getMachineUsersApi, getDiscoveredDevicesApi, requestMachineUsersApi, type MachineUser, type DeviceProvider, type ConnectionMode } from "../../services/apis/biometricApis";
+import { CONNECTION_METHODS, SetupGuide, BridgeAgentManager, modeLabel } from "./BiometricSetup";
 import { getGymInvoiceSettingsApi, updateGymInvoiceSettingsApi } from "../../services/apis/invoiceApis";
 import { getOwnerBrandingApi, updateOwnerBrandingApi, uploadOwnerLogoApi, checkSubdomainApi } from "../../services/apis/whiteLabelApis";
 import { setGymBranding } from "../../redux/slices/whiteLabelSlice";
@@ -37,9 +38,17 @@ const SettingsPanel: React.FC<Props> = ({ gymName }) => {
   const { user }: any = useSelector((state: RootState) => state.auth);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
-  const [showAddDevice, setShowAddDevice] = useState(false);
-  const [newDevice, setNewDevice] = useState({ name: "", serialNumber: "", ipAddress: "", provider: "Essl" });
-  const [addingDevice, setAddingDevice] = useState(false);
+  const [showDeviceModal, setShowDeviceModal] = useState(false);
+  const [editingDevice, setEditingDevice] = useState<any>(null);
+  const [deviceForm, setDeviceForm] = useState({ name: "", serialNumber: "", provider: "zkteco", ipAddress: "", port: "4370", commPassword: "0", machineDeviceId: "1", connectionMode: "adms" as ConnectionMode, timezoneOffsetMinutes: "330" });
+  const [deviceFormError, setDeviceFormError] = useState("");
+  const [savingDevice, setSavingDevice] = useState(false);
+  const [syncingAll, setSyncingAll] = useState(false);
+  const [discovered, setDiscovered] = useState<{ serialNumber: string; ip?: string | null; lastSeenAt: string }[]>([]);
+  const [machineUsersDeviceId, setMachineUsersDeviceId] = useState<string | null>(null);
+  const [deviceActionLoading, setDeviceActionLoading] = useState<Record<string, string>>({});
+  const [syncLogResults, setSyncLogResults] = useState<Record<string, any>>({});
+  const [machineUsersModal, setMachineUsersModal] = useState<{ deviceName: string; loading: boolean; total: number; users: any[]; error?: string } | null>(null);
 
   const [invoiceSettings, setInvoiceSettings] = useState({ address: "", phone: "", gstNumber: "", invoiceTerms: "" });
   const [savingInvoice, setSavingInvoice] = useState(false);
@@ -359,16 +368,65 @@ const SettingsPanel: React.FC<Props> = ({ gymName }) => {
     }
   };
 
-  const handleAddDevice = async () => {
-    if (!newDevice.name || !newDevice.serialNumber || !newDevice.ipAddress) return;
-    setAddingDevice(true);
-    const success = await dispatch(addDeviceAction(newDevice));
-    setAddingDevice(false);
-    if (success) {
-      setShowAddDevice(false);
-      setNewDevice({ name: "", serialNumber: "", ipAddress: "", provider: "Essl" });
+  const openAddModal = () => {
+    setEditingDevice(null);
+    setDeviceForm({ name: "", serialNumber: "", provider: "zkteco", ipAddress: "", port: "4370", commPassword: "0", machineDeviceId: "1", connectionMode: "adms" as ConnectionMode, timezoneOffsetMinutes: "330" });
+    setDeviceFormError("");
+    setShowDeviceModal(true);
+    getDiscoveredDevicesApi().then((r) => setDiscovered(r.data.devices || [])).catch(() => setDiscovered([]));
+  };
+
+  const openEditModal = (d: any) => {
+    setEditingDevice(d);
+    setDeviceForm({ name: d.name || "", serialNumber: d.serialNumber || "", provider: (d.provider || "zkteco").toLowerCase(), ipAddress: d.ipAddress || "", port: d.port != null ? String(d.port) : "4370", commPassword: "", machineDeviceId: d.machineDeviceId != null ? String(d.machineDeviceId) : "1", connectionMode: (d.connectionMode || "adms") as ConnectionMode, timezoneOffsetMinutes: d.timezoneOffsetMinutes != null ? String(d.timezoneOffsetMinutes) : "330" });
+    setDeviceFormError("");
+    setShowDeviceModal(true);
+  };
+
+  const handleSaveDevice = async () => {
+    setDeviceFormError("");
+    if (!deviceForm.name.trim()) { setDeviceFormError("Device name is required."); return; }
+    if (!deviceForm.serialNumber.trim()) { setDeviceFormError("Serial number is required."); return; }
+    if ((deviceForm.connectionMode === "direct" || deviceForm.connectionMode === "agent") && !deviceForm.ipAddress.trim()) { setDeviceFormError("IP address is required for this connection method."); return; }
+    const payload: any = { name: deviceForm.name.trim(), serialNumber: deviceForm.serialNumber.trim(), provider: deviceForm.provider, connectionMode: deviceForm.connectionMode, timezoneOffsetMinutes: Number(deviceForm.timezoneOffsetMinutes) };
+    if (deviceForm.ipAddress.trim()) payload.ipAddress = deviceForm.ipAddress.trim();
+    if (deviceForm.port) payload.port = Number(deviceForm.port);
+    if (deviceForm.machineDeviceId) payload.machineDeviceId = Number(deviceForm.machineDeviceId);
+    if (deviceForm.commPassword) payload.commPassword = deviceForm.commPassword;
+    setSavingDevice(true);
+    const ok = editingDevice
+      ? await dispatch(updateDeviceAction(editingDevice._id || editingDevice.id, payload))
+      : await dispatch(addDeviceAction(payload));
+    setSavingDevice(false);
+    if (ok) setShowDeviceModal(false);
+  };
+
+  const handleTestConn = async (id: string) => {
+    setDeviceActionLoading(p => ({ ...p, [id]: "test" }));
+    await dispatch(testDeviceConnectionAction(id));
+    setDeviceActionLoading(p => { const n = { ...p }; delete n[id]; return n; });
+  };
+
+  const handleSyncLogs = async (id: string) => {
+    setDeviceActionLoading(p => ({ ...p, [id]: "sync" }));
+    const res = await dispatch(syncDeviceLogsAction(id));
+    if (res) setSyncLogResults(p => ({ ...p, [id]: res }));
+    setDeviceActionLoading(p => { const n = { ...p }; delete n[id]; return n; });
+  };
+
+  const handleMachineUsers = async (device: any) => {
+    const id = device._id || device.id;
+    setMachineUsersDeviceId(id);
+    setMachineUsersModal({ deviceName: device.name, loading: true, total: 0, users: [] });
+    try {
+      const res = await getMachineUsersApi(id);
+      setMachineUsersModal({ deviceName: device.name, loading: false, total: res.data?.totalMachineUsers ?? res.data?.users?.length ?? 0, users: res.data?.users || [] });
+    } catch (e: any) {
+      setMachineUsersModal({ deviceName: device.name, loading: false, total: 0, users: [], error: e?.response?.data?.message || "Failed to load" });
     }
   };
+
+  const handleSyncAll = async () => { setSyncingAll(true); await dispatch(syncAllDevicesAction()); setSyncingAll(false); };
 
   return (
     <div className="page-container">
@@ -394,15 +452,23 @@ const SettingsPanel: React.FC<Props> = ({ gymName }) => {
             </button>
           </div>
         )}
-        <div className="gym-card">
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 20 }}>
+        <div className="gym-card" style={{ gridColumn: "1 / -1" }}>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 10, marginBottom: 20 }}>
             <div>
               <h3 style={{ fontSize: "1.1rem", fontWeight: 700, color: "var(--text-primary)" }}>Biometric Devices</h3>
               <p style={{ fontSize: "0.85rem", color: "var(--text-secondary)", marginTop: 4 }}>Connected hardware for attendance</p>
             </div>
-            <button className="btn-blue-outline" style={{ padding: "6px 12px", fontSize: "0.8rem" }} onClick={() => setShowAddDevice(true)}>
-              <Plus size={14} /> Add Device
-            </button>
+            <div style={{ display: "flex", gap: 8 }}>
+              {devices.length > 0 && (
+                <button className="btn-blue-outline" style={{ padding: "6px 12px", fontSize: "0.8rem", display: "flex", alignItems: "center", gap: 5 }} disabled={syncingAll} onClick={handleSyncAll}>
+                  {syncingAll ? <Loader size={13} style={{ animation: "spin 1s linear infinite" }} /> : <RefreshCw size={13} />}
+                  {syncingAll ? "Syncing..." : "Sync All Devices"}
+                </button>
+              )}
+              <button className="btn-blue-outline" style={{ padding: "6px 12px", fontSize: "0.8rem", display: "flex", alignItems: "center", gap: 5 }} onClick={openAddModal}>
+                <Plus size={13} /> Add Device
+              </button>
+            </div>
           </div>
 
           {loading ? (
@@ -411,36 +477,74 @@ const SettingsPanel: React.FC<Props> = ({ gymName }) => {
             <div style={{ textAlign: "center", padding: "30px 20px", border: "1px dashed var(--border-color)", borderRadius: 8 }}>
               <Laptop size={32} style={{ color: "var(--text-muted)", margin: "0 auto 12px" }} />
               <p style={{ fontSize: "0.9rem", color: "var(--text-secondary)", marginBottom: 12 }}>No devices configured</p>
-              <button className="btn-blue" style={{ margin: "0 auto", padding: "6px 16px", fontSize: "0.8rem" }} onClick={() => setShowAddDevice(true)}>Configure Now</button>
+              <button className="btn-blue" style={{ margin: "0 auto", padding: "6px 16px", fontSize: "0.8rem" }} onClick={openAddModal}>Configure Now</button>
             </div>
           ) : (
-            <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-              {devices.map((device: any) => (
-                <div key={device._id || device.id} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "12px", background: "var(--bg-secondary)", borderRadius: 8, border: "1px solid var(--border-color)" }}>
-                  <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-                    <div style={{ width: 40, height: 40, borderRadius: 8, background: "rgba(37,99,235,0.1)", display: "flex", alignItems: "center", justifyContent: "center" }}>
-                      <Laptop size={20} style={{ color: "var(--primary)" }} />
+            <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+              {devices.map((device: any) => {
+                const dId = device._id || device.id;
+                const act = deviceActionLoading[dId];
+                const sr = syncLogResults[dId];
+                return (
+                  <div key={dId} style={{ padding: "14px 16px", background: "var(--bg-secondary)", borderRadius: 10, border: "1px solid var(--border-color)" }}>
+                    <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 10 }}>
+                      <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+                        <div style={{ width: 42, height: 42, borderRadius: 8, background: "rgba(37,99,235,0.1)", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
+                          <Laptop size={20} style={{ color: "var(--primary)" }} />
+                        </div>
+                        <div>
+                          <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
+                            <span style={{ fontSize: "0.95rem", fontWeight: 700, color: "var(--text-primary)" }}>{device.name}</span>
+                            <span className={`checkin-status ${(device.status || "").toLowerCase() === "online" ? "status-active" : "status-inactive"}`}>{device.status || "Offline"}</span>
+                            <span style={{ fontSize: "0.7rem", padding: "2px 7px", borderRadius: 4, background: "rgba(16,185,129,0.12)", color: "#047857", fontWeight: 600 }}>{modeLabel(device.connectionMode)}</span>
+                            {device.hasCommPassword && <span style={{ fontSize: "0.7rem", padding: "2px 7px", borderRadius: 4, background: "rgba(79,70,229,0.1)", color: "var(--primary)", fontWeight: 600 }}>Comm Key</span>}
+                          </div>
+                          <div style={{ fontSize: "0.75rem", color: "var(--text-muted)", marginTop: 3 }}>
+                            {device.provider} · SN: {device.serialNumber}
+                            {device.ipAddress && device.connectionMode !== "adms" ? ` · ${device.ipAddress}:${device.port || 4370}` : ""}
+                            {device.machineDeviceId != null ? ` · Machine ID: ${device.machineDeviceId}` : ""}
+                          </div>
+                          {(device.lastSyncAt || device.lastPing) && (
+                            <div style={{ fontSize: "0.72rem", color: "var(--text-muted)", marginTop: 2 }}>
+                              {device.lastSyncAt ? `Last Sync: ${new Date(device.lastSyncAt).toLocaleString()}` : ""}
+                              {device.lastSyncAt && device.lastPing ? " · " : ""}
+                              {device.lastPing ? `Last Ping: ${new Date(device.lastPing).toLocaleString()}` : ""}
+                              {device.lastPunchAt ? ` · Last Punch: ${new Date(device.lastPunchAt).toLocaleString()}` : ""}
+                              {device.pendingCommands > 0 ? ` · ${device.pendingCommands} pending to device` : ""}
+                            </div>
+                          )}
+                        </div>
+                      </div>
+                      <div style={{ display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap" }}>
+                        <button className="btn-blue-outline" style={{ fontSize: "0.75rem", padding: "5px 9px", display: "flex", alignItems: "center", gap: 4 }} disabled={!!act} onClick={() => handleTestConn(dId)}>
+                          {act === "test" ? <Loader size={12} style={{ animation: "spin 1s linear infinite" }} /> : <Plug size={12} />} Test Connection
+                        </button>
+                        <button className="btn-blue-outline" style={{ fontSize: "0.75rem", padding: "5px 9px", display: "flex", alignItems: "center", gap: 4 }} disabled={!!act} onClick={() => handleSyncLogs(dId)}>
+                          {act === "sync" ? <Loader size={12} style={{ animation: "spin 1s linear infinite" }} /> : <RefreshCw size={12} />} Sync Logs
+                        </button>
+                        <button className="btn-blue-outline" style={{ fontSize: "0.75rem", padding: "5px 9px", display: "flex", alignItems: "center", gap: 4 }} onClick={() => handleMachineUsers(device)}>
+                          <Users size={12} /> Machine Users
+                        </button>
+                        <button className="btn-blue-outline" style={{ fontSize: "0.75rem", padding: "5px 9px", display: "flex", alignItems: "center", gap: 4 }} onClick={() => openEditModal(device)}>
+                          <Pencil size={12} /> Edit
+                        </button>
+                        <button className="btn-blue-outline" style={{ fontSize: "0.75rem", padding: "5px 9px", borderColor: "#ef4444", color: "#ef4444" }} onClick={() => { if (window.confirm(`Remove ${device.name}?`)) dispatch(deleteDeviceAction(dId)); }}>
+                          Remove
+                        </button>
+                      </div>
                     </div>
-                    <div>
-                      <div style={{ fontSize: "0.95rem", fontWeight: 600, color: "var(--text-primary)" }}>{device.name}</div>
-                      <div style={{ fontSize: "0.75rem", color: "var(--text-muted)" }}>{device.provider} · SN: {device.serialNumber}</div>
-                    </div>
+                    {sr && (
+                      <div style={{ marginTop: 8, padding: "7px 10px", borderRadius: 6, background: "rgba(16,185,129,0.08)", border: "1px solid rgba(16,185,129,0.25)", fontSize: "0.78rem" }}>
+                        {sr.mode && sr.mode !== "direct" ? (sr.note || sr.message) : <>Fetched: {sr.totalFetched ?? 0} · Saved: {sr.matchedAndSaved ?? 0} · Skipped: {sr.duplicatesSkipped ?? 0}</>}
+                        {sr.unmatchedDeviceUserIds?.length > 0 && ` · Unmatched IDs: ${sr.unmatchedDeviceUserIds.join(", ")}`}
+                      </div>
+                    )}
                   </div>
-                  <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-                    <span className={`checkin-status ${device.status === "Online" ? "status-active" : "status-inactive"}`}>{device.status || "Offline"}</span>
-                    <button className="btn-blue-outline" style={{ fontSize: "0.75rem", padding: "4px 8px", borderColor: "#ef4444", color: "#ef4444" }}
-                      onClick={() => {
-                        if (window.confirm(`Are you sure you want to remove ${device.name}?`)) {
-                          dispatch(deleteDeviceAction(device._id || device.id));
-                        }
-                      }}>
-                      Remove
-                    </button>
-                  </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
           )}
+          <BridgeAgentManager />
         </div>
 
         <div className="gym-card">
@@ -708,43 +812,152 @@ const SettingsPanel: React.FC<Props> = ({ gymName }) => {
       </div>
 
       <UpgradePlanModal />
-      {showAddDevice && (
+
+      {/* Device Add/Edit Modal */}
+      {showDeviceModal && (
         <div style={overlayStyle}>
-          <div className="gym-card" style={{ maxWidth: 440, width: "100%", padding: "32px" }}>
+          <div className="gym-card" style={{ maxWidth: 480, width: "100%", padding: "28px", maxHeight: "90vh", overflowY: "auto" }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 20 }}>
-              <h3 style={{ fontSize: "1.1rem", fontWeight: 700 }}>Add Biometric Device</h3>
-              <button onClick={() => setShowAddDevice(false)} style={{ background: "none", border: "none", cursor: "pointer", color: "var(--text-muted)" }}><X size={20} /></button>
+              <h3 style={{ fontSize: "1.1rem", fontWeight: 700 }}>{editingDevice ? "Edit Device" : "Add Biometric Device"}</h3>
+              <button onClick={() => setShowDeviceModal(false)} style={{ background: "none", border: "none", cursor: "pointer", color: "var(--text-muted)" }}><X size={20} /></button>
             </div>
             <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
               <div>
-                <label className="form-label">Device Name</label>
-                <input type="text" value={newDevice.name} onChange={e => setNewDevice({ ...newDevice, name: e.target.value })} placeholder="e.g. Main Entrance" className="form-input" />
+                <label className="form-label">How does this device connect? *</label>
+                <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
+                  {CONNECTION_METHODS.map((m) => {
+                    const active = deviceForm.connectionMode === m.mode;
+                    const Icon = m.icon;
+                    return (
+                      <button key={m.mode} type="button" onClick={() => setDeviceForm({ ...deviceForm, connectionMode: m.mode })}
+                        style={{ textAlign: "left", padding: "10px 12px", borderRadius: 8, cursor: "pointer", border: active ? "2px solid var(--primary)" : "1px solid var(--border-color)", background: active ? "rgba(37,99,235,0.06)" : "var(--bg-secondary)", color: "var(--text-primary)" }}>
+                        <div style={{ display: "flex", alignItems: "center", gap: 6, fontWeight: 700, fontSize: "0.82rem" }}><Icon size={14} /> {m.title}</div>
+                        <div style={{ fontSize: "0.68rem", color: "var(--primary)", fontWeight: 600, marginTop: 2 }}>{m.badge}</div>
+                      </button>
+                    );
+                  })}
+                </div>
+                <p style={{ fontSize: "0.76rem", color: "var(--text-secondary)", margin: "6px 0 0" }}>{CONNECTION_METHODS.find((m) => m.mode === deviceForm.connectionMode)?.desc}</p>
+              </div>
+              <SetupGuide mode={deviceForm.connectionMode} deviceKey={editingDevice?.deviceKey} />
+              {!editingDevice && deviceForm.connectionMode === "adms" && discovered.length > 0 && (
+                <div>
+                  <label className="form-label">Detected devices (reached our cloud, not yet added)</label>
+                  <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
+                    {discovered.map((d) => (
+                      <button key={d.serialNumber} type="button" className="btn-blue-outline" style={{ fontSize: "0.75rem", padding: "4px 10px" }} onClick={() => setDeviceForm({ ...deviceForm, serialNumber: d.serialNumber })}>
+                        {d.serialNumber}{d.ip ? ` · ${d.ip}` : ""}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
+              <div>
+                <label className="form-label">Device Name *</label>
+                <input type="text" value={deviceForm.name} onChange={e => setDeviceForm({ ...deviceForm, name: e.target.value })} placeholder="e.g. Main Entrance" className="form-input" />
+              </div>
+              <div>
+                <label className="form-label">Serial Number *</label>
+                <input type="text" value={deviceForm.serialNumber} onChange={e => setDeviceForm({ ...deviceForm, serialNumber: e.target.value })} placeholder="e.g. ZK-12345" className="form-input" />
               </div>
               <div>
                 <label className="form-label">Provider</label>
-                <select value={newDevice.provider} onChange={e => setNewDevice({ ...newDevice, provider: e.target.value })} className="form-input">
-                  <option value="Essl">eSSL</option>
-                  <option value="Realtime">Realtime</option>
-                  <option value="ZKTeco">ZKTeco</option>
+                <select value={deviceForm.provider} onChange={e => setDeviceForm({ ...deviceForm, provider: e.target.value })} className="form-input">
+                  <option value="zkteco">ZKTeco</option>
+                  <option value="essl">eSSL</option>
+                  <option value="realtime">Realtime</option>
+                  <option value="hikvision">Hikvision</option>
+                  <option value="suprema">Suprema</option>
+                  <option value="matrix">Matrix</option>
+                  <option value="custom">Custom</option>
+                  <option value="mock">Mock</option>
                 </select>
               </div>
-              <div>
-                <label className="form-label">Serial Number</label>
-                <input type="text" value={newDevice.serialNumber} onChange={e => setNewDevice({ ...newDevice, serialNumber: e.target.value })} placeholder="e.g. ESSL-12345" className="form-input" />
+              <div style={{ display: "grid", gridTemplateColumns: "2fr 1fr", gap: 10 }}>
+                <div>
+                  <label className="form-label">{deviceForm.connectionMode === "direct" || deviceForm.connectionMode === "agent" ? "IP Address *" : "IP Address (Optional)"}</label>
+                  <input type="text" value={deviceForm.ipAddress} onChange={e => setDeviceForm({ ...deviceForm, ipAddress: e.target.value })} placeholder="192.168.1.201" className="form-input" />
+                </div>
+                <div>
+                  <label className="form-label">Port</label>
+                  <input type="number" value={deviceForm.port} onChange={e => setDeviceForm({ ...deviceForm, port: e.target.value })} placeholder="4370" className="form-input" />
+                </div>
               </div>
               <div>
-                <label className="form-label">IP Address</label>
-                <input type="text" value={newDevice.ipAddress} onChange={e => setNewDevice({ ...newDevice, ipAddress: e.target.value })} placeholder="192.168.1.100" className="form-input" />
+                <label className="form-label">Device timezone</label>
+                <select value={deviceForm.timezoneOffsetMinutes} onChange={e => setDeviceForm({ ...deviceForm, timezoneOffsetMinutes: e.target.value })} className="form-input">
+                  <option value="330">India (UTC+5:30)</option>
+                  <option value="240">Dubai (UTC+4)</option>
+                  <option value="0">UK / UTC</option>
+                  <option value="480">Singapore / China (UTC+8)</option>
+                  <option value="600">Australia East (UTC+10)</option>
+                  <option value="-300">US Eastern (UTC-5)</option>
+                  <option value="-480">US Pacific (UTC-8)</option>
+                </select>
               </div>
-              <div style={{ display: "flex", gap: 10, marginTop: 8 }}>
-                <button className="btn-blue" style={{ flex: 1, justifyContent: "center" }}
-                  disabled={addingDevice}
-                  onClick={handleAddDevice}>
-                  {addingDevice ? <Loader size={16} style={{ animation: "spin 1s linear infinite" }} /> : "Save Device"}
+              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
+                <div>
+                  <label className="form-label">Comm Key</label>
+                  <input type="text" value={deviceForm.commPassword} onChange={e => setDeviceForm({ ...deviceForm, commPassword: e.target.value })} placeholder={editingDevice?.hasCommPassword ? "Leave blank to keep" : "0"} className="form-input" />
+                </div>
+                <div>
+                  <label className="form-label">Machine Device ID</label>
+                  <input type="number" value={deviceForm.machineDeviceId} onChange={e => setDeviceForm({ ...deviceForm, machineDeviceId: e.target.value })} placeholder="1" className="form-input" />
+                </div>
+              </div>
+              {deviceFormError && <div style={{ padding: "8px 12px", borderRadius: 8, background: "#fef2f2", border: "1px solid #fecaca", color: "#dc2626", fontSize: "0.82rem" }}>{deviceFormError}</div>}
+              <div style={{ display: "flex", gap: 10, marginTop: 4 }}>
+                <button className="btn-blue" style={{ flex: 1, justifyContent: "center" }} disabled={savingDevice} onClick={handleSaveDevice}>
+                  {savingDevice ? <Loader size={15} style={{ animation: "spin 1s linear infinite" }} /> : (editingDevice ? "Update Device" : "Save Device")}
                 </button>
-                <button className="btn-blue-outline" style={{ flex: 1, justifyContent: "center" }} onClick={() => setShowAddDevice(false)}>Cancel</button>
+                <button className="btn-blue-outline" style={{ flex: 1, justifyContent: "center" }} onClick={() => setShowDeviceModal(false)}>Cancel</button>
               </div>
             </div>
+          </div>
+        </div>
+      )}
+
+      {/* Machine Users Modal */}
+      {machineUsersModal && (
+        <div style={overlayStyle} onClick={e => { if (e.target === e.currentTarget) setMachineUsersModal(null); }}>
+          <div className="gym-card" style={{ maxWidth: 640, width: "100%", padding: "24px", maxHeight: "85vh", display: "flex", flexDirection: "column" }}>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 16 }}>
+              <div>
+                <h3 style={{ fontSize: "1.1rem", fontWeight: 700, margin: 0 }}>Machine Users — {machineUsersModal.deviceName}</h3>
+                {machineUsersDeviceId && !machineUsersModal.loading && <button className="btn-blue-outline" style={{ fontSize: "0.72rem", padding: "3px 8px", marginTop: 6 }} onClick={async () => { try { await requestMachineUsersApi(machineUsersDeviceId); dispatch(showSnackbar({ message: "User list requested from the device. Reopen in a minute.", type: "success" })); } catch (e: any) { dispatch(showSnackbar({ message: e?.response?.data?.message || "Failed", type: "error" })); } }}>Refresh users from device</button>}
+                {!machineUsersModal.loading && !machineUsersModal.error && <p style={{ fontSize: "0.82rem", color: "var(--text-secondary)", margin: "4px 0 0" }}>Total: {machineUsersModal.total}</p>}
+              </div>
+              <button onClick={() => setMachineUsersModal(null)} style={{ background: "none", border: "none", cursor: "pointer", color: "var(--text-muted)" }}><X size={20} /></button>
+            </div>
+            {machineUsersModal.loading ? (
+              <div style={{ display: "flex", justifyContent: "center", padding: 32 }}><Loader size={24} style={{ animation: "spin 1s linear infinite", color: "var(--primary)" }} /></div>
+            ) : machineUsersModal.error ? (
+              <div style={{ padding: 14, borderRadius: 8, background: "#fef2f2", border: "1px solid #fecaca", color: "#dc2626", fontSize: "0.85rem" }}>{machineUsersModal.error}</div>
+            ) : machineUsersModal.users.length === 0 ? (
+              <div style={{ textAlign: "center", padding: 28, color: "var(--text-muted)", fontSize: "0.9rem" }}>No users found on this machine.</div>
+            ) : (
+              <div style={{ overflowY: "auto", border: "1px solid var(--border-color)", borderRadius: 8 }}>
+                <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "0.85rem" }}>
+                  <thead>
+                    <tr style={{ background: "var(--bg-secondary)", borderBottom: "1px solid var(--border-color)" }}>
+                      {["UID", "Device User ID", "Machine Name", "Linked Member"].map(h => <th key={h} style={{ padding: "10px 12px", textAlign: "left", fontWeight: 700 }}>{h}</th>)}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {machineUsersModal.users.map((u: any, i: number) => (
+                      <tr key={i} style={{ borderBottom: "1px solid var(--border-color)" }}>
+                        <td style={{ padding: "9px 12px" }}>{u.uid}</td>
+                        <td style={{ padding: "9px 12px", fontWeight: 700 }}>{u.deviceUserId}</td>
+                        <td style={{ padding: "9px 12px" }}>{u.machineName || "—"}</td>
+                        <td style={{ padding: "9px 12px" }}>
+                          {u.linkedMember ? <span style={{ color: "#16a34a", fontWeight: 600 }}>{u.linkedMember.fullName || u.linkedMember.email || "Linked"}</span> : <span style={{ color: "var(--text-muted)" }}>Unlinked</span>}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
           </div>
         </div>
       )}

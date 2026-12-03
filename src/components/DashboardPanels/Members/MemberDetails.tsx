@@ -1,11 +1,12 @@
-﻿import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   X, User, Activity, CreditCard, Calendar, Dumbbell, Salad,
   Camera, StickyNote, QrCode, Loader2, CheckCircle2, Clock,
   Mail, AlertCircle, Droplets, Phone, TrendingUp,
-  Image as ImageIcon, FileText, Zap
+  Image as ImageIcon, FileText, Zap, ChevronLeft, ChevronRight
 } from 'lucide-react';
 import { getMemberDetailsApi } from '../../../services/apis/memberApis';
+import { getMemberMonthAttendanceApi } from '../../../services/apis/attendanceApis';
 
 interface Props {
   member: any;
@@ -41,6 +42,7 @@ export const MemberDetails: React.FC<Props> = ({ member: initialMember, onClose 
   let m = memberData?.member || initialMember;
   const recentAttendance = memberData?.recentAttendance || [];
   const invoices = memberData?.invoices || [];
+  const memberId: string = (m?._id || m?.id || initialMember?._id || initialMember?.id || '');
 
   if (m && invoices.length > 0) {
     const latestInvoice = invoices[0];
@@ -132,6 +134,12 @@ export const MemberDetails: React.FC<Props> = ({ member: initialMember, onClose 
               }}>
                 <QrCode size={12} />
                 <span>{m?.biometricId || m?.memberId || `#${(m?._id || m?.id)?.substring(0, 6)}`}</span>
+                {m?.deviceUserId !== undefined && m?.deviceUserId !== null && m?.deviceUserId !== '' && (
+                  <>
+                    <span style={{ opacity: 0.4 }}>|</span>
+                    <span>Machine ID: {m.deviceUserId}</span>
+                  </>
+                )}
                 <span style={{ opacity: 0.4 }}>|</span>
                 <span style={{ color: 'var(--primary)', fontWeight: 700 }}>{m?.planId?.name || m?.plan || 'No Plan'}</span>
                 <span style={{ opacity: 0.4 }}>|</span>
@@ -267,31 +275,7 @@ export const MemberDetails: React.FC<Props> = ({ member: initialMember, onClose 
 
                 {/* ATTENDANCE */}
                 {activeTab === 'attendance' && (<>
-                  <PageTitle Icon={Calendar} title="Attendance History" />
-                  <div style={cardStyle}>
-                    {recentAttendance.length > 0 ? (
-                      <div style={{ overflowX: 'auto' }}>
-                        <table style={{ width: '100%', borderCollapse: 'collapse' }}>
-                          <thead>
-                            <tr style={{ background: 'var(--bg-secondary)', borderBottom: '1px solid var(--border-color)' }}>
-                              <Th>Date</Th><Th>Time</Th><Th right>Status</Th>
-                            </tr>
-                          </thead>
-                          <tbody>
-                            {recentAttendance.map((r: any, i: number) => (
-                              <tr key={i} style={{ borderBottom: '1px solid var(--border-color)' }}>
-                                <Td>{new Date(r.timestamp).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' })}</Td>
-                                <Td muted>{new Date(r.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</Td>
-                                <td style={{ padding: '11px 16px', textAlign: 'right' }}>
-                                  <Badge color="#10b981"><CheckCircle2 size={11} strokeWidth={3} /> {r.status}</Badge>
-                                </td>
-                              </tr>
-                            ))}
-                          </tbody>
-                        </table>
-                      </div>
-                    ) : <EmptyState Icon={Clock} title="No attendance records yet" sub="When the member scans in, it will appear here." />}
-                  </div>
+                  <AttendanceCalendar recentAttendance={recentAttendance} memberId={memberId} />
                 </>)}
 
                 {/* PAYMENTS */}
@@ -523,5 +507,205 @@ function Td({ children, muted }: { children: React.ReactNode; muted?: boolean })
     <td style={{ padding: '11px 16px', fontSize: '13px', fontWeight: muted ? 500 : 600, color: muted ? 'var(--text-muted)' : 'var(--text-primary)' }}>
       {children}
     </td>
+  );
+}
+
+/* ─── Attendance Calendar ─── */
+function extractDateKey(rawTs: any): string | null {
+  if (!rawTs) return null;
+  if (typeof rawTs === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(rawTs.trim())) {
+    return rawTs.trim();
+  }
+  const d = new Date(rawTs);
+  if (isNaN(d.getTime())) return null;
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+
+function buildPresentSet(records: any[], filterYear?: number, filterMonth?: number): Set<string> {
+  const days = new Set<string>();
+  records.forEach((r: any) => {
+    if (String(r?.status || '').toUpperCase() === 'ABSENT') return;
+    const key = extractDateKey(r?.timestamp || r?.date || r?.checkIn || r?.punchTime || r?.scanTime || r?.createdAt);
+    if (!key) return;
+    if (filterYear !== undefined && filterMonth !== undefined) {
+      const prefix = `${filterYear}-${String(filterMonth + 1).padStart(2, '0')}-`;
+      if (!key.startsWith(prefix)) return;
+    }
+    days.add(key);
+  });
+  return days;
+}
+
+function AttendanceCalendar({ recentAttendance, memberId }: { recentAttendance: any[]; memberId: string }) {
+  const now = new Date();
+  const [viewYear, setViewYear] = useState(now.getFullYear());
+  const [viewMonth, setViewMonth] = useState(now.getMonth()); // 0-based
+  const [monthData, setMonthData] = useState<Set<string> | null>(null);
+  const [fetchingMonth, setFetchingMonth] = useState(false);
+  const [refreshTick, setRefreshTick] = useState(0);
+
+  // Fetch attendance for the viewed month from the API
+  useEffect(() => {
+    if (!memberId) return;
+    setFetchingMonth(true);
+    getMemberMonthAttendanceApi(memberId, viewYear, viewMonth + 1)
+      .then(res => {
+        const raw = res.data?.attendance || res.data?.records || res.data;
+        const records: any[] = Array.isArray(raw) ? raw : [];
+        setMonthData(buildPresentSet(records, viewYear, viewMonth));
+      })
+      .catch(() => {
+        // Fallback: build from recentAttendance if API not available
+        setMonthData(buildPresentSet(recentAttendance, viewYear, viewMonth));
+      })
+      .finally(() => setFetchingMonth(false));
+  }, [memberId, viewYear, viewMonth, recentAttendance.length, refreshTick]);
+
+  const presentDays: Set<string> = monthData ?? buildPresentSet(recentAttendance, viewYear, viewMonth);
+
+  const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
+  const monthName = new Date(viewYear, viewMonth, 1).toLocaleString('en-GB', { month: 'long' });
+
+  const isCurrentOrFuture = viewYear > now.getFullYear() || (viewYear === now.getFullYear() && viewMonth >= now.getMonth());
+
+  const prevMonth = () => {
+    if (viewMonth === 0) { setViewYear(y => y - 1); setViewMonth(11); }
+    else setViewMonth(m => m - 1);
+  };
+  const nextMonth = () => {
+    if (isCurrentOrFuture) return;
+    if (viewMonth === 11) { setViewYear(y => y + 1); setViewMonth(0); }
+    else setViewMonth(m => m + 1);
+  };
+
+  // Count up to today only
+  const lastCountDay = (viewYear === now.getFullYear() && viewMonth === now.getMonth()) ? now.getDate() : daysInMonth;
+  let presentCount = 0;
+  for (let d = 1; d <= lastCountDay; d++) {
+    const key = `${viewYear}-${String(viewMonth + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+    if (presentDays.has(key)) presentCount++;
+  }
+  const absentCount = Math.max(0, lastCountDay - presentCount);
+
+  return (
+    <div>
+      {/* Header */}
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 16 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+          <Calendar size={17} style={{ color: 'var(--primary)', flexShrink: 0 }} />
+          <h2 style={{ fontSize: '17px', fontWeight: 800, margin: 0, color: 'var(--text-primary)' }}>Attendance</h2>
+        </div>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+          <button
+            onClick={prevMonth}
+            style={{ background: 'var(--bg-card)', border: '1px solid var(--border-color)', borderRadius: 8, padding: '5px 10px', cursor: 'pointer', display: 'flex', alignItems: 'center', color: 'var(--text-primary)' }}
+          >
+            <ChevronLeft size={16} />
+          </button>
+          <span style={{ fontSize: 14, fontWeight: 700, color: 'var(--text-primary)', minWidth: 130, textAlign: 'center' }}>
+            {monthName} {viewYear}
+          </span>
+          <button
+            onClick={nextMonth}
+            disabled={isCurrentOrFuture}
+            style={{ background: 'var(--bg-card)', border: '1px solid var(--border-color)', borderRadius: 8, padding: '5px 10px', cursor: isCurrentOrFuture ? 'not-allowed' : 'pointer', display: 'flex', alignItems: 'center', color: isCurrentOrFuture ? 'var(--text-muted)' : 'var(--text-primary)', opacity: isCurrentOrFuture ? 0.4 : 1 }}
+          >
+            <ChevronRight size={16} />
+          </button>
+          <button
+            onClick={() => setRefreshTick(t => t + 1)}
+            disabled={fetchingMonth}
+            title="Refresh attendance"
+            style={{ background: 'var(--bg-card)', border: '1px solid var(--border-color)', borderRadius: 8, padding: '5px 10px', cursor: 'pointer', fontSize: 12, fontWeight: 600, color: 'var(--text-primary)' }}
+          >
+            Refresh
+          </button>
+        </div>
+      </div>
+
+      {/* Stats row */}
+      <div style={{ display: 'flex', gap: 10, marginBottom: 16 }}>
+        <div style={{ flex: 1, padding: '10px 14px', borderRadius: 10, background: 'rgba(16,185,129,0.08)', border: '1px solid rgba(16,185,129,0.2)', textAlign: 'center' }}>
+          <p style={{ fontSize: 22, fontWeight: 800, color: '#10b981', margin: 0 }}>{presentCount}</p>
+          <p style={{ fontSize: 11, fontWeight: 700, color: '#10b981', textTransform: 'uppercase', letterSpacing: '0.06em', margin: 0 }}>Present</p>
+        </div>
+        <div style={{ flex: 1, padding: '10px 14px', borderRadius: 10, background: 'rgba(239,68,68,0.08)', border: '1px solid rgba(239,68,68,0.2)', textAlign: 'center' }}>
+          <p style={{ fontSize: 22, fontWeight: 800, color: '#ef4444', margin: 0 }}>{absentCount}</p>
+          <p style={{ fontSize: 11, fontWeight: 700, color: '#ef4444', textTransform: 'uppercase', letterSpacing: '0.06em', margin: 0 }}>Absent</p>
+        </div>
+        <div style={{ flex: 1, padding: '10px 14px', borderRadius: 10, background: 'rgba(100,116,139,0.08)', border: '1px solid rgba(100,116,139,0.2)', textAlign: 'center' }}>
+          <p style={{ fontSize: 22, fontWeight: 800, color: 'var(--text-secondary)', margin: 0 }}>{daysInMonth}</p>
+          <p style={{ fontSize: 11, fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.06em', margin: 0 }}>Total Days</p>
+        </div>
+      </div>
+
+      {/* Loading overlay */}
+      {fetchingMonth && (
+        <div style={{ display: 'flex', justifyContent: 'center', padding: '20px 0', color: 'var(--text-muted)', gap: 8, fontSize: 13 }}>
+          <Loader2 size={16} style={{ animation: 'mdSpin 1s linear infinite' }} /> Loading attendance...
+        </div>
+      )}
+
+      {/* Day grid */}
+      {!fetchingMonth && (
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7, 1fr)', gap: 6 }}>
+          {Array.from({ length: daysInMonth }, (_, i) => {
+            const day = i + 1;
+            const dateKey = `${viewYear}-${String(viewMonth + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+            const isPresent = presentDays.has(dateKey);
+            const cellDate = new Date(viewYear, viewMonth, day);
+            const isFuture = cellDate > now;
+            const isToday = cellDate.toDateString() === now.toDateString();
+            const dayName = cellDate.toLocaleString('en-GB', { weekday: 'short' });
+
+            const bg = isPresent
+              ? 'rgba(16,185,129,0.12)'
+              : isFuture
+              ? 'var(--bg-secondary)'
+              : 'rgba(239,68,68,0.08)';
+            const border = isToday
+              ? '2px solid var(--primary)'
+              : isPresent
+              ? '1.5px solid rgba(16,185,129,0.4)'
+              : isFuture
+              ? '1px solid var(--border-color)'
+              : '1px solid rgba(239,68,68,0.25)';
+            const textColor = isPresent ? '#10b981' : isFuture ? 'var(--text-muted)' : '#ef4444';
+
+            return (
+              <div
+                key={day}
+                style={{ background: bg, border, borderRadius: 10, padding: '8px 4px', textAlign: 'center' }}
+              >
+                <div style={{ fontSize: 9, fontWeight: 600, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.04em', marginBottom: 2 }}>
+                  {dayName}
+                </div>
+                <div style={{ fontSize: 15, fontWeight: 800, color: isToday ? 'var(--primary)' : textColor, lineHeight: 1 }}>
+                  {day}
+                </div>
+                {!isFuture && (
+                  <div style={{ fontSize: 8, fontWeight: 700, marginTop: 3, textTransform: 'uppercase', letterSpacing: '0.04em', color: textColor }}>
+                    {isPresent ? 'Present' : 'Absent'}
+                  </div>
+                )}
+              </div>
+            );
+          })}
+        </div>
+      )}
+
+      {/* Legend */}
+      <div style={{ display: 'flex', gap: 16, marginTop: 14, flexWrap: 'wrap' }}>
+        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5, fontSize: 12, color: 'var(--text-secondary)' }}>
+          <span style={{ width: 12, height: 12, borderRadius: 3, background: 'rgba(16,185,129,0.2)', border: '1.5px solid rgba(16,185,129,0.4)', display: 'inline-block' }} /> Present
+        </span>
+        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5, fontSize: 12, color: 'var(--text-secondary)' }}>
+          <span style={{ width: 12, height: 12, borderRadius: 3, background: 'rgba(239,68,68,0.1)', border: '1px solid rgba(239,68,68,0.3)', display: 'inline-block' }} /> Absent
+        </span>
+        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5, fontSize: 12, color: 'var(--text-secondary)' }}>
+          <span style={{ width: 12, height: 12, borderRadius: 3, background: 'var(--bg-secondary)', border: '1px solid var(--border-color)', display: 'inline-block' }} /> Future
+        </span>
+      </div>
+    </div>
   );
 }
