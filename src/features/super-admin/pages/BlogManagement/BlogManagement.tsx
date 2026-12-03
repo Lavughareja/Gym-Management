@@ -125,7 +125,7 @@ const BlogManagement: React.FC = () => {
 
       <div className="header">
         <div>
-          <div className="page-title"><BookOpen size={20} color="#3b82f6" /> Blog Management</div>
+          <div className="page-title"><BookOpen size={20} className="text-primary" /> Blog Management</div>
           <div className="page-sub">Manage public blog posts for SEO and announcements</div>
         </div>
         <button className="add-btn" onClick={openAdd}>
@@ -134,7 +134,7 @@ const BlogManagement: React.FC = () => {
       </div>
 
       {loading ? (
-        <div className="center"><Loader size={32} color="#3b82f6" style={{ animation: "spin 1s linear infinite" }} /></div>
+        <div className="center"><Loader size={32} className="text-primary" style={{ animation: "spin 1s linear infinite" }} /></div>
       ) : blogs.length === 0 ? (
         <div className="empty">
           <Globe size={48} color="#cbd5e1" />
@@ -229,7 +229,7 @@ const BlogManagement: React.FC = () => {
                     }}
                     disabled={uploadingImage}
                   />
-                  {uploadingImage && <Loader size={20} color="#3b82f6" style={{ animation: "spin 1s linear infinite" }} />}
+                  {uploadingImage && <Loader size={20} className="text-primary" style={{ animation: "spin 1s linear infinite" }} />}
                 </div>
                 {form.imageUrl && (
                   <div className="mt-2 flex items-center gap-3">

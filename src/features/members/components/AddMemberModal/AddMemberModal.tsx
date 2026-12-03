@@ -351,12 +351,12 @@ export const AddMemberModal: React.FC<Props> = ({ onClose, onSave }) => {
               <button className="flex-1 py-3.25 px-0 text-[#fff] [border:none] rounded-[10px] text-[15px] font-bold flex items-center justify-center gap-2"
                 onClick={handleSubmit}
                 disabled={loading}
-                style={{ background: loading ? '#93c5fd' : '#2563eb', cursor: loading ? 'not-allowed' : 'pointer' }}
+                style={{ background: loading ? "color-mix(in srgb, var(--primary) 45%, white)" : "var(--primary)", cursor: loading ? 'not-allowed' : 'pointer' }}
               >
                 {loading && <Loader2 size={16} style={{ animation: 'spin 1s linear infinite' }} />}
                 {loading ? 'Adding...' : 'Add Member'}
               </button>
-              <button className="flex-1 py-3.25 px-0 [background:#fff] text-[#2563eb] [border:1.5px_solid_#2563eb] rounded-[10px] text-[15px] font-bold cursor-pointer"
+              <button className="flex-1 py-3.25 px-0 [background:#fff] text-primary [border:1.5px_solid_var(--primary)] rounded-[10px] text-[15px] font-bold cursor-pointer"
                 onClick={onClose}
               >
                 Cancel

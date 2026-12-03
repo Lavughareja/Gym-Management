@@ -101,10 +101,10 @@ const ImageUploader: React.FC<ImageUploaderProps> = ({ value, onChange, label, r
           onDrop={(e) => { e.preventDefault(); setDragOver(false); const f = e.dataTransfer.files[0]; if (f) handleFile(f); }}
           onDragOver={(e) => { e.preventDefault(); setDragOver(true); }}
           onDragLeave={() => setDragOver(false)}
-          style={{ border: `2px dashed ${dragOver ? "#3b82f6" : "#cbd5e1"}`, background: dragOver ? "#eff6ff" : "#f8fafc", cursor: uploading ? "not-allowed" : "pointer" }}
+          style={{ border: `2px dashed ${dragOver ? "var(--primary)" : "#cbd5e1"}`, background: dragOver ? "#eff6ff" : "#f8fafc", cursor: uploading ? "not-allowed" : "pointer" }}
         >
           {uploading ? (
-            <><Loader size={24} color="#3b82f6" style={{ animation: "spin 1s linear infinite", marginBottom: 8 }} />
+            <><Loader size={24} className="text-primary" style={{ animation: "spin 1s linear infinite", marginBottom: 8 }} />
             <div className="text-[13px] text-[#64748b]">Uploading to Cloudinary…</div></>
           ) : (
             <><Upload size={24} color="#94a3b8" style={{ marginBottom: 8 }} />
@@ -194,13 +194,13 @@ const VideoUploader: React.FC<VideoUploaderProps> = ({ value, onChange, label, r
           onDrop={(e) => { e.preventDefault(); setDragOver(false); const f = e.dataTransfer.files[0]; if (f) handleFile(f); }}
           onDragOver={(e) => { e.preventDefault(); setDragOver(true); }}
           onDragLeave={() => setDragOver(false)}
-          style={{ border: `2px dashed ${dragOver ? "#3b82f6" : "#cbd5e1"}`, background: dragOver ? "#eff6ff" : "#f8fafc", cursor: uploading ? "not-allowed" : "pointer" }}
+          style={{ border: `2px dashed ${dragOver ? "var(--primary)" : "#cbd5e1"}`, background: dragOver ? "#eff6ff" : "#f8fafc", cursor: uploading ? "not-allowed" : "pointer" }}
         >
           {uploading ? (
-            <><Loader size={24} color="#3b82f6" style={{ animation: "spin 1s linear infinite", marginBottom: 8 }} />
+            <><Loader size={24} className="text-primary" style={{ animation: "spin 1s linear infinite", marginBottom: 8 }} />
             <div className="text-[13px] text-[#64748b] mb-1">Uploading video... {progress}%</div>
             <div className="w-full [background:#e2e8f0] rounded-sm h-[6px] overflow-hidden mt-2">
-              <div className="h-full [background:#3b82f6] [transition:width_0.2s]" style={{ width: `${progress}%` }} />
+              <div className="h-full bg-primary [transition:width_0.2s]" style={{ width: `${progress}%` }} />
             </div></>
           ) : (
             <><Upload size={24} color="#94a3b8" style={{ marginBottom: 8 }} />
@@ -443,7 +443,7 @@ const WorkoutLibrary: React.FC = () => {
               </button>
               <div>
                 <div className="page-title">
-                  <BookOpen size={20} color="#3b82f6" />
+                  <BookOpen size={20} className="text-primary" />
                   {selectedCat.name}
                 </div>
                 <div className="page-sub">{videos.length} exercise{videos.length !== 1 ? "s" : ""}</div>
@@ -451,7 +451,7 @@ const WorkoutLibrary: React.FC = () => {
             </>
           ) : (
             <div>
-              <div className="page-title"><BookOpen size={20} color="#3b82f6" /> Workout Videos</div>
+              <div className="page-title"><BookOpen size={20} className="text-primary" /> Workout Videos</div>
               <div className="page-sub">{categories.length} categor{categories.length !== 1 ? "ies" : "y"}</div>
             </div>
           )}
@@ -468,7 +468,7 @@ const WorkoutLibrary: React.FC = () => {
       {/* ── Categories View ─────────────────────────────────────────────── */}
       {!selectedCat && (
         loading ? (
-          <div className="center"><Loader size={32} color="#3b82f6" style={{ animation: "spin 1s linear infinite" }} /></div>
+          <div className="center"><Loader size={32} className="text-primary" style={{ animation: "spin 1s linear infinite" }} /></div>
         ) : categories.length === 0 ? (
           <div className="empty">
             <BookOpen size={48} color="#cbd5e1" />
@@ -525,7 +525,7 @@ const WorkoutLibrary: React.FC = () => {
       {/* ── Videos View ─────────────────────────────────────────────────── */}
       {selectedCat && (
         videosLoading ? (
-          <div className="center"><Loader size={32} color="#3b82f6" style={{ animation: "spin 1s linear infinite" }} /></div>
+          <div className="center"><Loader size={32} className="text-primary" style={{ animation: "spin 1s linear infinite" }} /></div>
         ) : videos.length === 0 ? (
           <div className="empty">
             <Video size={48} color="#cbd5e1" />

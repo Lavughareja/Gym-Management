@@ -321,7 +321,7 @@ const WorkoutLibraryPage: React.FC = () => {
                       />
                       <div className="absolute inset-0 flex items-center justify-center">
                         <div className="w-[48px] h-[48px] [background:#fff] rounded-[50%] flex items-center justify-center [box-shadow:0_4px_12px_rgba(0,0,0,0.15)]">
-                          <Play size={24} fill="#3b82f6" color="#3b82f6" style={{ marginLeft: 3 }} />
+                          <Play size={24} fill="currentColor" className="text-primary" style={{ marginLeft: 3 }} />
                         </div>
                       </div>
                     </div>
@@ -342,9 +342,9 @@ const WorkoutLibraryPage: React.FC = () => {
                     <div className="flex flex-wrap gap-3 mb-5 items-center">
                       {/* Muscle Group */}
                       <div className="flex gap-2.5 py-2 px-3 [background:rgba(59,130,246,0.12)] rounded-xl items-center">
-                        <div className="text-[#3b82f6]"><Dumbbell size={16} /></div>
+                        <div className="text-primary"><Dumbbell size={16} /></div>
                         <div>
-                          <div className="text-[11px] font-bold text-[#3b82f6] mb-0.5">Muscle Group</div>
+                          <div className="text-[11px] font-bold text-primary mb-0.5">Muscle Group</div>
                           <div className="text-[13px] font-semibold text-[color:var(--text-primary)] capitalize">{v.bodyPart}</div>
                         </div>
                       </div>
@@ -383,7 +383,7 @@ const WorkoutLibraryPage: React.FC = () => {
                       <div className="flex-1"></div>
 
                       {/* Watch button */}
-                      <button className="py-2.5 px-5 rounded-[10px] [background:#3b82f6] text-[#fff] [border:none] text-[14px] font-semibold flex items-center gap-2 cursor-pointer [box-shadow:0_4px_12px_rgba(59,130,246,0.25)]" 
+                      <button className="py-2.5 px-5 rounded-[10px] bg-primary text-[#fff] [border:none] text-[14px] font-semibold flex items-center gap-2 cursor-pointer [box-shadow:0_4px_12px_rgba(59,130,246,0.25)]" 
                         onClick={() => setPlayingVideo(v)}
                       >
                         <Play size={16} fill="#fff" /> Watch Exercise

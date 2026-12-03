@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
-import { LogOut, Settings, Sun, Moon, Dumbbell, Users, ClipboardList, Activity, LayoutDashboard, UserCog, UserCheck, Menu, Bell } from "lucide-react";
+import { LogOut, Settings, Sun, Moon, Dumbbell, Users, ClipboardList, LayoutDashboard, UserCog, UserCheck, Menu, Megaphone, Target, UserPlus, HeartPulse, Wallet, CalendarCheck } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 import { useNavigate, useLocation, Navigate } from "react-router-dom";
 import { useAppDispatch, useAppSelector } from "@/app/hooks";
 import { useSelector } from "react-redux";
@@ -159,118 +160,82 @@ const GymDashboard: React.FC<GymDashboardProps> = ({
     navigate(path);
     setSidebarOpen(false);
   };
-  const navItems = [{
-    id: "overview",
-    label: "Overview",
-    icon: LayoutDashboard
+  const role = userObj?.role;
+  const isOwner = role === "admin" || role === "owner";
+  const navSections: { title: string; items: { id: string; label: string; icon: LucideIcon; hide?: boolean }[] }[] = [{
+    title: "Workspace",
+    items: [{ id: "overview", label: "Overview", icon: LayoutDashboard }]
   }, {
-    id: "crm",
-    label: "CRM (Leads)",
-    icon: Activity,
-    hide: userObj?.role !== "admin" && userObj?.role !== "owner"
+    title: "Members",
+    items: [
+      { id: "members", label: "Members", icon: Users },
+      { id: "crm", label: "Leads (CRM)", icon: Target, hide: !isOwner },
+      { id: "trial_members", label: "Trial Members", icon: UserPlus, hide: !isOwner },
+      { id: "attendance", label: "Attendance", icon: CalendarCheck },
+      { id: "bmi", label: "BMI & Diet", icon: HeartPulse }
+    ]
   }, {
-    id: "trial_members",
-    label: "Trial Members",
-    icon: Users,
-    hide: userObj?.role !== "admin" && userObj?.role !== "owner"
+    title: "Team",
+    items: [
+      { id: "trainers", label: "Trainers", icon: Dumbbell, hide: role === "trainer" },
+      { id: "managers", label: "Managers", icon: UserCog, hide: role === "gymmanager" || role === "trainer" },
+      { id: "pt", label: "Personal Training", icon: UserCheck }
+    ]
   }, {
-    id: "members",
-    label: "Members",
-    icon: Users
-  }, {
-    id: "bmi",
-    label: "BMI & Diet",
-    icon: Activity
-  }, {
-    id: "trainers",
-    label: "Trainers",
-    icon: Dumbbell,
-    hide: userObj?.role === "trainer"
-  }, {
-    id: "managers",
-    label: "Managers",
-    icon: UserCog,
-    hide: userObj?.role === "gymmanager" || userObj?.role === "trainer"
-  }, {
-    id: "pt",
-    label: "PT Management",
-    icon: UserCheck
-  }, {
-    id: "events",
-    label: "Announcements",
-    icon: Bell
-  }, {
-    id: "plans",
-    label: "Plans",
-    icon: ClipboardList
-  }, {
-    id: "expenses",
-    label: "Expense Tracker",
-    icon: Activity,
-    hide: userObj?.role !== "admin" && userObj?.role !== "owner"
-  }, {
-    id: "attendance",
-    label: "Attendance",
-    icon: Users
-  }, {
-    id: "settings",
-    label: "Settings",
-    icon: Settings,
-    hide: userObj?.role === "trainer"
+    title: "Business",
+    items: [
+      { id: "plans", label: "Plans", icon: ClipboardList },
+      { id: "expenses", label: "Expenses", icon: Wallet, hide: !isOwner },
+      { id: "events", label: "Announcements", icon: Megaphone }
+    ]
   }];
+  const settingsItem = { id: "settings", label: "Settings", icon: Settings, hide: role === "trainer" };
+  const activeLabel = [...navSections.flatMap(s => s.items), settingsItem].find(i => i.id === activeTab)?.label ?? "";
+  const initials = (userObj?.name || "U").split(" ").map((p: string) => p[0]).join("").slice(0, 2).toUpperCase();
+  const renderNavItem = (item: { id: string; label: string; icon: LucideIcon }) => <li key={item.id}>
+      <button type="button" className={`sidebar-menu-item w-full ${activeTab === item.id ? "active" : ""}`} aria-current={activeTab === item.id ? "page" : undefined} onClick={() => goToPanel(item.id)}>
+        <item.icon />
+        <span>{item.label}</span>
+      </button>
+    </li>;
   return <div className="app-container">
       <div className={`sidebar-overlay ${sidebarOpen ? "show" : ""}`} onClick={() => setSidebarOpen(false)} />
       {/* Sidebar */}
       <aside className={`sidebar ${sidebarOpen ? "open" : ""}`}>
         <div className="sidebar-brand">
-          <div className="brand-icon-wrapper [background:none] [box-shadow:none] p-0">
-            {branding.logoUrl ? <img src={branding.logoUrl} alt={branding.gymName} className="h-[48px] w-auto max-w-[80px] object-contain" /> : <img src="/gym_logo.png" alt="GymInvite" className="h-[48px] w-auto max-w-[80px] object-contain" />}
-          </div>
-          <div>
-            <h1 className="brand-name">{branding.gymName.toUpperCase()}</h1>
-            <p className="brand-subtitle">Gym Dashboard</p>
+          <img src={branding.logoUrl || "/gym_logo.png"} alt={branding.gymName} className="h-8 w-8 object-contain rounded-lg shrink-0" />
+          <div className="min-w-0">
+            <h1 className="brand-name truncate">{branding.gymName}</h1>
+            <p className="brand-subtitle">Gym workspace</p>
           </div>
         </div>
 
-        <nav className="flex-1 flex flex-col min-h-0">
-          <ul className="sidebar-menu">
-            {navItems.filter(item => !item.hide).map(item => <li key={item.id}>
-                <a className={`sidebar-menu-item ${activeTab === item.id ? "active" : ""} cursor-pointer`} onClick={() => goToPanel(item.id)}>
-                  <item.icon size={20} />
-                  <span>{item.label}</span>
-                </a>
-              </li>)}
-          </ul>
+        <nav className="sidebar-menu" aria-label="Dashboard">
+          {navSections.map(section => {
+          const items = section.items.filter(i => !i.hide);
+          if (!items.length) return null;
+          return <div key={section.title} className="sidebar-section">
+                <p className="sidebar-section-label">{section.title}</p>
+                <ul className="flex flex-col gap-0.5 list-none">{items.map(renderNavItem)}</ul>
+              </div>;
+        })}
         </nav>
 
         <div className="sidebar-footer">
-          <div className="theme-switch-container">
-            <span className="theme-switch-label">
-              {isDarkMode ? <Moon size={16} /> : <Sun size={16} />}
-              <span>{isDarkMode ? "Dark Mode" : "Light Mode"}</span>
-            </span>
-            <label className="switch">
-              <input type="checkbox" checked={isDarkMode} onChange={() => setIsDarkMode(!isDarkMode)} />
-              <span className="slider" />
-            </label>
-          </div>
-
-          <div className="profile-card justify-between cursor-pointer" onClick={() => setShowProfileModal(true)}>
-            <div className="flex items-center gap-2.5">
+          {!settingsItem.hide && <ul className="list-none">{renderNavItem(settingsItem)}</ul>}
+          <div className="profile-card">
+            <button type="button" className="flex items-center gap-2.5 min-w-0 flex-1 text-left cursor-pointer" onClick={() => setShowProfileModal(true)} title="Edit profile">
               <div className="profile-avatar overflow-hidden" style={{
               background: userObj.profilePicture ? "transparent" : "var(--primary)"
             }}>
-                {userObj.profilePicture ? <img src={userObj.profilePicture} alt="Profile" className="w-full h-full object-cover" /> : userObj?.name?.slice(0, 2).toUpperCase() || "U"}
+                {userObj.profilePicture ? <img src={userObj.profilePicture} alt="" className="w-full h-full object-cover" /> : initials}
               </div>
               <div className="profile-info">
                 <span className="profile-name">{userObj?.name || "User"}</span>
-                <span className="profile-email capitalize">{userObj?.role || "Admin"}</span>
+                <span className="profile-email capitalize">{role === "gymmanager" ? "Manager" : role || "Admin"}</span>
               </div>
-            </div>
-            <button onClick={e => {
-            e.stopPropagation();
-            handleLogout();
-          }} title="Logout" className="[background:none] [border:none] cursor-pointer text-[color:var(--text-muted)] p-1 rounded-md [transition:color_0.15s]">
+            </button>
+            <button type="button" onClick={handleLogout} title="Log out" aria-label="Log out" className="btn-icon shrink-0">
               <LogOut size={16} />
             </button>
           </div>
@@ -279,16 +244,26 @@ const GymDashboard: React.FC<GymDashboardProps> = ({
 
       {/* Main Content */}
       <main className="main-content">
-        {/* Mobile header */}
-        <header className="mobile-header">
-          <button className="menu-toggle-btn" onClick={() => setSidebarOpen(true)} aria-label="Open menu">
-            <Menu size={24} />
-          </button>
-          <div className="flex items-center gap-2">
-            {branding.logoUrl ? <img src={branding.logoUrl} alt={branding.gymName} className="w-[32px] h-[32px] object-contain rounded-lg" /> : <img src="/gym_logo.png" alt="Logo" className="w-[32px] h-[32px] object-contain rounded-lg" />}
-            <span className="brand-name text-[1rem]">{branding.gymName.toUpperCase()}</span>
+        <header className="app-topbar">
+          <div className="flex items-center gap-2 min-w-0">
+            <button type="button" className="menu-toggle-btn" onClick={() => setSidebarOpen(true)} aria-label="Open menu">
+              <Menu />
+            </button>
+            <div className="min-w-0">
+              <p className="app-topbar-eyebrow truncate">{branding.gymName}</p>
+              <h2 className="app-topbar-title truncate">{activeLabel}</h2>
+            </div>
           </div>
-          <div className="w-[40px]" />
+          <div className="flex items-center gap-1.5">
+            <button type="button" className="btn-icon" onClick={() => setIsDarkMode(!isDarkMode)} aria-label={isDarkMode ? "Switch to light mode" : "Switch to dark mode"} title={isDarkMode ? "Light mode" : "Dark mode"}>
+              {isDarkMode ? <Sun size={18} /> : <Moon size={18} />}
+            </button>
+            <button type="button" className="app-topbar-avatar" onClick={() => setShowProfileModal(true)} aria-label="Edit profile" style={{
+            background: userObj.profilePicture ? "transparent" : "var(--primary)"
+          }}>
+              {userObj.profilePicture ? <img src={userObj.profilePicture} alt="" className="w-full h-full object-cover" /> : initials}
+            </button>
+          </div>
         </header>
 
         {/* Trial countdown banner — only visible to unpaid admin/owner users */}

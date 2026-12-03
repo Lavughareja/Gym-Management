@@ -291,7 +291,7 @@ export const MemberDetails: React.FC<Props> = ({ member: initialMember, onClose 
                             <Salad size={15} style={{ color: '#10b981' }} />
                             <h3 className="text-[13px] font-bold text-[color:var(--text-primary)] m-0">{plan.date || 'Assigned Diet'}</h3>
                           </div>
-                          {plan.waterIntake && <span className="[background:rgba(59,130,246,0.1)] text-[#3b82f6] py-0.75 px-2.5 rounded-[20px] text-[11px] font-bold">Water: {plan.waterIntake}L</span>}
+                          {plan.waterIntake && <span className="bg-primary-light text-primary py-0.75 px-2.5 rounded-[20px] text-[11px] font-bold">Water: {plan.waterIntake}L</span>}
                         </div>
                         <div className="py-4 px-5 flex flex-col gap-2">
                           {plan.meals && plan.meals.length > 0 ? plan.meals.map((meal: any, j: number) => (

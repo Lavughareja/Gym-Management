@@ -250,7 +250,7 @@ const styles: Record<string, React.CSSProperties> = {
     width: 260,
   },
   searchBtn: {
-    background: "#3b82f6",
+    background: "var(--primary)",
     border: "none",
     borderRadius: 7,
     color: "#ffffff",

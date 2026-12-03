@@ -99,7 +99,7 @@ export const LinkDeviceUserModal: React.FC<Props> = ({ member, onClose, onUpdate
                 </div>
               )}
             </div>
-            <button className="w-full py-2.5 px-0 [background:#2563eb] text-[#fff] [border:none] rounded-[10px] font-bold cursor-pointer"
+            <button className="w-full py-2.5 px-0 bg-primary text-[#fff] [border:none] rounded-[10px] font-bold cursor-pointer"
               onClick={onClose}
             >
               Done
@@ -156,7 +156,7 @@ export const LinkDeviceUserModal: React.FC<Props> = ({ member, onClose, onUpdate
               <button className="flex-1 py-2.5 px-0 text-[#fff] [border:none] rounded-[10px] font-bold flex items-center justify-center gap-1.5"
                 type="submit"
                 disabled={saving}
-                style={{ background: saving ? "#93c5fd" : "#2563eb", cursor: saving ? "not-allowed" : "pointer" }}
+                style={{ background: saving ? "color-mix(in srgb, var(--primary) 45%, white)" : "var(--primary)", cursor: saving ? "not-allowed" : "pointer" }}
               >
                 {saving && <Loader2 size={15} style={{ animation: "spin 1s linear infinite" }} />}
                 {saving ? "Saving..." : "Save & Link"}

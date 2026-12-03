@@ -43,7 +43,7 @@ const SuperAdminLogin: React.FC = () => {
         <div className="header">
           <img src="/gym_logo.png" alt="GymInvite Logo" className="logo" />
           <h1 className="title">
-            Gym<span className="text-[#3b82f6]">Invite</span>
+            Gym<span className="text-primary">Invite</span>
           </h1>
           <p className="subtitle">Super Admin Portal</p>
         </div>

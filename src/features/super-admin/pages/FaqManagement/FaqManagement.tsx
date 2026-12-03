@@ -110,7 +110,7 @@ const FaqManagement: React.FC = () => {
 
       <div className="header">
         <div>
-          <div className="page-title"><MessageSquare size={20} color="#3b82f6" /> FAQ Management</div>
+          <div className="page-title"><MessageSquare size={20} className="text-primary" /> FAQ Management</div>
           <div className="page-sub">Manage questions & answers for the landing page</div>
         </div>
         <button className="add-btn" onClick={openAdd}>
@@ -119,7 +119,7 @@ const FaqManagement: React.FC = () => {
       </div>
 
       {loading ? (
-        <div className="center"><Loader size={32} color="#3b82f6" style={{ animation: "spin 1s linear infinite" }} /></div>
+        <div className="center"><Loader size={32} className="text-primary" style={{ animation: "spin 1s linear infinite" }} /></div>
       ) : faqs.length === 0 ? (
         <div className="empty">
           <MessageSquare size={48} color="#cbd5e1" />

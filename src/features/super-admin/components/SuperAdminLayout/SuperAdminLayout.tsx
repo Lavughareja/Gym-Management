@@ -60,7 +60,7 @@ const SuperAdminLayout: React.FC<SuperAdminLayoutProps> = ({ children }) => {
           </div>
           {sidebarOpen && (
             <span style={styles.logoText}>
-              Gym<span className="text-[#3b82f6]">Invite</span>
+              Gym<span className="text-primary">Invite</span>
             </span>
           )}
         </div>
@@ -79,9 +79,9 @@ const SuperAdminLayout: React.FC<SuperAdminLayoutProps> = ({ children }) => {
                     : "transparent",
                 borderLeft:
                   activeTab === item.id
-                    ? "3px solid #3b82f6"
+                    ? "3px solid var(--primary)"
                     : "3px solid transparent",
-                color: activeTab === item.id ? "#3b82f6" : "#475569",
+                color: activeTab === item.id ? "var(--primary)" : "#475569",
               }}
               onClick={() => navigate(`${ROUTES.superAdmin}/${item.id}`)}
             >
@@ -284,7 +284,7 @@ const styles: Record<string, React.CSSProperties> = {
     width: 36,
     height: 36,
     borderRadius: "50%",
-    background: "#3b82f6",
+    background: "var(--primary)",
     display: "flex",
     alignItems: "center",
     justifyContent: "center",
