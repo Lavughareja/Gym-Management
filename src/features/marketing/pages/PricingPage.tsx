@@ -1,0 +1,89 @@
+import { Link } from "react-router-dom";
+import Seo from "../components/Seo";
+import { breadcrumbLd, faqLd, softwareLd } from "../content/structuredData";
+import { Breadcrumbs, ButtonLink, CheckList, Container, CtaBanner, FaqList, Section, SectionHeading } from "../components/ui";
+import { SITE } from "../content/site";
+import { SUBSCRIPTION_PLANS, formatPlanPrice } from "@/config/plans";
+
+const PRICING_FAQS = [
+  { q: "Is there a free trial?", a: `Yes. Every new gym gets a ${SITE.trialDays}-day free trial. No credit card is needed to start.` },
+  { q: "How is GymInvite billed?", a: "Plans are billed monthly in Indian rupees and paid securely online with Razorpay." },
+  { q: "Can I change my plan later?", a: "Yes. Owners can upgrade to a higher plan anytime from Settings → Subscription Plan." },
+  { q: "What are AI credits?", a: "AI diet plans use AI credits, which you can buy inside the app when you need them. Normal diet plans are free." },
+  { q: "Which plan do I need for biometric devices?", a: "Biometric device integration is included from the Professional plan." },
+];
+
+const PricingPage = () => {
+  const crumbs = [
+    { name: "Home", path: "/" },
+    { name: "Pricing", path: "/pricing" },
+  ];
+  const prices = SUBSCRIPTION_PLANS.map((p) => p.price);
+
+  return (
+    <>
+      <Seo
+        title="Pricing – Gym Management Software Plans in ₹"
+        description={`GymInvite pricing: gym management software from ${formatPlanPrice(Math.min(...prices))} per month. Starter, Plus, Professional and Enterprise plans with a ${SITE.trialDays}-day free trial.`}
+        path="/pricing"
+        keywords={["gym software pricing", "gym management software price India", "gym software cost"]}
+        jsonLd={[breadcrumbLd(crumbs), faqLd(PRICING_FAQS), softwareLd(Math.min(...prices), Math.max(...prices))]}
+      />
+
+      <section className="bg-white pb-20 pt-10 sm:pt-14">
+        <Container>
+          <Breadcrumbs items={crumbs} />
+          <SectionHeading
+            as="h1"
+            eyebrow="Pricing"
+            title="Simple pricing for every size of gym"
+            lead={`Start with a ${SITE.trialDays}-day free trial, then pay monthly in ₹.`}
+          />
+
+          <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-4">
+            {SUBSCRIPTION_PLANS.map((p) => (
+              <div
+                key={p.id}
+                className={`relative flex flex-col rounded-2xl border bg-white p-7 ${
+                  p.popular ? "border-[color:var(--primary)] shadow-[0_0_0_1px_var(--primary),0_24px_48px_-24px_rgba(79,70,229,0.4)]" : "border-slate-200"
+                }`}
+              >
+                {p.popular && (
+                  <span className="absolute -top-3 left-7 rounded-full bg-[color:var(--primary)] px-3 py-0.5 text-[12px] font-semibold text-white">Most popular</span>
+                )}
+                <h2 className="text-[18px] font-semibold text-[#0b1020]">{p.name}</h2>
+                <p className="mt-1 min-h-[40px] text-[14px] text-slate-500">{p.tagline}</p>
+                <p className="mt-6 flex items-baseline gap-1">
+                  <span className="text-[38px] font-bold tracking-[-0.03em] text-[#0b1020]">{formatPlanPrice(p.price)}</span>
+                  <span className="text-[14px] text-slate-500">/month</span>
+                </p>
+                <ButtonLink to="/owner-onboarding" variant={p.popular ? "primary" : "secondary"} className="mt-6 w-full">
+                  Start free trial
+                </ButtonLink>
+                <div className="mt-7 border-t border-slate-100 pt-6">
+                  <CheckList items={p.features} />
+                </div>
+              </div>
+            ))}
+          </div>
+          <p className="mt-8 text-center text-[13.5px] text-slate-500">
+            Prices in Indian rupees (INR), billed monthly. Need something custom?{" "}
+            <Link to="/contact" className="font-medium text-[color:var(--primary)]">
+              Talk to us
+            </Link>
+            .
+          </p>
+        </Container>
+      </section>
+
+      <Section tone="soft">
+        <SectionHeading eyebrow="FAQ" title="Pricing questions" />
+        <FaqList faqs={PRICING_FAQS} />
+      </Section>
+
+      <CtaBanner />
+    </>
+  );
+};
+
+export default PricingPage;

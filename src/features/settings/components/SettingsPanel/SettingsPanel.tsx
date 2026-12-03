@@ -19,6 +19,7 @@ import { getOwnerBrandingApi, updateOwnerBrandingApi, uploadOwnerLogoApi, checkS
 import { setGymBranding } from "@/features/branding/whiteLabelSlice";
 import { showSnackbar } from "@/components/GlobalSnackbar/snackbarSlice";
 import { upgradeOrderApi, verifyUpgradeApi } from "@/features/payments/paymentApi";
+import { SUBSCRIPTION_PLANS, formatPlanPrice } from "@/config/plans";
 import { loadRazorpay } from "@/features/payments/utils/razorpay";
 
 interface Props {
@@ -146,40 +147,15 @@ const SettingsPanel: React.FC<Props> = ({ gymName }) => {
     }
   };
 
-  const upgradePlans = [
-    {
-      id: "starter",
-      name: "Starter",
-      desc: "For small gyms just getting started.",
-      price: "₹1,999",
-      features: ["Up to 100 Members", "Basic Reports", "Email Support", "1 Branch", "1 Admin"],
-      isPopular: false,
-    },
-    {
-      id: "plus",
-      name: "Plus",
-      desc: "Perfect for growing fitness centers.",
-      price: "₹2,999",
-      features: ["Up to 500 Members", "Advanced Analytics", "Priority Support", "2 Branches", "5 Staff Members"],
-      isPopular: false,
-    },
-    {
-      id: "professional",
-      name: "Professional",
-      desc: "Everything you need to scale rapidly.",
-      price: "₹4,999",
-      features: ["Unlimited Members", "Biometric Integration", "WhatsApp Automation", "5 Branches", "Unlimited Staff"],
-      isPopular: true,
-    },
-    {
-      id: "enterprise",
-      name: "Enterprise",
-      desc: "For large franchises and networks.",
-      price: "₹9,999",
-      features: ["Unlimited Everything", "Custom Development", "Dedicated Account Manager", "White-label App", "API Access"],
-      isPopular: false,
-    },
-  ];
+  // Plans come from the shared config so the app and website always match
+  const upgradePlans = SUBSCRIPTION_PLANS.map((p) => ({
+    id: p.id,
+    name: p.name,
+    desc: p.tagline,
+    price: formatPlanPrice(p.price),
+    features: p.features,
+    isPopular: !!p.popular,
+  }));
 
   const renderUpgradePlanModal = () => {
     if (!showUpgradeModal) return null;

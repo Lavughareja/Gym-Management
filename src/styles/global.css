@@ -105,9 +105,20 @@
     color-scheme: dark;
   }
 
-  /* PDF capture (html2pdf) always renders with light tokens */
+  /* Marketing site: always light + GymInvite brand (ignores dashboard theme & gym white-label) */
+  .site,
+  .dark-theme .site {
+    --primary: #4f46e5;
+    --primary-hover: #4338ca;
+    --chart-1: #4f46e5;
+    --chart-2: #0d9488;
+  }
+
+  /* PDF capture (html2pdf) and the marketing site always render with light tokens */
   .pdf-export,
-  .dark-theme .pdf-export {
+  .dark-theme .pdf-export,
+  .site,
+  .dark-theme .site {
     --bg-primary: #ffffff;
     --bg-secondary: #f8fafc;
     --bg-card: #ffffff;

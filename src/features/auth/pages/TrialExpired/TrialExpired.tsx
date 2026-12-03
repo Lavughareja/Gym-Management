@@ -5,6 +5,7 @@ import { upgradeOrderApi, verifyUpgradeApi } from '@/features/payments/paymentAp
 import { getCurrentUserApi } from '@/features/auth/authApi';
 import { AUTH_TOKEN_KEY } from '@/utils/constants';
 import { loadRazorpay } from '@/features/payments/utils/razorpay';
+import { SUBSCRIPTION_PLANS } from "@/config/plans";
 import './TrialExpired.css';
 
 const RAZORPAY_KEY_ID = import.meta.env.VITE_RAZORPAY_KEY_ID || '';
@@ -19,44 +20,16 @@ interface Plan {
   popular: boolean;
 }
 
-const PLANS: Plan[] = [
-  {
-    id: 'starter',
-    name: 'Starter',
-    description: 'For small gyms just getting started.',
-    price: 1999,
-    priceDisplay: '1,999',
-    features: ['Up to 100 Members', 'Basic Reports', 'Email Support', '1 Branch', '1 Admin'],
-    popular: false,
-  },
-  {
-    id: 'plus',
-    name: 'Plus',
-    description: 'Perfect for growing fitness centers.',
-    price: 2999,
-    priceDisplay: '2,999',
-    features: ['Up to 500 Members', 'Advanced Analytics', 'Priority Support', '2 Branches', '5 Staff Members'],
-    popular: false,
-  },
-  {
-    id: 'professional',
-    name: 'Professional',
-    description: 'Everything you need to scale rapidly.',
-    price: 4999,
-    priceDisplay: '4,999',
-    features: ['Unlimited Members', 'Biometric Integration', 'WhatsApp Automation', '5 Branches', 'Unlimited Staff'],
-    popular: true,
-  },
-  {
-    id: 'enterprise',
-    name: 'Enterprise',
-    description: 'For large franchises and networks.',
-    price: 9999,
-    priceDisplay: '9,999',
-    features: ['Unlimited Everything', 'Custom Development', 'Dedicated Account Manager', 'White-label App', 'API Access'],
-    popular: false,
-  },
-];
+// Plans come from the shared config so the app and website always match
+const PLANS: Plan[] = SUBSCRIPTION_PLANS.map((p) => ({
+  id: p.id,
+  name: p.name,
+  description: p.tagline,
+  price: p.price,
+  priceDisplay: p.price.toLocaleString("en-IN"),
+  features: p.features,
+  popular: !!p.popular,
+}));
 
 const TrialExpired: React.FC = () => {
   const navigate = useNavigate();

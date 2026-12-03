@@ -6,7 +6,6 @@ import { resolveWhiteLabelAction } from "@/features/branding/whiteLabelSlice";
 import ProtectedRoute from "./ProtectedRoute";
 import GuestRoute from "./GuestRoute";
 import PageLoader from "./PageLoader";
-import PublicPageLayout from "./layouts/PublicPageLayout";
 import { ROUTES } from "./paths";
 import * as Pages from "./lazyPages";
 
@@ -39,33 +38,23 @@ const AppRouter = () => {
   return (
     <Suspense fallback={<PageLoader />}>
       <Routes>
-        {/* ── Public / marketing ─────────────────────────────────────────── */}
-        <Route path={ROUTES.home} element={<Pages.Home />} />
-        <Route path={ROUTES.screenshots} element={<Pages.PlatformScreenshots />} />
-        <Route path={ROUTES.integrations} element={<Pages.PlatformIntegrations />} />
-        <Route path={ROUTES.testimonials} element={<Pages.PlatformTestimonials />} />
-
-        <Route path={ROUTES.blogs}>
-          <Route index element={<Pages.BlogList />} />
-          <Route path=":slug" element={<Pages.BlogDetail />} />
-        </Route>
-
-        {/* Standalone pages that need the shared Navbar/Footer shell */}
-        <Route element={<PublicPageLayout />}>
+        {/* ── Public marketing site (shared header/footer, always light) ─── */}
+        <Route element={<Pages.SiteLayout />}>
+          <Route path={ROUTES.home} element={<Pages.Home />} />
+          <Route path={ROUTES.features} element={<Pages.Features />} />
+          <Route path={`${ROUTES.features}/:slug`} element={<Pages.FeaturePage />} />
+          <Route path={ROUTES.pricing} element={<Pages.Pricing />} />
           <Route path={ROUTES.about} element={<Pages.About />} />
           <Route path={ROUTES.contact} element={<Pages.Contact />} />
+          <Route path={ROUTES.productTour} element={<Pages.ProductTour />} />
+          <Route path={ROUTES.integrations} element={<Pages.Integrations />} />
+          <Route path={ROUTES.blogs} element={<Pages.BlogList />} />
+          <Route path={`${ROUTES.blogs}/:slug`} element={<Pages.BlogDetail />} />
         </Route>
 
-        {/* Features overview + detail pages (dedicated pages first, data-driven fallback last) */}
-        <Route path={ROUTES.features}>
-          <Route element={<PublicPageLayout />}>
-            <Route index element={<Pages.Features />} />
-          </Route>
-          {Pages.FEATURE_PAGES.map(({ slug, Component }) => (
-            <Route key={slug} path={slug} element={<Component />} />
-          ))}
-          <Route path=":featureId" element={<Pages.FeatureDetail />} />
-        </Route>
+        {/* Old marketing URLs */}
+        <Route path="/screenshots" element={<Navigate to={ROUTES.productTour} replace />} />
+        <Route path="/testimonials" element={<Navigate to={ROUTES.home} replace />} />
 
         {/* ── Auth / setup ───────────────────────────────────────────────── */}
         <Route path={ROUTES.login} element={<GuestRoute><Pages.Login /></GuestRoute>} />

@@ -1,0 +1,14 @@
+User-agent: *
+Allow: /
+Disallow: /dashboard
+Disallow: /member
+Disallow: /super-admin
+Disallow: /login
+Disallow: /reset-password
+Disallow: /owner-onboarding
+Disallow: /manager-setup
+Disallow: /trainer-setup
+Disallow: /member-setup
+Disallow: /trial-expired
+
+Sitemap: https://www.gyminvite.com/sitemap.xml
