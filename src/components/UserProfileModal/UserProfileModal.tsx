@@ -1,7 +1,7 @@
 import React, { useState } from "react";
-import { User, KeyRound, X, Mail, Shield, Lock, Eye, EyeOff, Loader, Camera, Save } from "lucide-react";
-import { changePasswordApi } from "../../services/apis/authApis";
-import { AxiosInstance } from "../../axios/axiosInstance";
+import { User, KeyRound, X, Lock, Eye, EyeOff, Loader, Save } from "lucide-react";
+import { changePasswordApi } from "@/features/auth/authApi";
+import { updateProfileApi } from "@/features/auth/authApi";
 
 interface Props {
   user: {
@@ -35,7 +35,6 @@ const UserProfileModal: React.FC<Props> = ({ user, onClose, onSuccess }) => {
   const [firstName, setFirstName] = useState(user.firstName || "");
   const [lastName, setLastName] = useState(user.lastName || "");
   const [email, setEmail] = useState(user.email || "");
-  const [profilePicture, setProfilePicture] = useState(user.profilePicture || "");
   const [profileFile, setProfileFile] = useState<File | null>(null);
   const [profilePreview, setProfilePreview] = useState(user.profilePicture || "");
   const [profileLoading, setProfileLoading] = useState(false);
@@ -95,12 +94,7 @@ const UserProfileModal: React.FC<Props> = ({ user, onClose, onSuccess }) => {
         formData.append("profilePicture", profileFile);
       }
 
-      const res = await AxiosInstance.put('/auth/profile', formData, {
-        timeout: 60000, // 60 seconds to allow large image uploads
-        headers: {
-          'Content-Type': 'multipart/form-data'
-        }
-      });
+      const res = await updateProfileApi(formData);
       
       setProfileSuccess(true);
       if (onSuccess) {
@@ -118,29 +112,23 @@ const UserProfileModal: React.FC<Props> = ({ user, onClose, onSuccess }) => {
   };
 
   const inputField = (label: string, value: string, setter: (val: string) => void, showObj?: boolean, setShowObj?: (val: boolean) => void) => (
-    <div style={{ marginBottom: 16 }}>
-      <label style={{ display: "block", fontSize: "0.85rem", fontWeight: 600, color: "var(--text-secondary)", marginBottom: 6 }}>{label}</label>
-      <div style={{ position: "relative" }}>
-        <div style={{ position: "absolute", left: 12, top: "50%", transform: "translateY(-50%)", color: "var(--text-muted)" }}>
+    <div className="mb-4">
+      <label className="block text-[0.85rem] font-semibold text-[color:var(--text-secondary)] mb-1.5">{label}</label>
+      <div className="relative">
+        <div className="absolute left-3 top-[50%] [transform:translateY(-50%)] text-[color:var(--text-muted)]">
           <Lock size={18} />
         </div>
-        <input
+        <input className="w-full pt-3 pr-3 pb-3 pl-10 [border:1px_solid_var(--border-color)] rounded-lg text-[0.95rem] [outline:none] [background:var(--bg-primary)] text-[color:var(--text-primary)]"
           type={showObj ? "text" : "password"}
           value={value}
           onChange={(e) => setter(e.target.value)}
           placeholder={`Enter ${label.toLowerCase()}`}
-          style={{
-            width: "100%", padding: "12px 12px 12px 40px",
-            border: "1px solid var(--border-color)", borderRadius: 8,
-            fontSize: "0.95rem", outline: "none", background: "var(--bg-primary)", color: "var(--text-primary)"
-          }}
           required
         />
         {setShowObj && (
-          <button
+          <button className="absolute right-3 top-[50%] [transform:translateY(-50%)] [background:none] [border:none] cursor-pointer text-[color:var(--text-muted)]"
             type="button"
             onClick={() => setShowObj(!showObj)}
-            style={{ position: "absolute", right: 12, top: "50%", transform: "translateY(-50%)", background: "none", border: "none", cursor: "pointer", color: "var(--text-muted)" }}
           >
             {showObj ? <EyeOff size={18} /> : <Eye size={18} />}
           </button>
@@ -156,45 +144,22 @@ const UserProfileModal: React.FC<Props> = ({ user, onClose, onSuccess }) => {
   };
 
   return (
-    <div style={{
-      position: "fixed", top: 0, left: 0, right: 0, bottom: 0,
-      background: "rgba(0, 0, 0, 0.4)", backdropFilter: "blur(4px)",
-      display: "flex", alignItems: "center", justifyContent: "center", zIndex: 1000
-    }}>
-      <div style={{
-        background: "var(--bg-primary)", width: "100%", maxWidth: 800,
-        borderRadius: 16, display: "flex", overflow: "hidden",
-        boxShadow: "0 25px 50px -12px rgba(0, 0, 0, 0.25)",
-        minHeight: 500
-      }}>
+    <div className="fixed top-0 left-0 right-0 bottom-0 [background:rgba(0,0,0,0.4)] [backdrop-filter:blur(4px)] flex items-center justify-center z-1000">
+      <div className="[background:var(--bg-primary)] w-full max-w-[800px] rounded-2xl flex overflow-hidden [box-shadow:0_25px_50px_-12px_rgba(0,0,0,0.25)] min-h-[500px]">
         {/* Left Sidebar */}
-        <div style={{ width: 240, background: "var(--bg-secondary)", borderRight: "1px solid var(--border-color)", padding: "24px 16px" }}>
-          <h3 style={{ fontSize: "1.1rem", fontWeight: 700, color: "var(--text-primary)", marginBottom: 24, paddingLeft: 8 }}>Settings</h3>
+        <div className="w-[240px] [background:var(--bg-secondary)] [border-right:1px_solid_var(--border-color)] py-6 px-4">
+          <h3 className="text-[1.1rem] font-bold text-[color:var(--text-primary)] mb-6 pl-2">Settings</h3>
           
-          <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
-            <button
+          <div className="flex flex-col gap-2">
+            <button className="[border:none] cursor-pointer py-3 px-4 font-semibold text-[0.95rem] rounded-lg flex items-center gap-2.5 text-left [transition:all_0.2s]"
               onClick={() => setActiveTab("profile")}
-              style={{
-                background: activeTab === "profile" ? "var(--primary-light)" : "none",
-                border: "none", cursor: "pointer", padding: "12px 16px",
-                fontWeight: 600, fontSize: "0.95rem", borderRadius: 8,
-                color: activeTab === "profile" ? "var(--primary)" : "var(--text-secondary)",
-                display: "flex", alignItems: "center", gap: 10, textAlign: "left",
-                transition: "all 0.2s"
-              }}
+              style={{ background: activeTab === "profile" ? "var(--primary-light)" : "none", color: activeTab === "profile" ? "var(--primary)" : "var(--text-secondary)" }}
             >
               <User size={18} /> User Details
             </button>
-            <button
+            <button className="[border:none] cursor-pointer py-3 px-4 font-semibold text-[0.95rem] rounded-lg flex items-center gap-2.5 text-left [transition:all_0.2s]"
               onClick={() => setActiveTab("password")}
-              style={{
-                background: activeTab === "password" ? "var(--primary-light)" : "none",
-                border: "none", cursor: "pointer", padding: "12px 16px",
-                fontWeight: 600, fontSize: "0.95rem", borderRadius: 8,
-                color: activeTab === "password" ? "var(--primary)" : "var(--text-secondary)",
-                display: "flex", alignItems: "center", gap: 10, textAlign: "left",
-                transition: "all 0.2s"
-              }}
+              style={{ background: activeTab === "password" ? "var(--primary-light)" : "none", color: activeTab === "password" ? "var(--primary)" : "var(--text-secondary)" }}
             >
               <KeyRound size={18} /> Change Password
             </button>
@@ -202,18 +167,9 @@ const UserProfileModal: React.FC<Props> = ({ user, onClose, onSuccess }) => {
         </div>
 
         {/* Right Content */}
-        <div style={{ flex: 1, padding: "32px", position: "relative", display: "flex", flexDirection: "column", overflowY: "auto", maxHeight: "80vh" }}>
-          <div 
-            onClick={onClose} 
-            style={{ 
-              position: "absolute", top: 16, right: 16, 
-              width: 32, height: 32,
-              display: "flex", alignItems: "center", justifyContent: "center",
-              cursor: "pointer", color: "var(--text-secondary)", 
-              borderRadius: "50%", background: "var(--bg-secondary)",
-              border: "1px solid var(--border-color)",
-              transition: "all 0.2s ease"
-            }}
+        <div className="flex-1 p-8 relative flex flex-col overflow-y-auto max-h-[80vh]">
+          <div className="absolute top-4 right-4 w-[32px] h-[32px] flex items-center justify-center cursor-pointer text-[color:var(--text-secondary)] rounded-[50%] [background:var(--bg-secondary)] [border:1px_solid_var(--border-color)] [transition:all_0.2s_ease]" 
+            onClick={onClose}
             onMouseEnter={(e) => {
               e.currentTarget.style.background = "var(--border-color)";
               e.currentTarget.style.color = "var(--text-primary)";
@@ -226,28 +182,23 @@ const UserProfileModal: React.FC<Props> = ({ user, onClose, onSuccess }) => {
             <X size={18} strokeWidth={2.5} />
           </div>
           
-          <h4 style={{ fontWeight: 700, fontSize: "1.1rem", marginBottom: 24, marginTop: 0 }}>
+          <h4 className="font-bold text-[1.1rem] mb-6 mt-0">
             {activeTab === "profile" ? "User Information" : "Security"}
           </h4>
 
           {activeTab === "profile" ? (
-            <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
-              <div style={{ display: "flex", alignItems: "center", gap: 16, marginBottom: 4 }}>
-                <div style={{ 
-                  width: 80, height: 80, borderRadius: "50%", 
-                  background: profilePreview ? "transparent" : "linear-gradient(135deg, var(--primary), var(--primary-hover))", 
-                  color: "white", display: "flex", alignItems: "center", justifyContent: "center", 
-                  fontSize: "2rem", fontWeight: 700, position: "relative", overflow: "hidden" 
-                }}>
+            <div className="flex flex-col gap-5">
+              <div className="flex items-center gap-4 mb-1">
+                <div className="w-[80px] h-[80px] rounded-[50%] text-white flex items-center justify-center text-[2rem] font-bold relative overflow-hidden" style={{ background: profilePreview ? "transparent" : "linear-gradient(135deg, var(--primary), var(--primary-hover))" }}>
                   {profilePreview ? (
-                    <img src={profilePreview} alt="Profile" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+                    <img className="w-full h-full object-cover" src={profilePreview} alt="Profile" />
                   ) : (
                     getInitials()
                   )}
                 </div>
                 <div>
-                  <h4 style={{ fontSize: "1.2rem", fontWeight: 700, color: "var(--text-primary)", margin: 0 }}>{firstName && lastName ? `${firstName} ${lastName}` : user.fullName}</h4>
-                  <span style={{ fontSize: "0.85rem", color: "var(--primary)", background: "var(--primary-light)", padding: "4px 8px", borderRadius: 12, display: "inline-block", marginTop: 4, fontWeight: 600 }}>
+                  <h4 className="text-[1.2rem] font-bold text-[color:var(--text-primary)] m-0">{firstName && lastName ? `${firstName} ${lastName}` : user.fullName}</h4>
+                  <span className="text-[0.85rem] text-[color:var(--primary)] [background:var(--primary-light)] py-1 px-2 rounded-xl inline-block mt-1 font-semibold">
                     {user.role.charAt(0).toUpperCase() + user.role.slice(1)}
                   </span>
                 </div>
@@ -255,82 +206,66 @@ const UserProfileModal: React.FC<Props> = ({ user, onClose, onSuccess }) => {
 
               <form onSubmit={handleProfileSubmit}>
                 {profileError && (
-                  <div style={{ background: "#fee2e2", border: "1px solid #fca5a5", borderRadius: 8, padding: "10px 14px", marginBottom: 20, color: "#dc2626", fontSize: "0.85rem" }}>
+                  <div className="[background:#fee2e2] [border:1px_solid_#fca5a5] rounded-lg py-2.5 px-3.5 mb-5 text-[#dc2626] text-[0.85rem]">
                     {profileError}
                   </div>
                 )}
                 
                 {profileSuccess && (
-                  <div style={{ background: "#dcfce7", border: "1px solid #86efac", borderRadius: 8, padding: "10px 14px", marginBottom: 20, color: "#16a34a", fontSize: "0.85rem" }}>
+                  <div className="[background:#dcfce7] [border:1px_solid_#86efac] rounded-lg py-2.5 px-3.5 mb-5 text-[#16a34a] text-[0.85rem]">
                     Profile updated successfully!
                   </div>
                 )}
 
-                <div style={{ background: "var(--bg-secondary)", border: "1px solid var(--border-color)", borderRadius: 8, padding: 16, display: "flex", flexDirection: "column", gap: 16 }}>
+                <div className="[background:var(--bg-secondary)] [border:1px_solid_var(--border-color)] rounded-lg p-4 flex flex-col gap-4">
                   
-                  <div style={{ display: "flex", gap: 16 }}>
-                    <div style={{ flex: 1 }}>
-                      <label style={{ display: "block", fontSize: "0.85rem", fontWeight: 600, color: "var(--text-secondary)", marginBottom: 6 }}>First Name</label>
-                      <input
+                  <div className="flex gap-4">
+                    <div className="flex-1">
+                      <label className="block text-[0.85rem] font-semibold text-[color:var(--text-secondary)] mb-1.5">First Name</label>
+                      <input className="w-full p-3 [border:1px_solid_var(--border-color)] rounded-lg text-[0.95rem] [outline:none] [background:var(--bg-primary)] text-[color:var(--text-primary)]"
                         type="text"
                         value={firstName}
                         onChange={(e) => setFirstName(e.target.value)}
                         placeholder="First Name"
-                        style={{
-                          width: "100%", padding: "12px", border: "1px solid var(--border-color)", borderRadius: 8,
-                          fontSize: "0.95rem", outline: "none", background: "var(--bg-primary)", color: "var(--text-primary)"
-                        }}
                       />
                     </div>
-                    <div style={{ flex: 1 }}>
-                      <label style={{ display: "block", fontSize: "0.85rem", fontWeight: 600, color: "var(--text-secondary)", marginBottom: 6 }}>Last Name</label>
-                      <input
+                    <div className="flex-1">
+                      <label className="block text-[0.85rem] font-semibold text-[color:var(--text-secondary)] mb-1.5">Last Name</label>
+                      <input className="w-full p-3 [border:1px_solid_var(--border-color)] rounded-lg text-[0.95rem] [outline:none] [background:var(--bg-primary)] text-[color:var(--text-primary)]"
                         type="text"
                         value={lastName}
                         onChange={(e) => setLastName(e.target.value)}
                         placeholder="Last Name"
-                        style={{
-                          width: "100%", padding: "12px", border: "1px solid var(--border-color)", borderRadius: 8,
-                          fontSize: "0.95rem", outline: "none", background: "var(--bg-primary)", color: "var(--text-primary)"
-                        }}
                       />
                     </div>
                   </div>
 
                   <div>
-                    <label style={{ display: "block", fontSize: "0.85rem", fontWeight: 600, color: "var(--text-secondary)", marginBottom: 6 }}>Email Address</label>
-                    <input
+                    <label className="block text-[0.85rem] font-semibold text-[color:var(--text-secondary)] mb-1.5">Email Address</label>
+                    <input className="w-full p-3 [border:1px_solid_var(--border-color)] rounded-lg text-[0.95rem] [outline:none] [background:var(--bg-primary)] text-[color:var(--text-primary)]"
                       type="email"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="Email"
-                      style={{
-                        width: "100%", padding: "12px", border: "1px solid var(--border-color)", borderRadius: 8,
-                        fontSize: "0.95rem", outline: "none", background: "var(--bg-primary)", color: "var(--text-primary)"
-                      }}
                     />
                   </div>
 
                   <div>
-                    <label style={{ display: "block", fontSize: "0.85rem", fontWeight: 600, color: "var(--text-secondary)", marginBottom: 6 }}>Profile Picture</label>
-                    <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-                      <input
+                    <label className="block text-[0.85rem] font-semibold text-[color:var(--text-secondary)] mb-1.5">Profile Picture</label>
+                    <div className="flex items-center gap-3">
+                      <input className="flex-1 p-2.5 [border:1px_solid_var(--border-color)] rounded-lg text-[0.95rem] [outline:none] [background:var(--bg-primary)] text-[color:var(--text-primary)]"
                         type="file"
                         accept="image/*"
                         onChange={handleFileChange}
-                        style={{
-                          flex: 1, padding: "10px", border: "1px solid var(--border-color)", borderRadius: 8,
-                          fontSize: "0.95rem", outline: "none", background: "var(--bg-primary)", color: "var(--text-primary)"
-                        }}
                       />
                       {profileFile && (
-                        <span style={{ fontSize: "0.85rem", color: "var(--text-secondary)" }}>{profileFile.name}</span>
+                        <span className="text-[0.85rem] text-[color:var(--text-secondary)]">{profileFile.name}</span>
                       )}
                     </div>
                   </div>
                   
-                  <div style={{ display: "flex", gap: 12, marginTop: 16 }}>
-                    <button type="submit" className="btn-blue" style={{ flex: 1, justifyContent: "center", padding: "12px", display: "flex", alignItems: "center", gap: "8px" }} disabled={profileLoading}>
+                  <div className="flex gap-3 mt-4">
+                    <button type="submit" className="btn-blue flex-1 justify-center p-3 flex items-center gap-2" disabled={profileLoading}>
                       {profileLoading ? <><Loader size={16} style={{ animation: "spin 1s linear infinite" }} /> Saving...</> : <><Save size={16} /> Save Changes</>}
                     </button>
                   </div>
@@ -338,19 +273,19 @@ const UserProfileModal: React.FC<Props> = ({ user, onClose, onSuccess }) => {
               </form>
             </div>
           ) : (
-            <div style={{ flex: 1, display: "flex", flexDirection: "column", justifyContent: "center" }}>
+            <div className="flex-1 flex flex-col justify-center">
               {passSuccess ? (
-                <div style={{ textAlign: "center", padding: "20px 0" }}>
-                  <div style={{ width: 56, height: 56, borderRadius: "50%", background: "#dcfce7", display: "flex", alignItems: "center", justifyContent: "center", margin: "0 auto 16px" }}>
-                    <span style={{ fontSize: "1.5rem", color: "#16a34a" }}>✓</span>
+                <div className="text-center py-5 px-0">
+                  <div className="w-[56px] h-[56px] rounded-[50%] [background:#dcfce7] flex items-center justify-center mt-0 mr-auto mb-4 ml-auto">
+                    <span className="text-[1.5rem] text-[#16a34a]">✓</span>
                   </div>
-                  <p style={{ fontWeight: 600, color: "#16a34a", fontSize: "1.1rem" }}>Password changed successfully!</p>
-                  <p style={{ color: "var(--text-muted)", fontSize: "0.9rem", marginTop: 8 }}>You can now use your new password to sign in.</p>
+                  <p className="font-semibold text-[#16a34a] text-[1.1rem]">Password changed successfully!</p>
+                  <p className="text-[color:var(--text-muted)] text-[0.9rem] mt-2">You can now use your new password to sign in.</p>
                 </div>
               ) : (
                 <form onSubmit={handlePasswordSubmit}>
                   {passError && (
-                    <div style={{ background: "#fee2e2", border: "1px solid #fca5a5", borderRadius: 8, padding: "10px 14px", marginBottom: 20, color: "#dc2626", fontSize: "0.85rem" }}>
+                    <div className="[background:#fee2e2] [border:1px_solid_#fca5a5] rounded-lg py-2.5 px-3.5 mb-5 text-[#dc2626] text-[0.85rem]">
                       {passError}
                     </div>
                   )}
@@ -359,8 +294,8 @@ const UserProfileModal: React.FC<Props> = ({ user, onClose, onSuccess }) => {
                   {inputField("New Password", newPassword, setNewPassword, showNew, setShowNew)}
                   {inputField("Confirm New Password", confirmPassword, setConfirmPassword, showConfirm, setShowConfirm)}
 
-                  <div style={{ display: "flex", gap: 12, marginTop: 24 }}>
-                    <button type="submit" className="btn-blue" style={{ flex: 1, justifyContent: "center", padding: "12px", display: "flex", alignItems: "center", gap: "8px" }} disabled={passLoading}>
+                  <div className="flex gap-3 mt-6">
+                    <button type="submit" className="btn-blue flex-1 justify-center p-3 flex items-center gap-2" disabled={passLoading}>
                       {passLoading ? <><Loader size={16} style={{ animation: "spin 1s linear infinite" }} /> Updating...</> : "Update Password"}
                     </button>
                   </div>

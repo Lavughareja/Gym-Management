@@ -1,8 +1,8 @@
 ﻿import React, { useState } from "react";
 import { X, Plus, Minus, Loader } from "lucide-react";
-import { createAiCreditOrderApi, verifyAiCreditSignatureApi } from "../../services/apis/paymentApis";
-import { useAppDispatch } from "../../utils/reduxHooks";
-import { showSnackbar } from "../../redux/slices/snackbarSlice";
+import { createAiCreditOrderApi, verifyAiCreditSignatureApi } from "@/features/payments/paymentApi";
+import { useAppDispatch } from "@/app/hooks";
+import { showSnackbar } from "@/components/GlobalSnackbar/snackbarSlice";
 
 // Declare Razorpay on window
 declare global {
@@ -110,64 +110,62 @@ export const PurchaseAICreditsModal: React.FC<Props> = ({ onClose, onSuccess, us
   };
 
   return (
-    <div className="modal-overlay" style={{ display: "flex", alignItems: "center", justifyContent: "center", position: "fixed", top: 0, left: 0, right: 0, bottom: 0, backgroundColor: "rgba(0,0,0,0.5)", zIndex: 1000 }}>
-      <div className="modal-content" style={{ background: "var(--bg-primary)", padding: "24px", borderRadius: "12px", width: "100%", maxWidth: "400px", position: "relative", border: "1px solid var(--border-color)" }}>
-        <button onClick={onClose} style={{ position: "absolute", top: "16px", right: "16px", background: "none", border: "none", cursor: "pointer", color: "var(--text-muted)" }}>
+    <div className="modal-overlay flex items-center justify-center fixed top-0 left-0 right-0 bottom-0 bg-[rgba(0,0,0,0.5)] z-1000">
+      <div className="modal-content [background:var(--bg-primary)] p-6 rounded-xl w-full max-w-[400px] relative [border:1px_solid_var(--border-color)]">
+        <button className="absolute top-4 right-4 [background:none] [border:none] cursor-pointer text-[color:var(--text-muted)]" onClick={onClose}>
           <X size={20} />
         </button>
 
-        <h3 style={{ fontSize: "1.25rem", fontWeight: 700, marginBottom: "8px", color: "var(--text-primary)" }}>Purchase AI Credits</h3>
-        <p style={{ color: "var(--text-secondary)", fontSize: "0.9rem", marginBottom: "24px" }}>Generate personalized diet plans using AI.</p>
+        <h3 className="text-[1.25rem] font-bold mb-2 text-[color:var(--text-primary)]">Purchase AI Credits</h3>
+        <p className="text-[color:var(--text-secondary)] text-[0.9rem] mb-6">Generate personalized diet plans using AI.</p>
 
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "12px 16px", background: "var(--bg-secondary)", borderRadius: "8px", marginBottom: "20px" }}>
-          <span style={{ fontWeight: 600, color: "var(--text-primary)" }}>Price Per Credit</span>
-          <span style={{ fontWeight: 700, color: "var(--primary)" }}>₹{pricePerCredit}</span>
+        <div className="flex justify-between items-center py-3 px-4 [background:var(--bg-secondary)] rounded-lg mb-5">
+          <span className="font-semibold text-[color:var(--text-primary)]">Price Per Credit</span>
+          <span className="font-bold text-[color:var(--primary)]">₹{pricePerCredit}</span>
         </div>
 
-        <div style={{ marginBottom: "24px" }}>
-          <label style={{ display: "block", marginBottom: "8px", fontWeight: 600, color: "var(--text-primary)", fontSize: "0.95rem" }}>Select Quantity</label>
-          <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
-            <button
+        <div className="mb-6">
+          <label className="block mb-2 font-semibold text-[color:var(--text-primary)] text-[0.95rem]">Select Quantity</label>
+          <div className="flex items-center gap-3">
+            <button className="p-2 rounded-lg [background:var(--bg-secondary)] [border:1px_solid_var(--border-color)] text-[color:var(--text-primary)]"
               onClick={handleDecrement}
               disabled={quantity <= 1}
-              style={{ padding: "8px", borderRadius: "8px", background: "var(--bg-secondary)", border: "1px solid var(--border-color)", cursor: quantity > 1 ? "pointer" : "not-allowed", color: "var(--text-primary)" }}
+              style={{ cursor: quantity > 1 ? "pointer" : "not-allowed" }}
             >
               <Minus size={18} />
             </button>
-            <input
+            <input className="flex-1 p-2.5 text-center [border:1px_solid_var(--border-color)] rounded-lg [background:var(--bg-primary)] text-[color:var(--text-primary)] font-bold text-[1.1rem]"
               type="number"
               value={quantity}
               onChange={(e) => {
                 const val = parseInt(e.target.value);
                 setQuantity(val > 0 ? val : 1);
               }}
-              style={{ flex: 1, padding: "10px", textAlign: "center", border: "1px solid var(--border-color)", borderRadius: "8px", background: "var(--bg-primary)", color: "var(--text-primary)", fontWeight: 700, fontSize: "1.1rem" }}
             />
-            <button
+            <button className="p-2 rounded-lg [background:var(--bg-secondary)] [border:1px_solid_var(--border-color)] cursor-pointer text-[color:var(--text-primary)]"
               onClick={handleIncrement}
-              style={{ padding: "8px", borderRadius: "8px", background: "var(--bg-secondary)", border: "1px solid var(--border-color)", cursor: "pointer", color: "var(--text-primary)" }}
             >
               <Plus size={18} />
             </button>
           </div>
         </div>
 
-        <div style={{ background: "var(--primary-light)", padding: "16px", borderRadius: "8px", marginBottom: "24px", border: "1px solid var(--primary)" }}>
-          <div style={{ display: "flex", justifyContent: "space-between", marginBottom: "8px" }}>
-            <span style={{ color: "var(--primary)", fontWeight: 600 }}>Total Credits:</span>
-            <span style={{ color: "var(--primary)", fontWeight: 700 }}>{quantity}</span>
+        <div className="[background:var(--primary-light)] p-4 rounded-lg mb-6 [border:1px_solid_var(--primary)]">
+          <div className="flex justify-between mb-2">
+            <span className="text-[color:var(--primary)] font-semibold">Total Credits:</span>
+            <span className="text-[color:var(--primary)] font-bold">{quantity}</span>
           </div>
-          <div style={{ display: "flex", justifyContent: "space-between" }}>
-            <span style={{ color: "var(--primary)", fontWeight: 600 }}>Total Amount:</span>
-            <span style={{ color: "var(--primary)", fontWeight: 800, fontSize: "1.1rem" }}>₹{quantity * pricePerCredit}</span>
+          <div className="flex justify-between">
+            <span className="text-[color:var(--primary)] font-semibold">Total Amount:</span>
+            <span className="text-[color:var(--primary)] font-extrabold text-[1.1rem]">₹{quantity * pricePerCredit}</span>
           </div>
         </div>
 
         <button
           onClick={handlePayNow}
           disabled={loading || quantity <= 0}
-          className="btn-blue"
-          style={{ width: "100%", padding: "12px", justifyContent: "center", fontSize: "1rem", opacity: (loading || quantity <= 0) ? 0.7 : 1 }}
+          className="btn-blue w-full p-3 justify-center text-[1rem]"
+          style={{ opacity: (loading || quantity <= 0) ? 0.7 : 1 }}
         >
           {loading ? <Loader size={20} style={{ animation: "spin 1s linear infinite" }} /> : `Pay ₹${quantity * pricePerCredit} Now`}
         </button>

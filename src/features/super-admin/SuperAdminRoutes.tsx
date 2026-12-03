@@ -1,8 +1,8 @@
 import React from "react";
 import { useSelector } from "react-redux";
-import type { RootState } from "../../redux/store";
-import SuperAdminLogin from "../pages/SuperAdminLogin";
-import SuperAdminDashboard from "../pages/SuperAdminDashboard";
+import type { RootState } from "@/app/store";
+import SuperAdminLogin from "@/features/super-admin/pages/SuperAdminLogin/SuperAdminLogin";
+import SuperAdminDashboard from "@/features/super-admin/pages/SuperAdminDashboard/SuperAdminDashboard";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // SuperAdminRoutes — shows Login or Dashboard based on auth state

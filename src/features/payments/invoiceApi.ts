@@ -1,4 +1,4 @@
-import { AxiosInstance } from "../../axios/axiosInstance";
+import { AxiosInstance } from "@/services/axiosInstance";
 
 export const getMemberInvoicesApi = async () => {
   return await AxiosInstance.get("/invoices/member");

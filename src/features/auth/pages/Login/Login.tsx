@@ -1,19 +1,18 @@
-import React, { useState, useEffect } from "react";
+import React, { useState} from "react";
 import { ArrowLeft, Loader, Mail, Lock, Eye, EyeOff, X, CheckCircle } from "lucide-react";
 import { useNavigate } from "react-router-dom";
-import { useAppDispatch } from "../utils/reduxHooks";
+import { useAppDispatch } from "@/app/hooks";
 import { useSelector } from "react-redux";
-import type { RootState } from "../redux/store";
-import { loginAction } from "../redux/actions/authActions";
-import { forgotPasswordApi } from "../services/apis/authApis";
-import { resolveWhiteLabelByCode } from "../services/apis/whiteLabelApis";
-import { setGymBranding, resetBranding } from "../redux/slices/whiteLabelSlice";
-import { requestNotificationPermission } from "../utils/firebase";
+import type { RootState } from "@/app/store";
+import { loginAction } from "@/features/auth/authActions";
+import { forgotPasswordApi } from "@/features/auth/authApi";
+import { resolveWhiteLabelByCode } from "@/features/branding/whiteLabelApi";
+import { setGymBranding, resetBranding } from "@/features/branding/whiteLabelSlice";
+import { requestNotificationPermission } from "@/services/firebase";
 
 // â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 // Login Page
 // â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
-import "./Login.css";
 const Login: React.FC = () => {
   const navigate = useNavigate();
   const dispatch = useAppDispatch();
@@ -104,21 +103,21 @@ const Login: React.FC = () => {
       setForgotLoading(false);
     }
   };
-  return <div className="page-container login-inline-1">
+  return <div className="page-container min-h-screen flex items-center justify-center [background:var(--bg-secondary)]">
       {/* Back Button */}
-      <button onClick={() => navigate("/")} className="btn-blue-outline login-inline-2">
+      <button onClick={() => navigate("/")} className="btn-blue-outline absolute top-6 left-6 py-2 px-4">
         <ArrowLeft size={16} /> Back to Home
       </button>
 
-      <div className="gym-card login-inline-3">
-        <div className="login-inline-4" style={{ textAlign: 'center', marginBottom: 8 }}>
-          <div className="brand-icon-wrapper login-inline-5" style={{ background: 'none', boxShadow: 'none', display: 'inline-flex', flexDirection: 'column', alignItems: 'center', gap: 6 }}>
-            {step === 2 && branding.logoUrl ? <img src={branding.logoUrl} alt={branding.gymName} className="login-inline-6" style={{ width: 120, height: 'auto', maxHeight: 75, objectFit: 'contain' }} /> : <img src="/gym_logo.png" alt="GymInvite Logo" className="login-inline-7" style={{ width: 120, height: 'auto', maxHeight: 75, objectFit: 'contain' }} />}
-            {!(step === 2 && branding.logoUrl) && <span style={{ fontWeight: 800, fontSize: '1.25rem', letterSpacing: '-0.02em', color: 'var(--primary)' }}>GymInvite</span>}
+      <div className="gym-card max-w-[420px] w-full p-10 text-center">
+        <div className="flex justify-center text-center mb-2">
+          <div className="brand-icon-wrapper w-auto h-auto [background:none] [box-shadow:none] inline-flex flex-col items-center gap-1.5">
+            {step === 2 && branding.logoUrl ? <img src={branding.logoUrl} alt={branding.gymName} className="w-[120px] h-auto max-h-[75px] object-contain" /> : <img src="/gym_logo.png" alt="GymInvite Logo" className="w-[120px] h-auto max-h-[75px] object-contain" />}
+            {!(step === 2 && branding.logoUrl) && <span className="font-extrabold text-[1.25rem] tracking-[-0.02em] text-[color:var(--primary)]">GymInvite</span>}
           </div>
         </div>
         
-        <h2 className="page-title login-inline-8">
+        <h2 className="page-title text-[1.75rem] mb-2">
           {step === 1 ? "Enter Gym Code" : "Welcome Back"}
         </h2>
         <p className="page-subtitle" style={{
@@ -126,67 +125,66 @@ const Login: React.FC = () => {
       }}>
           {step === 1 ? "Please enter your gym's code to continue" : `Sign in to your ${branding.gymName} account`}
         </p>
-        {step === 2 && branding.tagline && <p className="page-subtitle login-inline-9">{branding.tagline}</p>}
+        {step === 2 && branding.tagline && <p className="page-subtitle mb-8 text-[0.85rem]">{branding.tagline}</p>}
 
-        {step === 1 ? <form onSubmit={handleCodeSubmit} className="login-inline-10">
-            <div className="login-inline-11">
+        {step === 1 ? <form onSubmit={handleCodeSubmit} className="flex flex-col gap-5">
+            <div className="text-left">
               <label className="form-label">Gym Code</label>
-              <div className="login-inline-12">
+              <div className="relative">
                 <input type="text" value={gymCode} onChange={e => setGymCode(e.target.value.toUpperCase())} className="form-input" placeholder="e.g. GYM123" required />
               </div>
-              {codeError && <p className="login-inline-13">{codeError}</p>}
+              {codeError && <p className="text-[#dc2626] text-[0.85rem] mt-1">{codeError}</p>}
             </div>
-            <button type="submit" className="btn-blue login-inline-14" disabled={codeLoading}>
-              {codeLoading ? <Loader size={18} className="login-inline-15" /> : "Continue"}
+            <button type="submit" className="btn-blue w-full justify-center p-3 mt-2" disabled={codeLoading}>
+              {codeLoading ? <Loader size={18} className="[animation:spin_1s_linear_infinite]" /> : "Continue"}
             </button>
-            <div style={{ marginTop: '16px', textAlign: 'center' }}>
-              <button 
+            <div className="mt-4 text-center">
+              <button className="[background:none] [border:none] text-[color:var(--primary)] cursor-pointer font-semibold text-[14px]" 
                 type="button" 
-                onClick={() => setStep(2)} 
-                style={{ background: 'none', border: 'none', color: 'var(--primary)', cursor: 'pointer', fontWeight: 600, fontSize: '14px' }}
+                onClick={() => setStep(2)}
               >
                 Log in as Gym Owner
               </button>
             </div>
-          </form> : <form onSubmit={handleSubmit} className="login-inline-16">
-            <div className="login-inline-17">
+          </form> : <form onSubmit={handleSubmit} className="flex flex-col gap-5">
+            <div className="text-left">
               <label className="form-label">Email Address</label>
-              <div className="login-inline-18">
-                <Mail size={18} className="login-inline-19" />
-                <input type="email" value={email} onChange={e => setEmail(e.target.value)} className="form-input login-inline-20" placeholder="john@example.com" required />
+              <div className="relative">
+                <Mail size={18} className="absolute left-3.5 top-3 text-[color:var(--text-muted)]" />
+                <input type="email" value={email} onChange={e => setEmail(e.target.value)} className="form-input pl-10.5" placeholder="john@example.com" required />
               </div>
             </div>
 
-            <div className="login-inline-21">
+            <div className="text-left">
               <label className="form-label">Password</label>
-              <div className="login-inline-22">
-                <Lock size={18} className="login-inline-23" />
-                <input type={showPassword ? "text" : "password"} value={password} onChange={e => setPassword(e.target.value)} className="form-input login-inline-24" placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢" required />
-                <button type="button" onClick={() => setShowPassword(!showPassword)} className="login-inline-25">
+              <div className="relative">
+                <Lock size={18} className="absolute left-3.5 top-3 text-[color:var(--text-muted)]" />
+                <input type={showPassword ? "text" : "password"} value={password} onChange={e => setPassword(e.target.value)} className="form-input pl-10.5 pr-10.5" placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢" required />
+                <button type="button" onClick={() => setShowPassword(!showPassword)} className="absolute right-3.5 top-3 [background:none] [border:none] cursor-pointer text-[color:var(--text-muted)] p-0">
                   {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
                 </button>
               </div>
-              <div className="login-inline-26">
+              <div className="text-right mt-2">
                 <button type="button" onClick={() => {
               setShowForgot(true);
               setForgotSent(false);
               setForgotError("");
               setForgotEmail("");
-            }} className="login-inline-27">
+            }} className="text-[0.8rem] text-[color:var(--primary)] [background:none] [border:none] cursor-pointer p-0">
                   Forgot Password?
                 </button>
               </div>
             </div>
 
-            <button type="submit" className="btn-blue login-inline-28" disabled={loading}>
-              {loading ? <Loader size={18} className="login-inline-29" /> : "Sign In"}
+            <button type="submit" className="btn-blue w-full justify-center p-3 mt-2" disabled={loading}>
+              {loading ? <Loader size={18} className="[animation:spin_1s_linear_infinite]" /> : "Sign In"}
             </button>
             
-            <div className="login-inline-30">
+            <div className="text-center mt-2">
               <button type="button" onClick={() => {
             setStep(1);
             dispatch(resetBranding());
-          }} className="login-inline-31">
+          }} className="text-[0.85rem] text-[color:var(--primary)] [background:none] [border:none] cursor-pointer">
                 Change Gym Code
               </button>
             </div>
@@ -194,44 +192,44 @@ const Login: React.FC = () => {
       </div>
 
       {/* Forgot Password Modal */}
-      {showForgot && <div className="login-inline-32">
-          <div className="gym-card login-inline-33">
-            <div className="login-inline-34">
-              <h3 className="login-inline-35">Reset Password</h3>
-              <button onClick={() => setShowForgot(false)} className="login-inline-36">
+      {showForgot && <div className="fixed inset-0 [background:rgba(0,0,0,0.5)] z-9999 flex items-center justify-center p-5">
+          <div className="gym-card w-full max-w-[400px] p-8 relative">
+            <div className="flex justify-between items-center mb-5">
+              <h3 className="font-bold text-[1.1rem] m-0">Reset Password</h3>
+              <button onClick={() => setShowForgot(false)} className="[background:none] [border:none] cursor-pointer text-[color:var(--text-muted)] p-1 rounded-md">
                 <X size={20} />
               </button>
             </div>
 
-            {forgotSent ? <div className="login-inline-37">
-                <CheckCircle size={48} className="login-inline-38" />
-                <p className="login-inline-39">Reset link sent!</p>
-                <p className="login-inline-40">
+            {forgotSent ? <div className="text-center pt-2.5 pr-0 pb-4 pl-0">
+                <CheckCircle size={48} className="text-[color:var(--primary)] mt-0 mr-auto mb-4 ml-auto block" />
+                <p className="font-semibold mb-2">Reset link sent!</p>
+                <p className="text-[color:var(--text-muted)] text-[0.9rem] mb-5">
                   Check your email <strong>{forgotEmail}</strong> for the password reset link. It expires in 1 hour.
                 </p>
-                <button className="btn-blue-outline login-inline-41" onClick={() => setShowForgot(false)}>
+                <button className="btn-blue-outline w-full justify-center" onClick={() => setShowForgot(false)}>
                   Back to Login
                 </button>
               </div> : <form onSubmit={handleForgotPassword}>
-                <p className="login-inline-42">
+                <p className="text-[color:var(--text-muted)] text-[0.9rem] mb-5">
                   Enter your email address and we'll send you a link to reset your password.
                 </p>
-                {forgotError && <div className="login-inline-43">
+                {forgotError && <div className="[background:#fee2e2] [border:1px_solid_#fca5a5] rounded-lg py-2.5 px-3.5 mb-4 text-[#dc2626] text-[0.85rem]">
                     {forgotError}
                   </div>}
-                <div className="login-inline-44">
+                <div className="mb-4">
                   <label className="form-label">Email Address</label>
-                  <div className="login-inline-45">
-                    <Mail size={16} className="login-inline-46" />
-                    <input type="email" value={forgotEmail} onChange={e => setForgotEmail(e.target.value)} className="form-input login-inline-47" placeholder="john@example.com" required />
+                  <div className="relative">
+                    <Mail size={16} className="absolute left-3 top-3 text-[color:var(--text-muted)]" />
+                    <input type="email" value={forgotEmail} onChange={e => setForgotEmail(e.target.value)} className="form-input pl-9" placeholder="john@example.com" required />
                   </div>
                 </div>
-                <div className="login-inline-48">
-                  <button type="button" className="btn-blue-outline login-inline-49" onClick={() => setShowForgot(false)}>
+                <div className="flex gap-3">
+                  <button type="button" className="btn-blue-outline flex-1 justify-center p-2.5" onClick={() => setShowForgot(false)}>
                     Cancel
                   </button>
-                  <button type="submit" className="btn-blue login-inline-50" disabled={forgotLoading}>
-                    {forgotLoading ? <><Loader size={16} className="login-inline-51" /> Sending...</> : "Send Link"}
+                  <button type="submit" className="btn-blue flex-1 justify-center p-2.5 flex items-center gap-2" disabled={forgotLoading}>
+                    {forgotLoading ? <><Loader size={16} className="[animation:spin_1s_linear_infinite]" /> Sending...</> : "Send Link"}
                   </button>
                 </div>
               </form>}

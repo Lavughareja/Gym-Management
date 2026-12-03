@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { X, Upload, FileSpreadsheet, Loader2 } from "lucide-react";
-import { useAppDispatch } from "../../../utils/reduxHooks";
-import { bulkImportMembersAction } from "../../../redux/actions/memberActions";
+import { useAppDispatch } from "@/app/hooks";
+import { bulkImportMembersAction } from "@/features/members/memberActions";
 
 interface Props {
   onClose: () => void;
@@ -34,58 +34,29 @@ export const CsvImportModal: React.FC<Props> = ({ onClose }) => {
   };
 
   return (
-    <div
-      style={{
-        position: "fixed",
-        inset: 0,
-        background: "rgba(0,0,0,0.45)",
-        zIndex: 1000,
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-        padding: 16,
-      }}
+    <div className="fixed inset-0 [background:rgba(0,0,0,0.45)] z-1000 flex items-center justify-center p-4"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div
-        style={{
-          background: "#fff",
-          borderRadius: 18,
-          width: "100%",
-          maxWidth: 540,
-          padding: 28,
-          boxShadow: "0 8px 40px rgba(0,0,0,0.18)",
-        }}
+      <div className="[background:#fff] rounded-[18px] w-full max-w-[540px] p-7 [box-shadow:0_8px_40px_rgba(0,0,0,0.18)]"
       >
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 16 }}>
-          <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+        <div className="flex justify-between items-center mb-4">
+          <div className="flex items-center gap-2.5">
             <FileSpreadsheet size={22} color="#4f46e5" />
-            <h2 style={{ margin: 0, fontSize: 19, fontWeight: 800, color: "#0f172a" }}>Import Members from CSV</h2>
+            <h2 className="m-0 text-[19px] font-extrabold text-[#0f172a]">Import Members from CSV</h2>
           </div>
-          <button
+          <button className="[background:none] [border:none] cursor-pointer text-[#94a3b8] p-1"
             onClick={onClose}
-            style={{ background: "none", border: "none", cursor: "pointer", color: "#94a3b8", padding: 4 }}
           >
             <X size={20} />
           </button>
         </div>
 
-        <div
-          style={{
-            background: "#f8fafc",
-            border: "1px solid #e2e8f0",
-            borderRadius: 12,
-            padding: 14,
-            marginBottom: 18,
-            fontSize: 13,
-            color: "#334155",
-            lineHeight: 1.6,
-          }}
+        <div className="[background:#f8fafc] [border:1px_solid_#e2e8f0] rounded-xl p-3.5 mb-4.5 text-[13px] text-[#334155] leading-[1.6]"
         >
-          <div style={{ fontWeight: 700, color: "#0f172a", marginBottom: 6 }}>CSV Column Instructions</div>
-          <ul style={{ margin: 0, paddingLeft: 18 }}>
+          <div className="font-bold text-[#0f172a] mb-1.5">CSV Column Instructions</div>
+          <ul className="m-0 pl-4.5">
             <li>
               Standard columns: <code>fullName</code>, <code>email</code>, <code>mobileNo</code>, <code>dateOfBirth</code>, <code>bloodGroup</code>
             </li>
@@ -100,67 +71,35 @@ export const CsvImportModal: React.FC<Props> = ({ onClose }) => {
 
         {result ? (
           <div>
-            <div
-              style={{
-                padding: 14,
-                borderRadius: 10,
-                background: "#f0fdf4",
-                border: "1px solid #bbf7d0",
-                color: "#166534",
-                fontSize: 13,
-                marginBottom: 16,
-              }}
+            <div className="p-3.5 rounded-[10px] [background:#f0fdf4] [border:1px_solid_#bbf7d0] text-[#166534] text-[13px] mb-4"
             >
-              <div style={{ fontWeight: 700 }}>{result.message || "Import completed"}</div>
+              <div className="font-bold">{result.message || "Import completed"}</div>
               {typeof result.importedCount === "number" && (
-                <div style={{ marginTop: 4 }}>Imported: <strong>{result.importedCount}</strong></div>
+                <div className="mt-1">Imported: <strong>{result.importedCount}</strong></div>
               )}
               {typeof result.skippedCount === "number" && (
                 <div>Skipped: <strong>{result.skippedCount}</strong></div>
               )}
             </div>
-            <button
+            <button className="w-full py-2.75 px-0 [background:#4f46e5] text-[#fff] [border:none] rounded-[10px] font-bold cursor-pointer"
               onClick={onClose}
-              style={{
-                width: "100%",
-                padding: "11px 0",
-                background: "#4f46e5",
-                color: "#fff",
-                border: "none",
-                borderRadius: 10,
-                fontWeight: 700,
-                cursor: "pointer",
-              }}
             >
               Done
             </button>
           </div>
         ) : (
           <>
-            <label
-              style={{
-                display: "flex",
-                flexDirection: "column",
-                alignItems: "center",
-                justifyContent: "center",
-                gap: 8,
-                padding: "28px 16px",
-                border: "2px dashed #cbd5e1",
-                borderRadius: 12,
-                cursor: "pointer",
-                background: file ? "#eff6ff" : "#fff",
-                marginBottom: 14,
-              }}
+            <label className="flex flex-col items-center justify-center gap-2 py-7 px-4 [border:2px_dashed_#cbd5e1] rounded-xl cursor-pointer mb-3.5"
+              style={{ background: file ? "#eff6ff" : "#fff" }}
             >
               <Upload size={24} color="#4f46e5" />
-              <span style={{ fontSize: 14, fontWeight: 600, color: "#1e293b" }}>
+              <span className="text-[14px] font-semibold text-[#1e293b]">
                 {file ? file.name : "Click to choose a .csv file"}
               </span>
-              <span style={{ fontSize: 12, color: "#64748b" }}>CSV files only (.csv)</span>
-              <input
+              <span className="text-[12px] text-[#64748b]">CSV files only (.csv)</span>
+              <input className="hidden"
                 type="file"
                 accept=".csv,text/csv"
-                style={{ display: "none" }}
                 onChange={(e) => {
                   setError("");
                   setFile(e.target.files?.[0] || null);
@@ -169,45 +108,22 @@ export const CsvImportModal: React.FC<Props> = ({ onClose }) => {
             </label>
 
             {error && (
-              <div style={{ marginBottom: 14, padding: "10px 12px", background: "#fef2f2", border: "1px solid #fecaca", borderRadius: 8, color: "#dc2626", fontSize: 13 }}>
+              <div className="mb-3.5 py-2.5 px-3 [background:#fef2f2] [border:1px_solid_#fecaca] rounded-lg text-[#dc2626] text-[13px]">
                 {error}
               </div>
             )}
 
-            <div style={{ display: "flex", gap: 10 }}>
-              <button
+            <div className="flex gap-2.5">
+              <button className="flex-1 py-2.75 px-0 text-[#fff] [border:none] rounded-[10px] font-bold flex items-center justify-center gap-1.5"
                 onClick={handleImport}
                 disabled={loading}
-                style={{
-                  flex: 1,
-                  padding: "11px 0",
-                  background: loading ? "#93c5fd" : "#4f46e5",
-                  color: "#fff",
-                  border: "none",
-                  borderRadius: 10,
-                  fontWeight: 700,
-                  cursor: loading ? "not-allowed" : "pointer",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  gap: 6,
-                }}
+                style={{ background: loading ? "#93c5fd" : "#4f46e5", cursor: loading ? "not-allowed" : "pointer" }}
               >
                 {loading && <Loader2 size={15} style={{ animation: "spin 1s linear infinite" }} />}
                 {loading ? "Importing..." : "Upload & Import"}
               </button>
-              <button
+              <button className="flex-1 py-2.75 px-0 [background:#fff] text-[#475569] [border:1.5px_solid_#e2e8f0] rounded-[10px] font-bold cursor-pointer"
                 onClick={onClose}
-                style={{
-                  flex: 1,
-                  padding: "11px 0",
-                  background: "#fff",
-                  color: "#475569",
-                  border: "1.5px solid #e2e8f0",
-                  borderRadius: 10,
-                  fontWeight: 700,
-                  cursor: "pointer",
-                }}
               >
                 Cancel
               </button>

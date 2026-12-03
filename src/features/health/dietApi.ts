@@ -1,5 +1,5 @@
-import { AxiosInstance } from "../../axios/axiosInstance";
-import { apiRoutes } from "../../utils/ApiRoutes";
+import { AxiosInstance } from "@/services/axiosInstance";
+import { apiRoutes } from "@/services/apiRoutes";
 
 export const generateDietPlanApi = async (data: { bmiReportId: string; goal?: string }) => {
   return await AxiosInstance.post(apiRoutes.dietGenerate, data);

@@ -1,18 +1,18 @@
 import { configureStore } from "@reduxjs/toolkit";
-import authReducer from "./slices/authSlice";
-import paymentReducer from "./slices/paymentSlice";
-import snackbarReducer from "./slices/snackbarSlice";
-import superAdminReducer from "../SuperAdmin/redux/slices/superAdminSlice";
-import memberReducer from "./slices/memberSlice";
-import trainerReducer from "./slices/trainerSlice";
-import managerReducer from "./slices/managerSlice";
-import planReducer from "./slices/planSlice";
-import healthReducer from "./slices/healthSlice";
-import attendanceReducer from "./slices/attendanceSlice";
-import deviceReducer from "./slices/deviceSlice";
-import ptReducer from "./slices/ptSlice";
-import crmReducer from "./slices/crmSlice";
-import whiteLabelReducer from "./slices/whiteLabelSlice";
+import authReducer from "@/features/auth/authSlice";
+import paymentReducer from "@/features/payments/paymentSlice";
+import snackbarReducer from "@/components/GlobalSnackbar/snackbarSlice";
+import superAdminReducer from "@/features/super-admin/superAdminSlice";
+import memberReducer from "@/features/members/memberSlice";
+import trainerReducer from "@/features/trainers/trainerSlice";
+import managerReducer from "@/features/managers/managerSlice";
+import planReducer from "@/features/plans/planSlice";
+import healthReducer from "@/features/health/healthSlice";
+import attendanceReducer from "@/features/attendance/attendanceSlice";
+import deviceReducer from "@/features/devices/deviceSlice";
+import ptReducer from "@/features/pt/ptSlice";
+import crmReducer from "@/features/crm/crmSlice";
+import whiteLabelReducer from "@/features/branding/whiteLabelSlice";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Redux Store

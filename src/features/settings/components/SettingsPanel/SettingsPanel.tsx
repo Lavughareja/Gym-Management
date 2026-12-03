@@ -1,8 +1,8 @@
 import React, { useEffect, useState, useRef } from "react";
 import { Plus, X, Laptop, ShieldCheck, Wifi, MapPin, Loader, Image, Copy, Check, RefreshCw, Users, Pencil, Plug } from "lucide-react";
-import { useAppDispatch, useAppSelector } from "../../utils/reduxHooks";
+import { useAppDispatch, useAppSelector } from "@/app/hooks";
 import { useSelector } from "react-redux";
-import type { RootState } from "../../redux/store";
+import type { RootState } from "@/app/store";
 import {
   fetchDevicesAction,
   addDeviceAction,
@@ -11,15 +11,15 @@ import {
   testDeviceConnectionAction,
   syncDeviceLogsAction,
   syncAllDevicesAction,
-} from "../../redux/actions/deviceActions";
-import { getMachineUsersApi, getDiscoveredDevicesApi, requestMachineUsersApi, type MachineUser, type DeviceProvider, type ConnectionMode } from "../../services/apis/biometricApis";
-import { CONNECTION_METHODS, SetupGuide, BridgeAgentManager, modeLabel } from "./BiometricSetup";
-import { getGymInvoiceSettingsApi, updateGymInvoiceSettingsApi } from "../../services/apis/invoiceApis";
-import { getOwnerBrandingApi, updateOwnerBrandingApi, uploadOwnerLogoApi, checkSubdomainApi } from "../../services/apis/whiteLabelApis";
-import { setGymBranding } from "../../redux/slices/whiteLabelSlice";
-import { showSnackbar } from "../../redux/slices/snackbarSlice";
-import { upgradeOrderApi, verifyUpgradeApi } from "../../services/apis/paymentApis";
-import { loadRazorpay } from "../../utils/razorpayUtils";
+} from "@/features/devices/deviceActions";
+import { getMachineUsersApi, getDiscoveredDevicesApi, requestMachineUsersApi, type ConnectionMode } from "@/features/devices/biometricApi";
+import { CONNECTION_METHODS, SetupGuide, BridgeAgentManager, modeLabel } from "@/features/devices/components/BiometricSetup/BiometricSetup";
+import { getGymInvoiceSettingsApi, updateGymInvoiceSettingsApi } from "@/features/payments/invoiceApi";
+import { getOwnerBrandingApi, updateOwnerBrandingApi, uploadOwnerLogoApi, checkSubdomainApi } from "@/features/branding/whiteLabelApi";
+import { setGymBranding } from "@/features/branding/whiteLabelSlice";
+import { showSnackbar } from "@/components/GlobalSnackbar/snackbarSlice";
+import { upgradeOrderApi, verifyUpgradeApi } from "@/features/payments/paymentApi";
+import { loadRazorpay } from "@/features/payments/utils/razorpay";
 
 interface Props {
   gymName: string;
@@ -181,81 +181,51 @@ const SettingsPanel: React.FC<Props> = ({ gymName }) => {
     },
   ];
 
-  const UpgradePlanModal = () => {
+  const renderUpgradePlanModal = () => {
     if (!showUpgradeModal) return null;
     return (
       <div style={overlayStyle}>
-        <div style={{ background: "white", borderRadius: 16, width: "100%", maxWidth: 900, position: "relative", maxHeight: "90vh", overflowY: "auto" }}>
+        <div className="[background:white] rounded-2xl w-full max-w-[900px] relative max-h-[90vh] overflow-y-auto">
           {/* Header */}
-          <div style={{ padding: "28px 32px 20px", borderBottom: "1px solid #f1f5f9", position: "sticky", top: 0, background: "white", zIndex: 1, borderRadius: "16px 16px 0 0" }}>
-            <button onClick={() => setShowUpgradeModal(false)} style={{ position: "absolute", top: 20, right: 20, background: "none", border: "none", cursor: "pointer", padding: 4 }}>
+          <div className="pt-7 pr-8 pb-5 pl-8 [border-bottom:1px_solid_#f1f5f9] sticky top-0 [background:white] z-1 rounded-[16px_16px_0_0]">
+            <button className="absolute top-5 right-5 [background:none] [border:none] cursor-pointer p-1" onClick={() => setShowUpgradeModal(false)}>
               <X size={22} color="#64748b" />
             </button>
-            <h2 style={{ fontSize: "1.5rem", fontWeight: 700, color: "#0f172a", margin: 0 }}>Upgrade Your Plan</h2>
-            <p style={{ color: "#64748b", marginTop: 4, marginBottom: 0 }}>Simple, transparent pricing. No hidden fees.</p>
+            <h2 className="text-[1.5rem] font-bold text-[#0f172a] m-0">Upgrade Your Plan</h2>
+            <p className="text-[#64748b] mt-1 mb-0">Simple, transparent pricing. No hidden fees.</p>
           </div>
 
           {/* Plans Grid */}
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr 1fr", gap: 16, padding: "24px 32px 32px" }}>
+          <div className="grid [grid-template-columns:1fr_1fr_1fr_1fr] gap-4 pt-6 pr-8 pb-8 pl-8">
             {upgradePlans.map(p => (
-              <div key={p.id} style={{
-                border: p.isPopular ? "2px solid var(--primary)" : "1px solid #e2e8f0",
-                borderRadius: 16,
-                padding: 24,
-                position: "relative",
-                boxShadow: p.isPopular ? "0 8px 32px rgba(59,130,246,0.15)" : "0 1px 4px rgba(0,0,0,0.05)",
-                display: "flex",
-                flexDirection: "column",
-              }}>
+              <div className="rounded-2xl p-6 relative flex flex-col" key={p.id} style={{ border: p.isPopular ? "2px solid var(--primary)" : "1px solid #e2e8f0", boxShadow: p.isPopular ? "0 8px 32px rgba(59,130,246,0.15)" : "0 1px 4px rgba(0,0,0,0.05)" }}>
                 {p.isPopular && (
-                  <div style={{
-                    position: "absolute", top: -13, left: "50%", transform: "translateX(-50%)",
-                    background: "linear-gradient(90deg, var(--primary), #6366f1)",
-                    color: "white", padding: "3px 14px", borderRadius: 20,
-                    fontSize: "0.7rem", fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase",
-                    whiteSpace: "nowrap"
-                  }}>
+                  <div className="absolute -top-3.25 left-[50%] [transform:translateX(-50%)] [background:linear-gradient(90deg,var(--primary),#6366f1)] text-white py-0.75 px-3.5 rounded-[20px] text-[0.7rem] font-bold tracking-[0.08em] uppercase whitespace-nowrap">
                     Most Popular
                   </div>
                 )}
 
-                <h3 style={{ fontSize: "1.05rem", fontWeight: 700, color: "#0f172a", marginBottom: 4 }}>{p.name}</h3>
-                <p style={{ fontSize: "0.78rem", color: "#94a3b8", marginBottom: 16, minHeight: 32 }}>{p.desc}</p>
+                <h3 className="text-[1.05rem] font-bold text-[#0f172a] mb-1">{p.name}</h3>
+                <p className="text-[0.78rem] text-[#94a3b8] mb-4 min-h-[32px]">{p.desc}</p>
 
-                <div style={{ marginBottom: 20 }}>
-                  <span style={{ fontSize: "1.8rem", fontWeight: 800, color: "#0f172a" }}>{p.price}</span>
-                  <span style={{ color: "#94a3b8", fontSize: "0.85rem" }}>/mo</span>
+                <div className="mb-5">
+                  <span className="text-[1.8rem] font-extrabold text-[#0f172a]">{p.price}</span>
+                  <span className="text-[#94a3b8] text-[0.85rem]">/mo</span>
                 </div>
 
-                <ul style={{ listStyle: "none", padding: 0, margin: "0 0 20px", flex: 1 }}>
+                <ul className="[list-style:none] p-0 mt-0 mr-0 mb-5 ml-0 flex-1">
                   {p.features.map((feat, i) => (
-                    <li key={i} style={{ display: "flex", alignItems: "flex-start", gap: 8, marginBottom: 10, fontSize: "0.82rem", color: "#475569" }}>
+                    <li className="flex items-start gap-2 mb-2.5 text-[0.82rem] text-[#475569]" key={i}>
                       <Check size={15} color="var(--primary)" style={{ flexShrink: 0, marginTop: 1 }} />
                       {feat}
                     </li>
                   ))}
                 </ul>
 
-                <button
+                <button className="w-full py-2.5 px-0 rounded-[10px] [border:none] font-semibold text-[0.9rem] text-white [transition:opacity_0.2s] flex items-center justify-center gap-1.5"
                   onClick={() => handleUpgradePlan(p.id)}
                   disabled={upgrading}
-                  style={{
-                    width: "100%",
-                    padding: "10px 0",
-                    borderRadius: 10,
-                    border: "none",
-                    fontWeight: 600,
-                    fontSize: "0.9rem",
-                    cursor: upgrading ? "not-allowed" : "pointer",
-                    background: p.isPopular ? "var(--primary)" : "#0f172a",
-                    color: "white",
-                    transition: "opacity 0.2s",
-                    opacity: upgrading ? 0.7 : 1,
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    gap: 6,
-                  }}
+                  style={{ cursor: upgrading ? "not-allowed" : "pointer", background: p.isPopular ? "var(--primary)" : "#0f172a", opacity: upgrading ? 0.7 : 1 }}
                 >
                   {upgrading ? <Loader size={16} style={{ animation: "spin 1s linear infinite" }} /> : "Select Plan"}
                 </button>
@@ -430,7 +400,7 @@ const SettingsPanel: React.FC<Props> = ({ gymName }) => {
 
   return (
     <div className="page-container">
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 24 }}>
+      <div className="flex justify-between items-center mb-6">
         <div>
           <h2 className="page-title">Gym Settings</h2>
           <p className="page-subtitle">Manage devices and configurations for {gymName}</p>
@@ -439,11 +409,11 @@ const SettingsPanel: React.FC<Props> = ({ gymName }) => {
 
       <div className="dashboard-grid">
         {user?.role === 'admin' && (
-          <div className="gym-card" style={{ gridColumn: "1 / -1", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+          <div className="gym-card [grid-column:1_/_-1] flex justify-between items-center">
             <div>
-              <h3 style={{ fontSize: "1.1rem", fontWeight: 700, color: "var(--text-primary)" }}>Subscription Plan</h3>
-              <p style={{ fontSize: "0.85rem", color: "var(--text-secondary)", marginTop: 4 }}>
-                Current Plan: <span style={{ fontWeight: 600, color: "var(--primary)" }}>{user.paymentStatus ? "Premium" : "Free Trial"}</span> 
+              <h3 className="text-[1.1rem] font-bold text-[color:var(--text-primary)]">Subscription Plan</h3>
+              <p className="text-[0.85rem] text-[color:var(--text-secondary)] mt-1">
+                Current Plan: <span className="font-semibold text-[color:var(--primary)]">{user.paymentStatus ? "Premium" : "Free Trial"}</span> 
                 {user.planEndDate && ` (Expires on ${new Date(user.planEndDate).toLocaleDateString('en-GB')})`}
               </p>
             </div>
@@ -452,60 +422,60 @@ const SettingsPanel: React.FC<Props> = ({ gymName }) => {
             </button>
           </div>
         )}
-        <div className="gym-card" style={{ gridColumn: "1 / -1" }}>
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 10, marginBottom: 20 }}>
+        <div className="gym-card [grid-column:1_/_-1]">
+          <div className="flex justify-between items-center flex-wrap gap-2.5 mb-5">
             <div>
-              <h3 style={{ fontSize: "1.1rem", fontWeight: 700, color: "var(--text-primary)" }}>Biometric Devices</h3>
-              <p style={{ fontSize: "0.85rem", color: "var(--text-secondary)", marginTop: 4 }}>Connected hardware for attendance</p>
+              <h3 className="text-[1.1rem] font-bold text-[color:var(--text-primary)]">Biometric Devices</h3>
+              <p className="text-[0.85rem] text-[color:var(--text-secondary)] mt-1">Connected hardware for attendance</p>
             </div>
-            <div style={{ display: "flex", gap: 8 }}>
+            <div className="flex gap-2">
               {devices.length > 0 && (
-                <button className="btn-blue-outline" style={{ padding: "6px 12px", fontSize: "0.8rem", display: "flex", alignItems: "center", gap: 5 }} disabled={syncingAll} onClick={handleSyncAll}>
+                <button className="btn-blue-outline py-1.5 px-3 text-[0.8rem] flex items-center gap-1.25" disabled={syncingAll} onClick={handleSyncAll}>
                   {syncingAll ? <Loader size={13} style={{ animation: "spin 1s linear infinite" }} /> : <RefreshCw size={13} />}
                   {syncingAll ? "Syncing..." : "Sync All Devices"}
                 </button>
               )}
-              <button className="btn-blue-outline" style={{ padding: "6px 12px", fontSize: "0.8rem", display: "flex", alignItems: "center", gap: 5 }} onClick={openAddModal}>
+              <button className="btn-blue-outline py-1.5 px-3 text-[0.8rem] flex items-center gap-1.25" onClick={openAddModal}>
                 <Plus size={13} /> Add Device
               </button>
             </div>
           </div>
 
           {loading ? (
-            <div style={{ display: "flex", justifyContent: "center", padding: "20px" }}><Loader size={24} style={{ animation: "spin 1s linear infinite", color: "var(--primary)" }} /></div>
+            <div className="flex justify-center p-5"><Loader size={24} style={{ animation: "spin 1s linear infinite", color: "var(--primary)" }} /></div>
           ) : devices.length === 0 ? (
-            <div style={{ textAlign: "center", padding: "30px 20px", border: "1px dashed var(--border-color)", borderRadius: 8 }}>
+            <div className="text-center py-7.5 px-5 [border:1px_dashed_var(--border-color)] rounded-lg">
               <Laptop size={32} style={{ color: "var(--text-muted)", margin: "0 auto 12px" }} />
-              <p style={{ fontSize: "0.9rem", color: "var(--text-secondary)", marginBottom: 12 }}>No devices configured</p>
-              <button className="btn-blue" style={{ margin: "0 auto", padding: "6px 16px", fontSize: "0.8rem" }} onClick={openAddModal}>Configure Now</button>
+              <p className="text-[0.9rem] text-[color:var(--text-secondary)] mb-3">No devices configured</p>
+              <button className="btn-blue my-0 mx-auto py-1.5 px-4 text-[0.8rem]" onClick={openAddModal}>Configure Now</button>
             </div>
           ) : (
-            <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+            <div className="flex flex-col gap-2.5">
               {devices.map((device: any) => {
                 const dId = device._id || device.id;
                 const act = deviceActionLoading[dId];
                 const sr = syncLogResults[dId];
                 return (
-                  <div key={dId} style={{ padding: "14px 16px", background: "var(--bg-secondary)", borderRadius: 10, border: "1px solid var(--border-color)" }}>
-                    <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 10 }}>
-                      <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-                        <div style={{ width: 42, height: 42, borderRadius: 8, background: "rgba(37,99,235,0.1)", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
+                  <div className="py-3.5 px-4 [background:var(--bg-secondary)] rounded-[10px] [border:1px_solid_var(--border-color)]" key={dId}>
+                    <div className="flex items-center justify-between flex-wrap gap-2.5">
+                      <div className="flex items-center gap-3">
+                        <div className="w-[42px] h-[42px] rounded-lg [background:rgba(37,99,235,0.1)] flex items-center justify-center shrink-0">
                           <Laptop size={20} style={{ color: "var(--primary)" }} />
                         </div>
                         <div>
-                          <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
-                            <span style={{ fontSize: "0.95rem", fontWeight: 700, color: "var(--text-primary)" }}>{device.name}</span>
+                          <div className="flex items-center gap-2 flex-wrap">
+                            <span className="text-[0.95rem] font-bold text-[color:var(--text-primary)]">{device.name}</span>
                             <span className={`checkin-status ${(device.status || "").toLowerCase() === "online" ? "status-active" : "status-inactive"}`}>{device.status || "Offline"}</span>
-                            <span style={{ fontSize: "0.7rem", padding: "2px 7px", borderRadius: 4, background: "rgba(16,185,129,0.12)", color: "#047857", fontWeight: 600 }}>{modeLabel(device.connectionMode)}</span>
-                            {device.hasCommPassword && <span style={{ fontSize: "0.7rem", padding: "2px 7px", borderRadius: 4, background: "rgba(79,70,229,0.1)", color: "var(--primary)", fontWeight: 600 }}>Comm Key</span>}
+                            <span className="text-[0.7rem] py-0.5 px-1.75 rounded-sm [background:rgba(16,185,129,0.12)] text-[#047857] font-semibold">{modeLabel(device.connectionMode)}</span>
+                            {device.hasCommPassword && <span className="text-[0.7rem] py-0.5 px-1.75 rounded-sm [background:rgba(79,70,229,0.1)] text-[color:var(--primary)] font-semibold">Comm Key</span>}
                           </div>
-                          <div style={{ fontSize: "0.75rem", color: "var(--text-muted)", marginTop: 3 }}>
+                          <div className="text-[0.75rem] text-[color:var(--text-muted)] mt-0.75">
                             {device.provider} · SN: {device.serialNumber}
                             {device.ipAddress && device.connectionMode !== "adms" ? ` · ${device.ipAddress}:${device.port || 4370}` : ""}
                             {device.machineDeviceId != null ? ` · Machine ID: ${device.machineDeviceId}` : ""}
                           </div>
                           {(device.lastSyncAt || device.lastPing) && (
-                            <div style={{ fontSize: "0.72rem", color: "var(--text-muted)", marginTop: 2 }}>
+                            <div className="text-[0.72rem] text-[color:var(--text-muted)] mt-0.5">
                               {device.lastSyncAt ? `Last Sync: ${new Date(device.lastSyncAt).toLocaleString()}` : ""}
                               {device.lastSyncAt && device.lastPing ? " · " : ""}
                               {device.lastPing ? `Last Ping: ${new Date(device.lastPing).toLocaleString()}` : ""}
@@ -515,26 +485,26 @@ const SettingsPanel: React.FC<Props> = ({ gymName }) => {
                           )}
                         </div>
                       </div>
-                      <div style={{ display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap" }}>
-                        <button className="btn-blue-outline" style={{ fontSize: "0.75rem", padding: "5px 9px", display: "flex", alignItems: "center", gap: 4 }} disabled={!!act} onClick={() => handleTestConn(dId)}>
+                      <div className="flex items-center gap-1.5 flex-wrap">
+                        <button className="btn-blue-outline text-[0.75rem] py-1.25 px-2.25 flex items-center gap-1" disabled={!!act} onClick={() => handleTestConn(dId)}>
                           {act === "test" ? <Loader size={12} style={{ animation: "spin 1s linear infinite" }} /> : <Plug size={12} />} Test Connection
                         </button>
-                        <button className="btn-blue-outline" style={{ fontSize: "0.75rem", padding: "5px 9px", display: "flex", alignItems: "center", gap: 4 }} disabled={!!act} onClick={() => handleSyncLogs(dId)}>
+                        <button className="btn-blue-outline text-[0.75rem] py-1.25 px-2.25 flex items-center gap-1" disabled={!!act} onClick={() => handleSyncLogs(dId)}>
                           {act === "sync" ? <Loader size={12} style={{ animation: "spin 1s linear infinite" }} /> : <RefreshCw size={12} />} Sync Logs
                         </button>
-                        <button className="btn-blue-outline" style={{ fontSize: "0.75rem", padding: "5px 9px", display: "flex", alignItems: "center", gap: 4 }} onClick={() => handleMachineUsers(device)}>
+                        <button className="btn-blue-outline text-[0.75rem] py-1.25 px-2.25 flex items-center gap-1" onClick={() => handleMachineUsers(device)}>
                           <Users size={12} /> Machine Users
                         </button>
-                        <button className="btn-blue-outline" style={{ fontSize: "0.75rem", padding: "5px 9px", display: "flex", alignItems: "center", gap: 4 }} onClick={() => openEditModal(device)}>
+                        <button className="btn-blue-outline text-[0.75rem] py-1.25 px-2.25 flex items-center gap-1" onClick={() => openEditModal(device)}>
                           <Pencil size={12} /> Edit
                         </button>
-                        <button className="btn-blue-outline" style={{ fontSize: "0.75rem", padding: "5px 9px", borderColor: "#ef4444", color: "#ef4444" }} onClick={() => { if (window.confirm(`Remove ${device.name}?`)) dispatch(deleteDeviceAction(dId)); }}>
+                        <button className="btn-blue-outline text-[0.75rem] py-1.25 px-2.25 [border-color:#ef4444] text-[#ef4444]" onClick={() => { if (window.confirm(`Remove ${device.name}?`)) dispatch(deleteDeviceAction(dId)); }}>
                           Remove
                         </button>
                       </div>
                     </div>
                     {sr && (
-                      <div style={{ marginTop: 8, padding: "7px 10px", borderRadius: 6, background: "rgba(16,185,129,0.08)", border: "1px solid rgba(16,185,129,0.25)", fontSize: "0.78rem" }}>
+                      <div className="mt-2 py-1.75 px-2.5 rounded-md [background:rgba(16,185,129,0.08)] [border:1px_solid_rgba(16,185,129,0.25)] text-[0.78rem]">
                         {sr.mode && sr.mode !== "direct" ? (sr.note || sr.message) : <>Fetched: {sr.totalFetched ?? 0} · Saved: {sr.matchedAndSaved ?? 0} · Skipped: {sr.duplicatesSkipped ?? 0}</>}
                         {sr.unmatchedDeviceUserIds?.length > 0 && ` · Unmatched IDs: ${sr.unmatchedDeviceUserIds.join(", ")}`}
                       </div>
@@ -548,22 +518,22 @@ const SettingsPanel: React.FC<Props> = ({ gymName }) => {
         </div>
 
         <div className="gym-card">
-          <h3 style={{ fontSize: "1.1rem", fontWeight: 700, color: "var(--text-primary)", marginBottom: 20 }}>Preferences</h3>
-          <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
+          <h3 className="text-[1.1rem] font-bold text-[color:var(--text-primary)] mb-5">Preferences</h3>
+          <div className="flex flex-col gap-5">
             {[
               { icon: ShieldCheck, title: "Access Control", desc: "Require biometric scan for gym entry", active: true },
               { icon: Wifi, title: "Offline Sync", desc: "Sync attendance when device reconnects", active: true },
               { icon: MapPin, title: "Location Tracking", desc: "Log branch location for staff check-ins", active: false }
             ].map((setting, i) => (
-              <div key={i} style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-                <div style={{ display: "flex", alignItems: "flex-start", gap: 12 }}>
+              <div className="flex items-center justify-between" key={i}>
+                <div className="flex items-start gap-3">
                   <setting.icon size={18} style={{ color: "var(--text-muted)", marginTop: 2 }} />
                   <div>
-                    <div style={{ fontSize: "0.95rem", fontWeight: 600, color: "var(--text-primary)" }}>{setting.title}</div>
-                    <div style={{ fontSize: "0.75rem", color: "var(--text-secondary)", marginTop: 2 }}>{setting.desc}</div>
+                    <div className="text-[0.95rem] font-semibold text-[color:var(--text-primary)]">{setting.title}</div>
+                    <div className="text-[0.75rem] text-[color:var(--text-secondary)] mt-0.5">{setting.desc}</div>
                   </div>
                 </div>
-                <label className="switch" style={{ transform: "scale(0.8)", margin: 0 }}>
+                <label className="switch [transform:scale(0.8)] m-0">
                   <input type="checkbox" defaultChecked={setting.active} />
                   <span className="slider" />
                 </label>
@@ -573,16 +543,15 @@ const SettingsPanel: React.FC<Props> = ({ gymName }) => {
         </div>
 
         <div className="gym-card">
-          <h3 style={{ fontSize: "1.1rem", fontWeight: 700, color: "var(--text-primary)", marginBottom: 20 }}>Invoice Details</h3>
-          <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+          <h3 className="text-[1.1rem] font-bold text-[color:var(--text-primary)] mb-5">Invoice Details</h3>
+          <div className="flex flex-col gap-3.5">
             <div>
               <label className="form-label">Gym Address</label>
               <textarea 
                 value={invoiceSettings.address} 
                 onChange={e => setInvoiceSettings({ ...invoiceSettings, address: e.target.value })} 
                 placeholder="Enter gym's physical address" 
-                className="form-input" 
-                style={{ resize: "vertical", minHeight: 60 }} 
+                className="form-input [resize:vertical] min-h-[60px]" 
               />
             </div>
             <div>
@@ -611,13 +580,11 @@ const SettingsPanel: React.FC<Props> = ({ gymName }) => {
                 value={invoiceSettings.invoiceTerms} 
                 onChange={e => setInvoiceSettings({ ...invoiceSettings, invoiceTerms: e.target.value })} 
                 placeholder="Any T&C printed at the bottom of the invoice" 
-                className="form-input" 
-                style={{ resize: "vertical", minHeight: 60 }} 
+                className="form-input [resize:vertical] min-h-[60px]" 
               />
             </div>
             <button 
-              className="btn-blue" 
-              style={{ marginTop: 8, justifyContent: "center" }}
+              className="btn-blue mt-2 justify-center"
               disabled={savingInvoice}
               onClick={handleSaveInvoiceSettings}
             >
@@ -628,34 +595,33 @@ const SettingsPanel: React.FC<Props> = ({ gymName }) => {
       </div>
 
       {/* ── Gym Branding ─────────────────────────────────────────────── */}
-      <div className="gym-card" style={{ gridColumn: "1 / -1" }}>
-        <h3 style={{ fontSize: "1.1rem", fontWeight: 700, color: "var(--text-primary)", marginBottom: 4 }}>Gym Branding</h3>
-        <p style={{ fontSize: "0.85rem", color: "var(--text-secondary)", marginBottom: 20 }}>Customize your gym logo, colors, and subdomain</p>
+      <div className="gym-card [grid-column:1_/_-1]">
+        <h3 className="text-[1.1rem] font-bold text-[color:var(--text-primary)] mb-1">Gym Branding</h3>
+        <p className="text-[0.85rem] text-[color:var(--text-secondary)] mb-5">Customize your gym logo, colors, and subdomain</p>
 
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))", gap: 16 }}>
+        <div className="grid [grid-template-columns:repeat(auto-fill,minmax(280px,1fr))] gap-4">
 
           {/* Logo Upload */}
-          <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+          <div className="flex flex-col gap-2">
             <label className="form-label">Gym Logo</label>
-            <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-              <div style={{ width: 56, height: 56, borderRadius: 10, border: "1px solid var(--border-color)", background: "var(--bg-secondary)", display: "flex", alignItems: "center", justifyContent: "center", overflow: "hidden", flexShrink: 0 }}>
+            <div className="flex items-center gap-3">
+              <div className="w-[56px] h-[56px] rounded-[10px] [border:1px_solid_var(--border-color)] [background:var(--bg-secondary)] flex items-center justify-center overflow-hidden shrink-0">
                 {branding.logoUrl ? (
-                  <img src={branding.logoUrl} alt="logo" style={{ width: "100%", height: "100%", objectFit: "contain" }} />
+                  <img className="w-full h-full object-contain" src={branding.logoUrl} alt="logo" />
                 ) : (
                   <Image size={24} style={{ color: "var(--text-muted)" }} />
                 )}
               </div>
-              <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
-                <input ref={fileInputRef} type="file" accept="image/*" style={{ display: "none" }} onChange={handleLogoUpload} />
+              <div className="flex flex-col gap-1.5">
+                <input className="hidden" ref={fileInputRef} type="file" accept="image/*" onChange={handleLogoUpload} />
                 <button
-                  className="btn-blue-outline"
-                  style={{ padding: "6px 14px", fontSize: "0.8rem" }}
+                  className="btn-blue-outline py-1.5 px-3.5 text-[0.8rem]"
                   disabled={uploadingLogo}
                   onClick={() => fileInputRef.current?.click()}
                 >
                   {uploadingLogo ? <><Loader size={14} style={{ animation: "spin 1s linear infinite" }} /> Uploading...</> : "Upload Logo"}
                 </button>
-                <span style={{ fontSize: "0.75rem", color: "var(--text-muted)" }}>PNG or JPG, max 2MB</span>
+                <span className="text-[0.75rem] text-[color:var(--text-muted)]">PNG or JPG, max 2MB</span>
               </div>
             </div>
           </div>
@@ -687,46 +653,42 @@ const SettingsPanel: React.FC<Props> = ({ gymName }) => {
           {/* Subdomain */}
           <div>
             <label className="form-label">Subdomain</label>
-            <div style={{ display: "flex", gap: 8 }}>
+            <div className="flex gap-2">
               <input
                 type="text"
                 value={brandingForm.subdomain}
                 onChange={e => { setBrandingForm({ ...brandingForm, subdomain: e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, "") }); setSubdomainStatus(null); }}
                 placeholder="e.g. fitzone"
-                className="form-input"
-                style={{ flex: 1 }}
+                className="form-input flex-1"
               />
               <button
-                className="btn-blue-outline"
-                style={{ padding: "0 14px", fontSize: "0.8rem", whiteSpace: "nowrap", flexShrink: 0 }}
+                className="btn-blue-outline py-0 px-3.5 text-[0.8rem] whitespace-nowrap shrink-0"
                 disabled={checkingSubdomain || !brandingForm.subdomain.trim()}
                 onClick={handleCheckSubdomain}
               >
                 {checkingSubdomain ? <Loader size={14} style={{ animation: "spin 1s linear infinite" }} /> : "Check"}
               </button>
             </div>
-            {subdomainStatus === "available" && <p style={{ fontSize: "0.8rem", color: "#16a34a", marginTop: 4 }}>Available</p>}
-            {subdomainStatus === "taken" && <p style={{ fontSize: "0.8rem", color: "#dc2626", marginTop: 4 }}>Already taken</p>}
-            <p style={{ fontSize: "0.75rem", color: "var(--text-muted)", marginTop: 4 }}>{brandingForm.subdomain ? `${brandingForm.subdomain}.GymInvite.com` : "yourname.GymInvite.com"}</p>
+            {subdomainStatus === "available" && <p className="text-[0.8rem] text-[#16a34a] mt-1">Available</p>}
+            {subdomainStatus === "taken" && <p className="text-[0.8rem] text-[#dc2626] mt-1">Already taken</p>}
+            <p className="text-[0.75rem] text-[color:var(--text-muted)] mt-1">{brandingForm.subdomain ? `${brandingForm.subdomain}.GymInvite.com` : "yourname.GymInvite.com"}</p>
           </div>
 
           {/* Primary Color */}
           <div>
             <label className="form-label">Primary Color</label>
-            <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-              <input
+            <div className="flex items-center gap-2.5">
+              <input className="w-[40px] h-[40px] p-0.5 [border:1px_solid_var(--border-color)] rounded-lg cursor-pointer [background:var(--bg-secondary)]"
                 type="color"
                 value={brandingForm.primaryColor}
                 onChange={e => setBrandingForm({ ...brandingForm, primaryColor: e.target.value })}
-                style={{ width: 40, height: 40, padding: 2, border: "1px solid var(--border-color)", borderRadius: 8, cursor: "pointer", background: "var(--bg-secondary)" }}
               />
               <input
                 type="text"
                 value={brandingForm.primaryColor}
                 onChange={e => setBrandingForm({ ...brandingForm, primaryColor: e.target.value })}
                 placeholder="#2563eb"
-                className="form-input"
-                style={{ flex: 1 }}
+                className="form-input flex-1"
               />
             </div>
           </div>
@@ -734,20 +696,18 @@ const SettingsPanel: React.FC<Props> = ({ gymName }) => {
           {/* Secondary Color */}
           <div>
             <label className="form-label">Secondary Color</label>
-            <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-              <input
+            <div className="flex items-center gap-2.5">
+              <input className="w-[40px] h-[40px] p-0.5 [border:1px_solid_var(--border-color)] rounded-lg cursor-pointer [background:var(--bg-secondary)]"
                 type="color"
                 value={brandingForm.secondaryColor}
                 onChange={e => setBrandingForm({ ...brandingForm, secondaryColor: e.target.value })}
-                style={{ width: 40, height: 40, padding: 2, border: "1px solid var(--border-color)", borderRadius: 8, cursor: "pointer", background: "var(--bg-secondary)" }}
               />
               <input
                 type="text"
                 value={brandingForm.secondaryColor}
                 onChange={e => setBrandingForm({ ...brandingForm, secondaryColor: e.target.value })}
                 placeholder="#1d4ed8"
-                className="form-input"
-                style={{ flex: 1 }}
+                className="form-input flex-1"
               />
             </div>
           </div>
@@ -756,26 +716,24 @@ const SettingsPanel: React.FC<Props> = ({ gymName }) => {
           {branding.gymCode !== undefined && (
             <div>
               <label className="form-label">Gym Code (read-only)</label>
-              <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
+              <div className="flex gap-2 items-center">
                 <input
                   type="text"
                   value={branding.gymCode || "NOT_GENERATED"}
                   readOnly
-                  className="form-input"
-                  style={{ flex: 1, background: "var(--bg-secondary)", cursor: "default", color: branding.gymCode ? "var(--text-primary)" : "var(--text-muted)" }}
+                  className="form-input flex-1 [background:var(--bg-secondary)] cursor-default"
+                  style={{ color: branding.gymCode ? "var(--text-primary)" : "var(--text-muted)" }}
                 />
                 {branding.gymCode ? (
                   <button
-                    className="btn-blue-outline"
-                    style={{ padding: "0 14px", fontSize: "0.8rem", flexShrink: 0 }}
+                    className="btn-blue-outline py-0 px-3.5 text-[0.8rem] shrink-0"
                     onClick={handleCopyCode}
                   >
                     {copiedCode ? <Check size={14} /> : <Copy size={14} />}
                   </button>
                 ) : (
                   <button
-                    className="btn-blue"
-                    style={{ padding: "0 14px", fontSize: "0.8rem", flexShrink: 0 }}
+                    className="btn-blue py-0 px-3.5 text-[0.8rem] shrink-0"
                     onClick={async () => {
                       try {
                         setSavingBranding(true);
@@ -783,7 +741,7 @@ const SettingsPanel: React.FC<Props> = ({ gymName }) => {
                         const updated = await updateOwnerBrandingApi(reqBody);
                         dispatch(setGymBranding(updated.data || updated));
                         dispatch(showSnackbar({ message: "Gym Code generated successfully", type: "success" }));
-                      } catch (error) {
+                      } catch (error: any) {
                         dispatch(showSnackbar({ message: error.response?.data?.message || "Failed to generate Gym Code", type: "error" }));
                       } finally {
                         setSavingBranding(false);
@@ -795,15 +753,14 @@ const SettingsPanel: React.FC<Props> = ({ gymName }) => {
                   </button>
                 )}
               </div>
-              <p style={{ fontSize: "0.75rem", color: "var(--text-muted)", marginTop: 4 }}>Members can use this code to find your gym</p>
+              <p className="text-[0.75rem] text-[color:var(--text-muted)] mt-1">Members can use this code to find your gym</p>
             </div>
           )}
 
         </div>
 
         <button
-          className="btn-blue"
-          style={{ marginTop: 20, justifyContent: "center" }}
+          className="btn-blue mt-5 justify-center"
           disabled={savingBranding}
           onClick={handleSaveBranding}
         >
@@ -811,41 +768,41 @@ const SettingsPanel: React.FC<Props> = ({ gymName }) => {
         </button>
       </div>
 
-      <UpgradePlanModal />
+      {renderUpgradePlanModal()}
 
       {/* Device Add/Edit Modal */}
       {showDeviceModal && (
         <div style={overlayStyle}>
-          <div className="gym-card" style={{ maxWidth: 480, width: "100%", padding: "28px", maxHeight: "90vh", overflowY: "auto" }}>
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 20 }}>
-              <h3 style={{ fontSize: "1.1rem", fontWeight: 700 }}>{editingDevice ? "Edit Device" : "Add Biometric Device"}</h3>
-              <button onClick={() => setShowDeviceModal(false)} style={{ background: "none", border: "none", cursor: "pointer", color: "var(--text-muted)" }}><X size={20} /></button>
+          <div className="gym-card max-w-[480px] w-full p-7 max-h-[90vh] overflow-y-auto">
+            <div className="flex justify-between items-center mb-5">
+              <h3 className="text-[1.1rem] font-bold">{editingDevice ? "Edit Device" : "Add Biometric Device"}</h3>
+              <button className="[background:none] [border:none] cursor-pointer text-[color:var(--text-muted)]" onClick={() => setShowDeviceModal(false)}><X size={20} /></button>
             </div>
-            <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+            <div className="flex flex-col gap-3.5">
               <div>
                 <label className="form-label">How does this device connect? *</label>
-                <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
+                <div className="grid [grid-template-columns:1fr_1fr] gap-2">
                   {CONNECTION_METHODS.map((m) => {
                     const active = deviceForm.connectionMode === m.mode;
                     const Icon = m.icon;
                     return (
-                      <button key={m.mode} type="button" onClick={() => setDeviceForm({ ...deviceForm, connectionMode: m.mode })}
-                        style={{ textAlign: "left", padding: "10px 12px", borderRadius: 8, cursor: "pointer", border: active ? "2px solid var(--primary)" : "1px solid var(--border-color)", background: active ? "rgba(37,99,235,0.06)" : "var(--bg-secondary)", color: "var(--text-primary)" }}>
-                        <div style={{ display: "flex", alignItems: "center", gap: 6, fontWeight: 700, fontSize: "0.82rem" }}><Icon size={14} /> {m.title}</div>
-                        <div style={{ fontSize: "0.68rem", color: "var(--primary)", fontWeight: 600, marginTop: 2 }}>{m.badge}</div>
+                      <button className="text-left py-2.5 px-3 rounded-lg cursor-pointer text-[color:var(--text-primary)]" key={m.mode} type="button" onClick={() => setDeviceForm({ ...deviceForm, connectionMode: m.mode })}
+                        style={{ border: active ? "2px solid var(--primary)" : "1px solid var(--border-color)", background: active ? "rgba(37,99,235,0.06)" : "var(--bg-secondary)" }}>
+                        <div className="flex items-center gap-1.5 font-bold text-[0.82rem]"><Icon size={14} /> {m.title}</div>
+                        <div className="text-[0.68rem] text-[color:var(--primary)] font-semibold mt-0.5">{m.badge}</div>
                       </button>
                     );
                   })}
                 </div>
-                <p style={{ fontSize: "0.76rem", color: "var(--text-secondary)", margin: "6px 0 0" }}>{CONNECTION_METHODS.find((m) => m.mode === deviceForm.connectionMode)?.desc}</p>
+                <p className="text-[0.76rem] text-[color:var(--text-secondary)] mt-1.5 mr-0 mb-0 ml-0">{CONNECTION_METHODS.find((m) => m.mode === deviceForm.connectionMode)?.desc}</p>
               </div>
               <SetupGuide mode={deviceForm.connectionMode} deviceKey={editingDevice?.deviceKey} />
               {!editingDevice && deviceForm.connectionMode === "adms" && discovered.length > 0 && (
                 <div>
                   <label className="form-label">Detected devices (reached our cloud, not yet added)</label>
-                  <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
+                  <div className="flex gap-1.5 flex-wrap">
                     {discovered.map((d) => (
-                      <button key={d.serialNumber} type="button" className="btn-blue-outline" style={{ fontSize: "0.75rem", padding: "4px 10px" }} onClick={() => setDeviceForm({ ...deviceForm, serialNumber: d.serialNumber })}>
+                      <button key={d.serialNumber} type="button" className="btn-blue-outline text-[0.75rem] py-1 px-2.5" onClick={() => setDeviceForm({ ...deviceForm, serialNumber: d.serialNumber })}>
                         {d.serialNumber}{d.ip ? ` · ${d.ip}` : ""}
                       </button>
                     ))}
@@ -873,7 +830,7 @@ const SettingsPanel: React.FC<Props> = ({ gymName }) => {
                   <option value="mock">Mock</option>
                 </select>
               </div>
-              <div style={{ display: "grid", gridTemplateColumns: "2fr 1fr", gap: 10 }}>
+              <div className="grid [grid-template-columns:2fr_1fr] gap-2.5">
                 <div>
                   <label className="form-label">{deviceForm.connectionMode === "direct" || deviceForm.connectionMode === "agent" ? "IP Address *" : "IP Address (Optional)"}</label>
                   <input type="text" value={deviceForm.ipAddress} onChange={e => setDeviceForm({ ...deviceForm, ipAddress: e.target.value })} placeholder="192.168.1.201" className="form-input" />
@@ -895,7 +852,7 @@ const SettingsPanel: React.FC<Props> = ({ gymName }) => {
                   <option value="-480">US Pacific (UTC-8)</option>
                 </select>
               </div>
-              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
+              <div className="grid [grid-template-columns:1fr_1fr] gap-2.5">
                 <div>
                   <label className="form-label">Comm Key</label>
                   <input type="text" value={deviceForm.commPassword} onChange={e => setDeviceForm({ ...deviceForm, commPassword: e.target.value })} placeholder={editingDevice?.hasCommPassword ? "Leave blank to keep" : "0"} className="form-input" />
@@ -905,12 +862,12 @@ const SettingsPanel: React.FC<Props> = ({ gymName }) => {
                   <input type="number" value={deviceForm.machineDeviceId} onChange={e => setDeviceForm({ ...deviceForm, machineDeviceId: e.target.value })} placeholder="1" className="form-input" />
                 </div>
               </div>
-              {deviceFormError && <div style={{ padding: "8px 12px", borderRadius: 8, background: "#fef2f2", border: "1px solid #fecaca", color: "#dc2626", fontSize: "0.82rem" }}>{deviceFormError}</div>}
-              <div style={{ display: "flex", gap: 10, marginTop: 4 }}>
-                <button className="btn-blue" style={{ flex: 1, justifyContent: "center" }} disabled={savingDevice} onClick={handleSaveDevice}>
+              {deviceFormError && <div className="py-2 px-3 rounded-lg [background:#fef2f2] [border:1px_solid_#fecaca] text-[#dc2626] text-[0.82rem]">{deviceFormError}</div>}
+              <div className="flex gap-2.5 mt-1">
+                <button className="btn-blue flex-1 justify-center" disabled={savingDevice} onClick={handleSaveDevice}>
                   {savingDevice ? <Loader size={15} style={{ animation: "spin 1s linear infinite" }} /> : (editingDevice ? "Update Device" : "Save Device")}
                 </button>
-                <button className="btn-blue-outline" style={{ flex: 1, justifyContent: "center" }} onClick={() => setShowDeviceModal(false)}>Cancel</button>
+                <button className="btn-blue-outline flex-1 justify-center" onClick={() => setShowDeviceModal(false)}>Cancel</button>
               </div>
             </div>
           </div>
@@ -920,37 +877,37 @@ const SettingsPanel: React.FC<Props> = ({ gymName }) => {
       {/* Machine Users Modal */}
       {machineUsersModal && (
         <div style={overlayStyle} onClick={e => { if (e.target === e.currentTarget) setMachineUsersModal(null); }}>
-          <div className="gym-card" style={{ maxWidth: 640, width: "100%", padding: "24px", maxHeight: "85vh", display: "flex", flexDirection: "column" }}>
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 16 }}>
+          <div className="gym-card max-w-[640px] w-full p-6 max-h-[85vh] flex flex-col">
+            <div className="flex justify-between items-center mb-4">
               <div>
-                <h3 style={{ fontSize: "1.1rem", fontWeight: 700, margin: 0 }}>Machine Users — {machineUsersModal.deviceName}</h3>
-                {machineUsersDeviceId && !machineUsersModal.loading && <button className="btn-blue-outline" style={{ fontSize: "0.72rem", padding: "3px 8px", marginTop: 6 }} onClick={async () => { try { await requestMachineUsersApi(machineUsersDeviceId); dispatch(showSnackbar({ message: "User list requested from the device. Reopen in a minute.", type: "success" })); } catch (e: any) { dispatch(showSnackbar({ message: e?.response?.data?.message || "Failed", type: "error" })); } }}>Refresh users from device</button>}
-                {!machineUsersModal.loading && !machineUsersModal.error && <p style={{ fontSize: "0.82rem", color: "var(--text-secondary)", margin: "4px 0 0" }}>Total: {machineUsersModal.total}</p>}
+                <h3 className="text-[1.1rem] font-bold m-0">Machine Users — {machineUsersModal.deviceName}</h3>
+                {machineUsersDeviceId && !machineUsersModal.loading && <button className="btn-blue-outline text-[0.72rem] py-0.75 px-2 mt-1.5" onClick={async () => { try { await requestMachineUsersApi(machineUsersDeviceId); dispatch(showSnackbar({ message: "User list requested from the device. Reopen in a minute.", type: "success" })); } catch (e: any) { dispatch(showSnackbar({ message: e?.response?.data?.message || "Failed", type: "error" })); } }}>Refresh users from device</button>}
+                {!machineUsersModal.loading && !machineUsersModal.error && <p className="text-[0.82rem] text-[color:var(--text-secondary)] mt-1 mr-0 mb-0 ml-0">Total: {machineUsersModal.total}</p>}
               </div>
-              <button onClick={() => setMachineUsersModal(null)} style={{ background: "none", border: "none", cursor: "pointer", color: "var(--text-muted)" }}><X size={20} /></button>
+              <button className="[background:none] [border:none] cursor-pointer text-[color:var(--text-muted)]" onClick={() => setMachineUsersModal(null)}><X size={20} /></button>
             </div>
             {machineUsersModal.loading ? (
-              <div style={{ display: "flex", justifyContent: "center", padding: 32 }}><Loader size={24} style={{ animation: "spin 1s linear infinite", color: "var(--primary)" }} /></div>
+              <div className="flex justify-center p-8"><Loader size={24} style={{ animation: "spin 1s linear infinite", color: "var(--primary)" }} /></div>
             ) : machineUsersModal.error ? (
-              <div style={{ padding: 14, borderRadius: 8, background: "#fef2f2", border: "1px solid #fecaca", color: "#dc2626", fontSize: "0.85rem" }}>{machineUsersModal.error}</div>
+              <div className="p-3.5 rounded-lg [background:#fef2f2] [border:1px_solid_#fecaca] text-[#dc2626] text-[0.85rem]">{machineUsersModal.error}</div>
             ) : machineUsersModal.users.length === 0 ? (
-              <div style={{ textAlign: "center", padding: 28, color: "var(--text-muted)", fontSize: "0.9rem" }}>No users found on this machine.</div>
+              <div className="text-center p-7 text-[color:var(--text-muted)] text-[0.9rem]">No users found on this machine.</div>
             ) : (
-              <div style={{ overflowY: "auto", border: "1px solid var(--border-color)", borderRadius: 8 }}>
-                <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "0.85rem" }}>
+              <div className="overflow-y-auto [border:1px_solid_var(--border-color)] rounded-lg">
+                <table className="w-full [border-collapse:collapse] text-[0.85rem]">
                   <thead>
-                    <tr style={{ background: "var(--bg-secondary)", borderBottom: "1px solid var(--border-color)" }}>
-                      {["UID", "Device User ID", "Machine Name", "Linked Member"].map(h => <th key={h} style={{ padding: "10px 12px", textAlign: "left", fontWeight: 700 }}>{h}</th>)}
+                    <tr className="[background:var(--bg-secondary)] [border-bottom:1px_solid_var(--border-color)]">
+                      {["UID", "Device User ID", "Machine Name", "Linked Member"].map(h => <th className="py-2.5 px-3 text-left font-bold" key={h}>{h}</th>)}
                     </tr>
                   </thead>
                   <tbody>
                     {machineUsersModal.users.map((u: any, i: number) => (
-                      <tr key={i} style={{ borderBottom: "1px solid var(--border-color)" }}>
-                        <td style={{ padding: "9px 12px" }}>{u.uid}</td>
-                        <td style={{ padding: "9px 12px", fontWeight: 700 }}>{u.deviceUserId}</td>
-                        <td style={{ padding: "9px 12px" }}>{u.machineName || "—"}</td>
-                        <td style={{ padding: "9px 12px" }}>
-                          {u.linkedMember ? <span style={{ color: "#16a34a", fontWeight: 600 }}>{u.linkedMember.fullName || u.linkedMember.email || "Linked"}</span> : <span style={{ color: "var(--text-muted)" }}>Unlinked</span>}
+                      <tr className="[border-bottom:1px_solid_var(--border-color)]" key={i}>
+                        <td className="py-2.25 px-3">{u.uid}</td>
+                        <td className="py-2.25 px-3 font-bold">{u.deviceUserId}</td>
+                        <td className="py-2.25 px-3">{u.machineName || "—"}</td>
+                        <td className="py-2.25 px-3">
+                          {u.linkedMember ? <span className="text-[#16a34a] font-semibold">{u.linkedMember.fullName || u.linkedMember.email || "Linked"}</span> : <span className="text-[color:var(--text-muted)]">Unlinked</span>}
                         </td>
                       </tr>
                     ))}

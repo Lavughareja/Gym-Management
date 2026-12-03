@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { X } from "lucide-react";
-import { useAppDispatch } from "../../utils/reduxHooks";
-import { createLeadAction, updateLeadAction } from "../../redux/actions/crmActions";
+import { useAppDispatch } from "@/app/hooks";
+import { createLeadAction, updateLeadAction } from "@/features/crm/crmActions";
 
 interface CreateEditLeadModalProps {
   lead?: any;
@@ -54,7 +54,7 @@ const CreateEditLeadModal: React.FC<CreateEditLeadModalProps> = ({ lead, onClose
 
   return (
     <div className="modal-overlay">
-      <div className="modal-content" style={{ maxWidth: 600 }}>
+      <div className="modal-content max-w-[600px]">
         <div className="modal-header">
           <h2 className="modal-title">{lead ? "Edit Lead" : "Add New Lead"}</h2>
           <button className="close-btn" onClick={onClose}><X size={24} /></button>
@@ -116,7 +116,7 @@ const CreateEditLeadModal: React.FC<CreateEditLeadModalProps> = ({ lead, onClose
             <label>Notes</label>
             <textarea name="notes" className="form-control" rows={3} value={formData.notes} onChange={handleChange}></textarea>
           </div>
-          <div className="modal-footer" style={{ marginTop: 20 }}>
+          <div className="modal-footer mt-5">
             <button type="button" className="btn btn-secondary" onClick={onClose}>Cancel</button>
             <button type="submit" className="btn btn-primary">{lead ? "Save Changes" : "Create Lead"}</button>
           </div>

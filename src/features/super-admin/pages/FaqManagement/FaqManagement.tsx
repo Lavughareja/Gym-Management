@@ -6,7 +6,7 @@ import {
   saCreateFaqApi,
   saUpdateFaqApi,
   saDeleteFaqApi,
-} from "../services/superAdminApis";
+} from "@/features/super-admin/superAdminApi";
 
 interface FaqItem {
   _id: string;
@@ -123,8 +123,8 @@ const FaqManagement: React.FC = () => {
       ) : faqs.length === 0 ? (
         <div className="empty">
           <MessageSquare size={48} color="#cbd5e1" />
-          <h3 style={{ margin: "12px 0 4px", color: "#64748b" }}>No FAQs Yet</h3>
-          <p style={{ color: "#94a3b8", fontSize: 14 }}>Create your first FAQ to get started.</p>
+          <h3 className="mt-3 mr-0 mb-1 ml-0 text-[#64748b]">No FAQs Yet</h3>
+          <p className="text-[#94a3b8] text-[14px]">Create your first FAQ to get started.</p>
           <button className="add-btn" onClick={openAdd}><Plus size={16} /> Add FAQ</button>
         </div>
       ) : (
@@ -133,7 +133,7 @@ const FaqManagement: React.FC = () => {
             <div key={faq._id} className="card">
               <div className="card-header">
                 <div className="card-title">{faq.question}</div>
-                <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                <div className="flex items-center gap-2">
                   <span className="status-badge" style={{background: faq.isActive ? "#dcfce7" : "#f1f5f9", color: faq.isActive ? "#16a34a" : "#64748b" }}>
                     {faq.isActive ? <><Eye size={10} /> Active</> : <><EyeOff size={10} /> Hidden</>}
                   </span>
@@ -145,7 +145,7 @@ const FaqManagement: React.FC = () => {
                   <Pencil size={15} /> Edit
                 </button>
                 <button
-                  className="icon-btn" style={{color: "#ef4444" }}
+                  className="icon-btn text-[#ef4444]"
                   title="Delete"
                   onClick={() => deleteFaq(faq)}
                   disabled={deletingId === faq._id}
@@ -174,15 +174,14 @@ const FaqManagement: React.FC = () => {
 
             <div className="form-group">
               <label className="label">Answer *</label>
-              <textarea className="input" style={{height: 120, resize: "vertical" }} placeholder="Provide a detailed answer..." value={form.answer}
+              <textarea className="input h-[120px] [resize:vertical]" placeholder="Provide a detailed answer..." value={form.answer}
                 onChange={(e) => setForm({ ...form, answer: e.target.value })} />
             </div>
 
             <div className="form-group">
-              <label className="label" style={{display: "flex", alignItems: "center", gap: 10, cursor: "pointer" }}>
-                <input type="checkbox" checked={form.isActive}
-                  onChange={(e) => setForm({ ...form, isActive: e.target.checked })}
-                  style={{ width: 16, height: 16 }} />
+              <label className="label flex items-center gap-2.5 cursor-pointer">
+                <input className="w-[16px] h-[16px]" type="checkbox" checked={form.isActive}
+                  onChange={(e) => setForm({ ...form, isActive: e.target.checked })} />
                 Active (visible on landing page)
               </label>
             </div>

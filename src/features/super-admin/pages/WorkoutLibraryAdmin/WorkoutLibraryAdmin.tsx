@@ -1,8 +1,8 @@
-import './WorkoutLibrary.css';
+import './WorkoutLibraryAdmin.css';
 import React, { useState, useEffect, useRef } from "react";
 import {
   Plus, Pencil, Trash2, BookOpen, Video, X, Check, Loader,
-  ChevronLeft, Eye, EyeOff, Dumbbell, Clock, Upload, ImageIcon, Film
+  ChevronLeft, Eye, EyeOff, Dumbbell, Clock, Upload
 } from "lucide-react";
 import {
   saFetchCategoriesApi,
@@ -15,7 +15,7 @@ import {
   saDeleteVideoApi,
   saUploadImageApi,
   saUploadVideoApi,
-} from "../services/superAdminApis";
+} from "@/features/super-admin/superAdminApi";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Types
@@ -89,66 +89,48 @@ const ImageUploader: React.FC<ImageUploaderProps> = ({ value, onChange, label, r
   };
 
   return (
-    <div style={{ marginBottom: 0 }}>
-      <label style={{ fontSize: 13, fontWeight: 600, color: "#475569", marginBottom: 6, display: "block" }}>
+    <div className="mb-0">
+      <label className="text-[13px] font-semibold text-[#475569] mb-1.5 block">
         {label}{required && " *"}
       </label>
 
       {/* Drop zone / pick button */}
       {!value && (
-        <div
+        <div className="rounded-xl py-6 px-5 text-center [transition:border-color_0.2s,background_0.2s]"
           onClick={() => !uploading && inputRef.current?.click()}
           onDrop={(e) => { e.preventDefault(); setDragOver(false); const f = e.dataTransfer.files[0]; if (f) handleFile(f); }}
           onDragOver={(e) => { e.preventDefault(); setDragOver(true); }}
           onDragLeave={() => setDragOver(false)}
-          style={{
-            border: `2px dashed ${dragOver ? "#3b82f6" : "#cbd5e1"}`,
-            borderRadius: 12, padding: "24px 20px", textAlign: "center",
-            background: dragOver ? "#eff6ff" : "#f8fafc",
-            cursor: uploading ? "not-allowed" : "pointer",
-            transition: "border-color 0.2s, background 0.2s",
-          }}
+          style={{ border: `2px dashed ${dragOver ? "#3b82f6" : "#cbd5e1"}`, background: dragOver ? "#eff6ff" : "#f8fafc", cursor: uploading ? "not-allowed" : "pointer" }}
         >
           {uploading ? (
             <><Loader size={24} color="#3b82f6" style={{ animation: "spin 1s linear infinite", marginBottom: 8 }} />
-            <div style={{ fontSize: 13, color: "#64748b" }}>Uploading to Cloudinary…</div></>
+            <div className="text-[13px] text-[#64748b]">Uploading to Cloudinary…</div></>
           ) : (
             <><Upload size={24} color="#94a3b8" style={{ marginBottom: 8 }} />
-            <div style={{ fontSize: 13, fontWeight: 600, color: "#475569", marginBottom: 4 }}>Click or drag & drop image</div>
-            <div style={{ fontSize: 11, color: "#94a3b8" }}>JPG, PNG, WEBP · Max 5MB</div></>
+            <div className="text-[13px] font-semibold text-[#475569] mb-1">Click or drag & drop image</div>
+            <div className="text-[11px] text-[#94a3b8]">JPG, PNG, WEBP · Max 5MB</div></>
           )}
         </div>
       )}
 
       {/* Preview */}
       {value && (
-        <div style={{ position: "relative" }}>
-          <img
+        <div className="relative">
+          <img className="w-full h-[140px] object-cover rounded-[10px] [border:1px_solid_#e2e8f0] block"
             src={value} alt="preview"
-            style={{ width: "100%", height: 140, objectFit: "cover", borderRadius: 10, border: "1px solid #e2e8f0", display: "block" }}
           />
-          <button
+          <button className="absolute top-2 right-2 [background:rgba(0,0,0,0.6)] [border:none] rounded-[50%] text-[#fff] w-[28px] h-[28px] flex items-center justify-center cursor-pointer"
             type="button"
             onClick={() => { onChange(""); }}
-            style={{
-              position: "absolute", top: 8, right: 8,
-              background: "rgba(0,0,0,0.6)", border: "none", borderRadius: "50%",
-              color: "#fff", width: 28, height: 28, display: "flex", alignItems: "center",
-              justifyContent: "center", cursor: "pointer",
-            }}
             title="Remove image"
           >
             <X size={14} />
           </button>
-          <button
+          <button className="absolute bottom-2 right-2 [background:rgba(0,0,0,0.55)] [border:none] rounded-lg text-[#fff] text-[11px] font-semibold py-1 px-2.5 flex items-center gap-1"
             type="button"
             onClick={() => inputRef.current?.click()}
-            style={{
-              position: "absolute", bottom: 8, right: 8,
-              background: "rgba(0,0,0,0.55)", border: "none", borderRadius: 8,
-              color: "#fff", fontSize: 11, fontWeight: 600, padding: "4px 10px",
-              cursor: uploading ? "not-allowed" : "pointer", display: "flex", alignItems: "center", gap: 4,
-            }}
+            style={{ cursor: uploading ? "not-allowed" : "pointer" }}
             disabled={uploading}
           >
             {uploading ? <Loader size={12} style={{ animation: "spin 1s linear infinite" }} /> : <Upload size={12} />}
@@ -157,11 +139,10 @@ const ImageUploader: React.FC<ImageUploaderProps> = ({ value, onChange, label, r
         </div>
       )}
 
-      <input
+      <input className="hidden"
         ref={inputRef}
         type="file"
         accept="image/*"
-        style={{ display: "none" }}
         onChange={(e) => { const f = e.target.files?.[0]; if (f) handleFile(f); e.target.value = ""; }}
       />
     </div>
@@ -201,56 +182,43 @@ const VideoUploader: React.FC<VideoUploaderProps> = ({ value, onChange, label, r
   };
 
   return (
-    <div style={{ marginBottom: 0 }}>
-      <label style={{ fontSize: 13, fontWeight: 600, color: "#475569", marginBottom: 6, display: "block" }}>
+    <div className="mb-0">
+      <label className="text-[13px] font-semibold text-[#475569] mb-1.5 block">
         {label}{required && " *"}
       </label>
 
       {/* Drop zone / pick button */}
       {!value && (
-        <div
+        <div className="rounded-xl py-6 px-5 text-center [transition:border-color_0.2s,background_0.2s]"
           onClick={() => !uploading && inputRef.current?.click()}
           onDrop={(e) => { e.preventDefault(); setDragOver(false); const f = e.dataTransfer.files[0]; if (f) handleFile(f); }}
           onDragOver={(e) => { e.preventDefault(); setDragOver(true); }}
           onDragLeave={() => setDragOver(false)}
-          style={{
-            border: `2px dashed ${dragOver ? "#3b82f6" : "#cbd5e1"}`,
-            borderRadius: 12, padding: "24px 20px", textAlign: "center",
-            background: dragOver ? "#eff6ff" : "#f8fafc",
-            cursor: uploading ? "not-allowed" : "pointer",
-            transition: "border-color 0.2s, background 0.2s",
-          }}
+          style={{ border: `2px dashed ${dragOver ? "#3b82f6" : "#cbd5e1"}`, background: dragOver ? "#eff6ff" : "#f8fafc", cursor: uploading ? "not-allowed" : "pointer" }}
         >
           {uploading ? (
             <><Loader size={24} color="#3b82f6" style={{ animation: "spin 1s linear infinite", marginBottom: 8 }} />
-            <div style={{ fontSize: 13, color: "#64748b", marginBottom: 4 }}>Uploading video... {progress}%</div>
-            <div style={{ width: "100%", background: "#e2e8f0", borderRadius: 4, height: 6, overflow: "hidden", marginTop: 8 }}>
-              <div style={{ height: "100%", background: "#3b82f6", width: `${progress}%`, transition: "width 0.2s" }} />
+            <div className="text-[13px] text-[#64748b] mb-1">Uploading video... {progress}%</div>
+            <div className="w-full [background:#e2e8f0] rounded-sm h-[6px] overflow-hidden mt-2">
+              <div className="h-full [background:#3b82f6] [transition:width_0.2s]" style={{ width: `${progress}%` }} />
             </div></>
           ) : (
             <><Upload size={24} color="#94a3b8" style={{ marginBottom: 8 }} />
-            <div style={{ fontSize: 13, fontWeight: 600, color: "#475569", marginBottom: 4 }}>Click or drag & drop video</div>
-            <div style={{ fontSize: 11, color: "#94a3b8" }}>MP4, WEBM · Max 50MB</div></>
+            <div className="text-[13px] font-semibold text-[#475569] mb-1">Click or drag & drop video</div>
+            <div className="text-[11px] text-[#94a3b8]">MP4, WEBM · Max 50MB</div></>
           )}
         </div>
       )}
 
       {/* Preview */}
       {value && (
-        <div style={{ position: "relative" }}>
-          <video
+        <div className="relative">
+          <video className="w-full h-[180px] object-contain rounded-[10px] [border:1px_solid_#e2e8f0] block [background:#000]"
             src={value} controls
-            style={{ width: "100%", height: 180, objectFit: "contain", borderRadius: 10, border: "1px solid #e2e8f0", display: "block", background: "#000" }}
           />
-          <button
+          <button className="absolute top-2 right-2 [background:rgba(0,0,0,0.6)] [border:none] rounded-[50%] text-[#fff] w-[28px] h-[28px] flex items-center justify-center cursor-pointer z-10"
             type="button"
             onClick={() => { onChange(""); }}
-            style={{
-              position: "absolute", top: 8, right: 8,
-              background: "rgba(0,0,0,0.6)", border: "none", borderRadius: "50%",
-              color: "#fff", width: 28, height: 28, display: "flex", alignItems: "center",
-              justifyContent: "center", cursor: "pointer", zIndex: 10,
-            }}
             title="Remove video"
           >
             <X size={14} />
@@ -258,11 +226,10 @@ const VideoUploader: React.FC<VideoUploaderProps> = ({ value, onChange, label, r
         </div>
       )}
 
-      <input
+      <input className="hidden"
         ref={inputRef}
         type="file"
         accept="video/*"
-        style={{ display: "none" }}
         onChange={(e) => { const f = e.target.files?.[0]; if (f) handleFile(f); e.target.value = ""; }}
       />
     </div>
@@ -505,8 +472,8 @@ const WorkoutLibrary: React.FC = () => {
         ) : categories.length === 0 ? (
           <div className="empty">
             <BookOpen size={48} color="#cbd5e1" />
-            <h3 style={{ margin: "12px 0 4px", color: "#64748b" }}>No Categories Yet</h3>
-            <p style={{ color: "#94a3b8", fontSize: 14 }}>Create your first workout category to get started.</p>
+            <h3 className="mt-3 mr-0 mb-1 ml-0 text-[#64748b]">No Categories Yet</h3>
+            <p className="text-[#94a3b8] text-[14px]">Create your first workout category to get started.</p>
             <button className="add-btn" onClick={openAddCat}><Plus size={16} /> Add Category</button>
           </div>
         ) : (
@@ -541,7 +508,7 @@ const WorkoutLibrary: React.FC = () => {
                     <Pencil size={15} />
                   </button>
                   <button
-                    className="icon-btn" style={{color: "#ef4444" }}
+                    className="icon-btn text-[#ef4444]"
                     title="Delete"
                     onClick={() => deleteCat(cat)}
                     disabled={deletingId === cat._id}
@@ -562,8 +529,8 @@ const WorkoutLibrary: React.FC = () => {
         ) : videos.length === 0 ? (
           <div className="empty">
             <Video size={48} color="#cbd5e1" />
-            <h3 style={{ margin: "12px 0 4px", color: "#64748b" }}>No Exercises Yet</h3>
-            <p style={{ color: "#94a3b8", fontSize: 14 }}>Add your first exercise to this category.</p>
+            <h3 className="mt-3 mr-0 mb-1 ml-0 text-[#64748b]">No Exercises Yet</h3>
+            <p className="text-[#94a3b8] text-[14px]">Add your first exercise to this category.</p>
             <button className="add-btn" onClick={openAddVid}><Plus size={16} /> Add Exercise</button>
           </div>
         ) : (
@@ -604,7 +571,7 @@ const WorkoutLibrary: React.FC = () => {
                       <Pencil size={15} />
                     </button>
                     <button
-                      className="icon-btn" style={{color: "#ef4444" }}
+                      className="icon-btn text-[#ef4444]"
                       title="Delete"
                       onClick={() => deleteVid(v)}
                       disabled={deletingId === v._id}
@@ -645,15 +612,14 @@ const WorkoutLibrary: React.FC = () => {
 
             <div className="form-group">
               <label className="label">Description</label>
-              <textarea className="input" style={{height: 80, resize: "vertical" }} placeholder="Short description..." value={catForm.description}
+              <textarea className="input h-[80px] [resize:vertical]" placeholder="Short description..." value={catForm.description}
                 onChange={(e) => setCatForm({ ...catForm, description: e.target.value })} />
             </div>
 
             <div className="form-group">
-              <label className="label" style={{display: "flex", alignItems: "center", gap: 10, cursor: "pointer" }}>
-                <input type="checkbox" checked={catForm.isPublished}
-                  onChange={(e) => setCatForm({ ...catForm, isPublished: e.target.checked })}
-                  style={{ width: 16, height: 16 }} />
+              <label className="label flex items-center gap-2.5 cursor-pointer">
+                <input className="w-[16px] h-[16px]" type="checkbox" checked={catForm.isPublished}
+                  onChange={(e) => setCatForm({ ...catForm, isPublished: e.target.checked })} />
                 Published (visible to members)
               </label>
             </div>
@@ -672,19 +638,19 @@ const WorkoutLibrary: React.FC = () => {
       {/* ── Video Modal ───────────────────────────────────────────────────── */}
       {showVidModal && (
         <div className="overlay" onClick={() => setShowVidModal(false)}>
-          <div className="modal" style={{maxWidth: 560 }} onClick={(e) => e.stopPropagation()}>
+          <div className="modal max-w-[560px]" onClick={(e) => e.stopPropagation()}>
             <div className="modal-header">
               <h3 className="modal-title">{editingVidId ? "Edit Exercise" : "Add Exercise"}</h3>
               <button className="close-btn" onClick={() => setShowVidModal(false)}><X size={18} /></button>
             </div>
 
             <div className="form-row">
-              <div className="form-group" style={{flex: 1 }}>
+              <div className="form-group flex-1">
                 <label className="label">Exercise Title *</label>
                 <input className="input" placeholder="e.g. Shoulder Press" value={vidForm.title}
                   onChange={(e) => setVidForm({ ...vidForm, title: e.target.value })} />
               </div>
-              <div className="form-group" style={{flex: 1 }}>
+              <div className="form-group flex-1">
                 <label className="label">Body Part *</label>
                 <input className="input" placeholder="e.g. Shoulder" value={vidForm.bodyPart}
                   onChange={(e) => setVidForm({ ...vidForm, bodyPart: e.target.value })} />
@@ -716,7 +682,7 @@ const WorkoutLibrary: React.FC = () => {
             </div>
 
             <div className="form-row">
-              <div className="form-group" style={{flex: 1 }}>
+              <div className="form-group flex-1">
                 <label className="label">Difficulty</label>
                 <select className="input" value={vidForm.difficulty}
                   onChange={(e) => setVidForm({ ...vidForm, difficulty: e.target.value as any })}>
@@ -725,7 +691,7 @@ const WorkoutLibrary: React.FC = () => {
                   <option value="advanced">Advanced</option>
                 </select>
               </div>
-              <div className="form-group" style={{flex: 1 }}>
+              <div className="form-group flex-1">
                 <label className="label">Duration (seconds)</label>
                 <input type="number" className="input" placeholder="e.g. 180"
                   value={vidForm.durationSecs || ""}
@@ -735,7 +701,7 @@ const WorkoutLibrary: React.FC = () => {
 
             <div className="form-group">
               <label className="label">Description / Notes</label>
-              <textarea className="input" style={{height: 80, resize: "vertical" }}
+              <textarea className="input h-[80px] [resize:vertical]"
                 placeholder="Key form tips, notes about this exercise..."
                 value={vidForm.description}
                 onChange={(e) => setVidForm({ ...vidForm, description: e.target.value })} />

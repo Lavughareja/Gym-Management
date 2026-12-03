@@ -8,7 +8,7 @@ import {
   type ConnectionInfo,
   type ConnectionMode,
   type BridgeAgentInfo,
-} from "../../services/apis/biometricApis";
+} from "@/features/devices/biometricApi";
 
 export const CONNECTION_METHODS: { mode: ConnectionMode; title: string; badge: string; icon: React.ElementType; desc: string }[] = [
   { mode: "adms", title: "Cloud Push (ADMS)", badge: "Recommended", icon: Cloud, desc: "ZKTeco, eSSL, Realtime and other ZK-firmware devices with a \"Cloud Server\" setting. No PC, no static IP, works on any internet." },
@@ -24,12 +24,11 @@ const mono: React.CSSProperties = { fontFamily: "monospace", background: "var(--
 export const CopyValue: React.FC<{ value: string }> = ({ value }) => {
   const [done, setDone] = useState(false);
   return (
-    <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
+    <span className="inline-flex items-center gap-1.5">
       <span style={mono}>{value}</span>
-      <button
+      <button className="[background:none] [border:none] cursor-pointer text-[color:var(--primary)] p-0"
         type="button"
         onClick={() => { navigator.clipboard.writeText(value); setDone(true); setTimeout(() => setDone(false), 1500); }}
-        style={{ background: "none", border: "none", cursor: "pointer", color: "var(--primary)", padding: 0 }}
         title="Copy"
       >
         {done ? <Check size={13} /> : <Copy size={13} />}
@@ -51,13 +50,13 @@ export const SetupGuide: React.FC<{ mode: ConnectionMode; deviceKey?: string }> 
     return (
       <div style={box}>
         <strong>On the device:</strong> Menu &rarr; Comm. &rarr; Cloud Server Setting (ADMS)
-        <ol style={{ margin: "6px 0 0 18px", padding: 0 }}>
+        <ol className="mt-1.5 mr-0 mb-0 ml-4.5 p-0">
           <li>Server address: {info ? <CopyValue value={info.adms.host} /> : "…"}</li>
           <li>Server port: {info ? <CopyValue value={String(info.adms.port)} /> : "…"}</li>
           <li>Enable Domain Name off if you typed an IP; keep HTTPS <em>off</em> (devices use plain HTTP).</li>
           <li>Save. The serial number appears below under <em>Detected devices</em> within a minute &mdash; click it to add.</li>
         </ol>
-        {info && <div style={{ marginTop: 4, color: "var(--text-muted)" }}>{info.adms.note}</div>}
+        {info && <div className="mt-1 text-[color:var(--text-muted)]">{info.adms.note}</div>}
       </div>
     );
   }
@@ -114,43 +113,43 @@ export const BridgeAgentManager: React.FC = () => {
   };
 
   return (
-    <div style={{ marginTop: 18, paddingTop: 16, borderTop: "1px solid var(--border-color)" }}>
-      <h4 style={{ fontSize: "0.95rem", fontWeight: 700, margin: 0 }}>Bridge Agent</h4>
-      <p style={{ fontSize: "0.8rem", color: "var(--text-secondary)", margin: "4px 0 10px" }}>
+    <div className="mt-4.5 pt-4 [border-top:1px_solid_var(--border-color)]">
+      <h4 className="text-[0.95rem] font-bold m-0">Bridge Agent</h4>
+      <p className="text-[0.8rem] text-[color:var(--text-secondary)] mt-1 mr-0 mb-2.5 ml-0">
         For LAN-only devices. Install the agent on one PC in the gym; it needs only outgoing internet.
       </p>
 
       {agents.map((a) => (
-        <div key={a.id} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "8px 12px", marginBottom: 6, background: "var(--bg-secondary)", borderRadius: 8, border: "1px solid var(--border-color)", fontSize: "0.85rem" }}>
+        <div className="flex items-center justify-between py-2 px-3 mb-1.5 [background:var(--bg-secondary)] rounded-lg [border:1px_solid_var(--border-color)] text-[0.85rem]" key={a.id}>
           <span>
             <strong>{a.name}</strong>{" "}
             <span className={`checkin-status ${a.online ? "status-active" : "status-inactive"}`}>{a.online ? "Online" : "Offline"}</span>
-            <span style={{ color: "var(--text-muted)", fontSize: "0.75rem", marginLeft: 8 }}>
+            <span className="text-[color:var(--text-muted)] text-[0.75rem] ml-2">
               {a.lastSeenAt ? `last seen ${new Date(a.lastSeenAt).toLocaleString()}` : "never connected"}{a.version ? ` · v${a.version}` : ""}
             </span>
           </span>
-          <button className="btn-blue-outline" style={{ padding: "4px 8px", borderColor: "#ef4444", color: "#ef4444" }} onClick={async () => { if (window.confirm(`Remove agent ${a.name}? It will stop syncing.`)) { await deleteBridgeAgentApi(a.id); load(); } }}>
+          <button className="btn-blue-outline py-1 px-2 [border-color:#ef4444] text-[#ef4444]" onClick={async () => { if (window.confirm(`Remove agent ${a.name}? It will stop syncing.`)) { await deleteBridgeAgentApi(a.id); load(); } }}>
             <Trash2 size={12} />
           </button>
         </div>
       ))}
 
-      <div style={{ display: "flex", gap: 8, marginTop: 8, flexWrap: "wrap" }}>
-        <input className="form-input" style={{ maxWidth: 220 }} value={name} onChange={(e) => setName(e.target.value)} placeholder="Agent name" />
-        <button className="btn-blue-outline" style={{ padding: "6px 12px", fontSize: "0.8rem" }} disabled={busy} onClick={create}>
+      <div className="flex gap-2 mt-2 flex-wrap">
+        <input className="form-input max-w-[220px]" value={name} onChange={(e) => setName(e.target.value)} placeholder="Agent name" />
+        <button className="btn-blue-outline py-1.5 px-3 text-[0.8rem]" disabled={busy} onClick={create}>
           {busy ? <Loader size={13} style={{ animation: "spin 1s linear infinite" }} /> : "Create agent key"}
         </button>
       </div>
 
       {newKey && (
-        <div style={{ marginTop: 10, padding: "10px 12px", borderRadius: 8, background: "rgba(245,158,11,0.1)", border: "1px solid rgba(245,158,11,0.4)", fontSize: "0.8rem", lineHeight: 1.6 }}>
+        <div className="mt-2.5 py-2.5 px-3 rounded-lg [background:rgba(245,158,11,0.1)] [border:1px_solid_rgba(245,158,11,0.4)] text-[0.8rem] leading-[1.6]">
           <strong>Copy this key now &mdash; it will not be shown again.</strong>
           <div><CopyValue value={newKey} /></div>
-          <div style={{ marginTop: 6 }}>
+          <div className="mt-1.5">
             Put in the agent's <span style={mono}>config.json</span>:{" "}
             <span style={mono}>{`{ "SERVER_URL": "${info?.bridge.apiBase.replace(/\/bridge\/agent$/, "") || "https://your-api/api"}", "AGENT_KEY": "${newKey}" }`}</span>
           </div>
-          <button className="btn-blue-outline" style={{ marginTop: 8, padding: "4px 10px", fontSize: "0.75rem" }} onClick={() => setNewKey(null)}>I've saved it</button>
+          <button className="btn-blue-outline mt-2 py-1 px-2.5 text-[0.75rem]" onClick={() => setNewKey(null)}>I've saved it</button>
         </div>
       )}
     </div>

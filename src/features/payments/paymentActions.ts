@@ -2,12 +2,12 @@ import { createAsyncThunk } from "@reduxjs/toolkit";
 import {
   createOrderApi,
   verifySignatureApi,
-} from "../../services/apis/paymentApis";
+} from "./paymentApi";
 import type {
   CreateOrderPayload,
   VerifySignaturePayload,
-} from "../../services/apis/paymentApis";
-import { showSnackbar } from "../slices/snackbarSlice";
+} from "./paymentApi";
+import { showSnackbar } from "@/components/GlobalSnackbar/snackbarSlice";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Payment Actions (Async Thunks)

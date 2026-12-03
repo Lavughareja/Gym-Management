@@ -1,4 +1,4 @@
-import type { AppDispatch } from "../store";
+import type { AppDispatch } from "@/app/store";
 import {
   getMembersApi,
   addMemberApi,
@@ -6,9 +6,9 @@ import {
   resendMemberInvitationApi,
   updateMemberDeviceUserApi,
   syncMemberToDeviceApi,
-} from "../../services/apis/memberApis";
-import { fetchMembersStart, fetchMembersSuccess, fetchMembersFailure } from "../slices/memberSlice";
-import { showSnackbar } from "../slices/snackbarSlice";
+} from "./memberApi";
+import { fetchMembersStart, fetchMembersSuccess, fetchMembersFailure } from "./memberSlice";
+import { showSnackbar } from "@/components/GlobalSnackbar/snackbarSlice";
 
 export const fetchMembersAction = () => async (dispatch: AppDispatch) => {
   dispatch(fetchMembersStart());

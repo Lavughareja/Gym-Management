@@ -1,8 +1,8 @@
-import type { AppDispatch } from "../store";
-import { getMemberBmiHistoryApi, uploadBmiReportApi } from "../../services/apis/bmiApis";
-import { getMemberDietHistoryApi } from "../../services/apis/dietApis";
-import { fetchHealthDataStart, fetchHealthDataSuccess, fetchHealthDataFailure } from "../slices/healthSlice";
-import { showSnackbar } from "../slices/snackbarSlice";
+import type { AppDispatch } from "@/app/store";
+import { getMemberBmiHistoryApi, uploadBmiReportApi } from "./bmiApi";
+import { getMemberDietHistoryApi } from "./dietApi";
+import { fetchHealthDataStart, fetchHealthDataSuccess, fetchHealthDataFailure } from "./healthSlice";
+import { showSnackbar } from "@/components/GlobalSnackbar/snackbarSlice";
 
 export const fetchHealthDataAction = (memberId: string) => async (dispatch: AppDispatch) => {
   if (!memberId) return;

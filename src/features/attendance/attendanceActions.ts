@@ -1,6 +1,6 @@
-import type { AppDispatch } from "../store";
-import { getTodayAttendanceApi } from "../../services/apis/attendanceApis";
-import { fetchAttendanceStart, fetchAttendanceSuccess, fetchAttendanceFailure } from "../slices/attendanceSlice";
+import type { AppDispatch } from "@/app/store";
+import { getTodayAttendanceApi } from "./attendanceApi";
+import { fetchAttendanceStart, fetchAttendanceSuccess } from "./attendanceSlice";
 
 export const fetchLiveAttendanceAction = () => async (dispatch: AppDispatch) => {
   dispatch(fetchAttendanceStart());

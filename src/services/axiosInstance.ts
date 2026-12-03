@@ -1,10 +1,10 @@
 import axios from "axios";
-import { AUTH_TOKEN_KEY, BASE_URL } from "../utils/constant";
+import { AUTH_TOKEN_KEY, BASE_URL } from "@/utils/constants";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Axios Instance
 // Reads environment from constant.ts → IS_LOCAL / IS_LIVE flags.
-// Usage: import { AxiosInstance } from "../axios/axiosInstance";
+// Usage: import { AxiosInstance } from "./axiosInstance";
 // ─────────────────────────────────────────────────────────────────────────────
 
 export const AxiosInstance = axios.create({

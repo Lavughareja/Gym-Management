@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from "react";
 import { Receipt, Download, Loader, Calendar, CreditCard } from "lucide-react";
-import { getMemberInvoicesApi } from "../../services/apis/invoiceApis";
-import { useAppDispatch } from "../../utils/reduxHooks";
-import { showSnackbar } from "../../redux/slices/snackbarSlice";
+import { getMemberInvoicesApi } from "@/features/payments/invoiceApi";
+import { useAppDispatch } from "@/app/hooks";
+import { showSnackbar } from "@/components/GlobalSnackbar/snackbarSlice";
 import html2pdf from "html2pdf.js";
 
 interface InvoicePanelProps {
@@ -193,16 +193,15 @@ const MemberPlanInvoicesPanel: React.FC<InvoicePanelProps> = ({ profile, gymName
 
   return (
     <div className="page-container">
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 24 }}>
+      <div className="flex justify-between items-center mb-6">
         <div>
           <h2 className="page-title">My Plan &amp; Invoices</h2>
           <p className="page-subtitle">View your active membership and download past invoices</p>
         </div>
         {/* Always show download button if member has an active plan */}
         {profile?.planEndDate && (
-          <button
+          <button className="inline-flex items-center gap-2 py-2.5 px-5.5 [background:#4f46e5] text-[#fff] [border:none] rounded-xl text-[14px] font-bold cursor-pointer [box-shadow:0_4px_12px_rgba(79,70,229,0.2)] whitespace-nowrap"
             onClick={handleDownloadReceipt}
-            style={{ display: 'inline-flex', alignItems: 'center', gap: 8, padding: '10px 22px', background: '#4f46e5', color: '#fff', border: 'none', borderRadius: 12, fontSize: 14, fontWeight: 700, cursor: 'pointer', boxShadow: '0 4px 12px rgba(79,70,229,0.2)', whiteSpace: 'nowrap' }}
           >
             <Download size={16} /> Download Receipt
           </button>
@@ -210,44 +209,44 @@ const MemberPlanInvoicesPanel: React.FC<InvoicePanelProps> = ({ profile, gymName
       </div>
 
       <div className="dashboard-grid">
-        <div className="gym-card" style={{ background: "linear-gradient(135deg, rgba(37,99,235,0.05) 0%, rgba(37,99,235,0.15) 100%)", border: "1px solid var(--primary)" }}>
-          <div style={{ display: "flex", alignItems: "flex-start", gap: 16 }}>
-            <div style={{ width: 48, height: 48, borderRadius: 12, background: "var(--primary)", display: "flex", alignItems: "center", justifyContent: "center" }}>
+        <div className="gym-card [background:linear-gradient(135deg,rgba(37,99,235,0.05)_0%,rgba(37,99,235,0.15)_100%)] [border:1px_solid_var(--primary)]">
+          <div className="flex items-start gap-4">
+            <div className="w-[48px] h-[48px] rounded-xl [background:var(--primary)] flex items-center justify-center">
               <CreditCard size={24} color="#fff" />
             </div>
-            <div style={{ flex: 1 }}>
-              <h3 style={{ fontSize: "1.2rem", fontWeight: 700, color: "var(--primary)", marginBottom: 4 }}>Active Membership</h3>
+            <div className="flex-1">
+              <h3 className="text-[1.2rem] font-bold text-[color:var(--primary)] mb-1">Active Membership</h3>
               {profile?.planEndDate ? (
                 <>
-                  <div style={{ fontSize: "1.1rem", fontWeight: 600, color: "var(--text-primary)", marginBottom: 8 }}>
+                  <div className="text-[1.1rem] font-semibold text-[color:var(--text-primary)] mb-2">
                     {profile.planId?.name || "Premium Gym Membership"}
                   </div>
-                  <div style={{ display: "flex", flexWrap: "wrap", gap: 20 }}>
-                    <div style={{ display: "flex", alignItems: "center", gap: 6, fontSize: "0.9rem", color: "var(--text-secondary)" }}>
+                  <div className="flex flex-wrap gap-5">
+                    <div className="flex items-center gap-1.5 text-[0.9rem] text-[color:var(--text-secondary)]">
                       <Calendar size={16} /> 
-                      Starts: <span style={{ fontWeight: 600, color: "var(--text-primary)" }}>{new Date(profile.planStartDate).toLocaleDateString('en-GB')}</span>
+                      Starts: <span className="font-semibold text-[color:var(--text-primary)]">{new Date(profile.planStartDate).toLocaleDateString('en-GB')}</span>
                     </div>
-                    <div style={{ display: "flex", alignItems: "center", gap: 6, fontSize: "0.9rem", color: "var(--text-secondary)" }}>
+                    <div className="flex items-center gap-1.5 text-[0.9rem] text-[color:var(--text-secondary)]">
                       <Calendar size={16} /> 
-                      Expires: <span style={{ fontWeight: 600, color: "var(--text-primary)" }}>{new Date(profile.planEndDate).toLocaleDateString('en-GB')}</span>
+                      Expires: <span className="font-semibold text-[color:var(--text-primary)]">{new Date(profile.planEndDate).toLocaleDateString('en-GB')}</span>
                     </div>
                   </div>
                 </>
               ) : (
-                <p style={{ color: "var(--text-secondary)", marginTop: 8 }}>No active plan found.</p>
+                <p className="text-[color:var(--text-secondary)] mt-2">No active plan found.</p>
               )}
             </div>
           </div>
         </div>
       </div>
 
-      <div className="gym-card" style={{ marginTop: 24 }}>
-        <h3 style={{ fontSize: "1.1rem", fontWeight: 700, marginBottom: 16 }}>Payment History &amp; Invoices</h3>
+      <div className="gym-card mt-6">
+        <h3 className="text-[1.1rem] font-bold mb-4">Payment History &amp; Invoices</h3>
         
         {loading ? (
-          <div style={{ display: "flex", justifyContent: "center", padding: "20px" }}><Loader size={24} style={{ animation: "spin 1s linear infinite", color: "var(--primary)" }} /></div>
+          <div className="flex justify-center p-5"><Loader size={24} style={{ animation: "spin 1s linear infinite", color: "var(--primary)" }} /></div>
         ) : invoices.length === 0 ? (
-          <div style={{ textAlign: "center", padding: "40px", color: "var(--text-secondary)" }}>
+          <div className="text-center p-10 text-[color:var(--text-secondary)]">
             <Receipt size={40} style={{ margin: "0 auto 12px", opacity: 0.5 }} />
             <p>No invoices found.</p>
           </div>
@@ -267,17 +266,17 @@ const MemberPlanInvoicesPanel: React.FC<InvoicePanelProps> = ({ profile, gymName
               <tbody>
                 {invoices.map((inv: any) => (
                   <tr key={inv._id}>
-                    <td style={{ fontWeight: 600, color: "var(--primary)" }}>{inv.invoiceNumber}</td>
+                    <td className="font-semibold text-[color:var(--primary)]">{inv.invoiceNumber}</td>
                     <td>{new Date(inv.invoiceDate).toLocaleDateString('en-GB')}</td>
-                    <td style={{ fontWeight: 600 }}>{inv.planName}</td>
-                    <td style={{ fontWeight: 600 }}>₹{inv.amount.toLocaleString()}</td>
+                    <td className="font-semibold">{inv.planName}</td>
+                    <td className="font-semibold">₹{inv.amount.toLocaleString()}</td>
                     <td>
                       <span className={`checkin-status ${inv.status === "Paid" ? "status-active" : "status-inactive"}`}>
                         {inv.status}
                       </span>
                     </td>
                     <td>
-                      <button onClick={() => handleDownloadInvoice(inv)} className="btn-blue-outline" style={{ padding: "4px 10px", fontSize: "0.8rem", gap: 6 }}>
+                      <button onClick={() => handleDownloadInvoice(inv)} className="btn-blue-outline py-1 px-2.5 text-[0.8rem] gap-1.5">
                         <Download size={14} /> Download PDF
                       </button>
                     </td>

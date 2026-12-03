@@ -1,8 +1,8 @@
 import React, { useState, useEffect } from "react";
 import { Plus, X, Trash2, DollarSign, Loader, TrendingUp } from "lucide-react";
-import { useAppDispatch } from "../../utils/reduxHooks";
-import { showSnackbar } from "../../redux/slices/snackbarSlice";
-import { getExpensesApi, getExpenseSummaryApi, addExpenseApi, deleteExpenseApi } from "../../services/apis/expenseApis";
+import { useAppDispatch } from "@/app/hooks";
+import { showSnackbar } from "@/components/GlobalSnackbar/snackbarSlice";
+import { getExpensesApi, getExpenseSummaryApi, addExpenseApi, deleteExpenseApi } from "@/features/expenses/expenseApi";
 import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from "recharts";
 
 const overlayStyle: React.CSSProperties = {
@@ -88,36 +88,35 @@ const ExpenseTrackerPanel: React.FC = () => {
 
   return (
     <div className="page-container">
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 24 }}>
+      <div className="flex justify-between items-center mb-6">
         <div>
           <h2 className="page-title">Expense Tracker</h2>
           <p className="page-subtitle">Track and manage your gym purchases</p>
         </div>
-        <button 
+        <button className="inline-flex items-center gap-2 py-2.5 px-5.5 [background:#4f46e5] text-[#fff] [border:none] rounded-xl text-[14px] font-bold cursor-pointer [box-shadow:0_4px_12px_rgba(79,70,229,0.2)]" 
           onClick={() => setShowAddModal(true)}
-          style={{ display: 'inline-flex', alignItems: 'center', gap: 8, padding: '10px 22px', background: '#4f46e5', color: '#fff', border: 'none', borderRadius: 12, fontSize: 14, fontWeight: 700, cursor: 'pointer', boxShadow: '0 4px 12px rgba(79,70,229,0.2)' }}
         >
           <Plus size={16} /> Add Expense
         </button>
       </div>
 
-      <div style={{ display: "flex", gap: 20, marginBottom: 24, flexWrap: "wrap" }}>
-        <div className="gym-card" style={{ flex: "1 1 300px" }}>
-          <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 16 }}>
-            <div style={{ width: 48, height: 48, borderRadius: 12, background: "rgba(239, 68, 68, 0.1)", display: "flex", alignItems: "center", justifyContent: "center" }}>
+      <div className="flex gap-5 mb-6 flex-wrap">
+        <div className="gym-card [flex:1_1_300px]">
+          <div className="flex items-center gap-3 mb-4">
+            <div className="w-[48px] h-[48px] rounded-xl [background:rgba(239,68,68,0.1)] flex items-center justify-center">
               <TrendingUp size={24} style={{ color: "#ef4444" }} />
             </div>
             <div>
-              <p style={{ fontSize: "0.9rem", color: "var(--text-secondary)", fontWeight: 600 }}>Total Spent (Last 30 Days)</p>
-              <h3 style={{ fontSize: "1.8rem", fontWeight: 700, color: "var(--text-primary)" }}>₹{totalSpent.toLocaleString()}</h3>
+              <p className="text-[0.9rem] text-[color:var(--text-secondary)] font-semibold">Total Spent (Last 30 Days)</p>
+              <h3 className="text-[1.8rem] font-bold text-[color:var(--text-primary)]">₹{totalSpent.toLocaleString()}</h3>
             </div>
           </div>
         </div>
       </div>
 
-      <div className="gym-card" style={{ marginBottom: 24 }}>
-        <h3 style={{ fontSize: "1.1rem", fontWeight: 700, marginBottom: 16 }}>Spending Trends</h3>
-        <div style={{ height: 300, width: "100%" }}>
+      <div className="gym-card mb-6">
+        <h3 className="text-[1.1rem] font-bold mb-4">Spending Trends</h3>
+        <div className="h-[300px] w-full">
           <ResponsiveContainer width="100%" height="100%">
             <AreaChart data={summary} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
               <defs>
@@ -137,11 +136,11 @@ const ExpenseTrackerPanel: React.FC = () => {
       </div>
 
       <div className="gym-card">
-        <h3 style={{ fontSize: "1.1rem", fontWeight: 700, marginBottom: 16 }}>Recent Purchases</h3>
+        <h3 className="text-[1.1rem] font-bold mb-4">Recent Purchases</h3>
         {loading ? (
-          <div style={{ display: "flex", justifyContent: "center", padding: "20px" }}><Loader size={24} style={{ animation: "spin 1s linear infinite", color: "var(--primary)" }} /></div>
+          <div className="flex justify-center p-5"><Loader size={24} style={{ animation: "spin 1s linear infinite", color: "var(--primary)" }} /></div>
         ) : expenses.length === 0 ? (
-          <div style={{ textAlign: "center", padding: "40px", color: "var(--text-secondary)" }}>
+          <div className="text-center p-10 text-[color:var(--text-secondary)]">
             <DollarSign size={40} style={{ margin: "0 auto 12px", opacity: 0.5 }} />
             <p>No expenses recorded yet.</p>
           </div>
@@ -162,13 +161,13 @@ const ExpenseTrackerPanel: React.FC = () => {
                   <tr key={exp._id}>
                     <td>{new Date(exp.date).toLocaleDateString('en-GB')}</td>
                     <td>
-                      <div style={{ fontWeight: 600 }}>{exp.title}</div>
-                      {exp.description && <div style={{ fontSize: "0.8rem", color: "var(--text-secondary)" }}>{exp.description}</div>}
+                      <div className="font-semibold">{exp.title}</div>
+                      {exp.description && <div className="text-[0.8rem] text-[color:var(--text-secondary)]">{exp.description}</div>}
                     </td>
-                    <td><span style={{ padding: "4px 8px", background: "var(--bg-secondary)", borderRadius: 4, fontSize: "0.85rem" }}>{exp.category}</span></td>
-                    <td style={{ fontWeight: 600 }}>₹{exp.amount.toLocaleString()}</td>
+                    <td><span className="py-1 px-2 [background:var(--bg-secondary)] rounded-sm text-[0.85rem]">{exp.category}</span></td>
+                    <td className="font-semibold">₹{exp.amount.toLocaleString()}</td>
                     <td>
-                      <button onClick={() => handleDeleteExpense(exp._id)} style={{ background: "none", border: "none", color: "#ef4444", cursor: "pointer" }} title="Delete">
+                      <button className="[background:none] [border:none] text-[#ef4444] cursor-pointer" onClick={() => handleDeleteExpense(exp._id)} title="Delete">
                         <Trash2 size={18} />
                       </button>
                     </td>
@@ -182,22 +181,22 @@ const ExpenseTrackerPanel: React.FC = () => {
 
       {showAddModal && (
         <div style={overlayStyle}>
-          <div className="gym-card" style={{ maxWidth: 440, width: "100%", padding: "32px" }}>
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 20 }}>
-              <h3 style={{ fontSize: "1.2rem", fontWeight: 700 }}>Add Expense</h3>
-              <button onClick={() => setShowAddModal(false)} style={{ background: "none", border: "none", cursor: "pointer", color: "var(--text-muted)" }}><X size={20} /></button>
+          <div className="gym-card max-w-[440px] w-full p-8">
+            <div className="flex justify-between items-center mb-5">
+              <h3 className="text-[1.2rem] font-bold">Add Expense</h3>
+              <button className="[background:none] [border:none] cursor-pointer text-[color:var(--text-muted)]" onClick={() => setShowAddModal(false)}><X size={20} /></button>
             </div>
-            <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+            <div className="flex flex-col gap-4">
               <div>
                 <label className="form-label">Item / Title *</label>
                 <input type="text" value={newExpense.title} onChange={e => setNewExpense({ ...newExpense, title: e.target.value })} placeholder="e.g. 2 Dumbbells" className="form-input" />
               </div>
-              <div style={{ display: "flex", gap: 12 }}>
-                <div style={{ flex: 1 }}>
+              <div className="flex gap-3">
+                <div className="flex-1">
                   <label className="form-label">Amount (₹) *</label>
                   <input type="number" value={newExpense.amount} onChange={e => setNewExpense({ ...newExpense, amount: e.target.value })} placeholder="0.00" className="form-input" />
                 </div>
-                <div style={{ flex: 1 }}>
+                <div className="flex-1">
                   <label className="form-label">Date</label>
                   <input type="date" value={newExpense.date} onChange={e => setNewExpense({ ...newExpense, date: e.target.value })} className="form-input" />
                 </div>
@@ -217,7 +216,7 @@ const ExpenseTrackerPanel: React.FC = () => {
                 <label className="form-label">Description (Optional)</label>
                 <input type="text" value={newExpense.description} onChange={e => setNewExpense({ ...newExpense, description: e.target.value })} placeholder="More details..." className="form-input" />
               </div>
-              <button className="btn-blue" style={{ marginTop: 8, justifyContent: "center" }} disabled={submitting} onClick={handleAddExpense}>
+              <button className="btn-blue mt-2 justify-center" disabled={submitting} onClick={handleAddExpense}>
                 {submitting ? <Loader size={16} style={{ animation: "spin 1s linear infinite" }} /> : "Save Expense"}
               </button>
             </div>

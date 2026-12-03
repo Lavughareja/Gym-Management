@@ -1,12 +1,11 @@
 import React, { useState } from "react";
 import { Lock, Eye, EyeOff, CheckCircle, Loader } from "lucide-react";
 import { useNavigate, useSearchParams } from "react-router-dom";
-import { resetPasswordApi } from "../services/apis/authApis";
+import { resetPasswordApi } from "@/features/auth/authApi";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // ResetPassword Page
 // ─────────────────────────────────────────────────────────────────────────────
-import "./ResetPassword.css";
 const ResetPassword: React.FC = () => {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
@@ -39,55 +38,55 @@ const ResetPassword: React.FC = () => {
       setLoading(false);
     }
   };
-  return <div className="reset-password-inline-1">
-      <div className="gym-card reset-password-inline-2">
-        <div className="reset-password-inline-3" style={{ textAlign: 'center', marginBottom: 8 }}>
-          <div className="brand-icon-wrapper reset-password-inline-4" style={{ background: 'none', boxShadow: 'none', display: 'inline-flex', flexDirection: 'column', alignItems: 'center', gap: 6 }}>
-            <img src="/gym_logo.png" alt="GymInvite Logo" className="reset-password-inline-5" style={{ width: 120, height: 'auto', maxHeight: 75, objectFit: 'contain' }} />
-            <span style={{ fontWeight: 800, fontSize: '1.25rem', letterSpacing: '-0.02em', color: 'var(--primary)' }}>GymInvite</span>
+  return <div className="min-h-screen flex items-center justify-center [background:var(--bg-secondary)]">
+      <div className="gym-card max-w-[420px] w-full p-10 text-center">
+        <div className="flex justify-center text-center mb-2">
+          <div className="brand-icon-wrapper w-auto h-auto [background:none] [box-shadow:none] inline-flex flex-col items-center gap-1.5">
+            <img src="/gym_logo.png" alt="GymInvite Logo" className="w-[120px] h-auto max-h-[75px] object-contain" />
+            <span className="font-extrabold text-[1.25rem] tracking-[-0.02em] text-[color:var(--primary)]">GymInvite</span>
           </div>
         </div>
 
         {success ? <div>
-            <CheckCircle size={48} className="reset-password-inline-6" />
-            <h2 className="page-title reset-password-inline-7">Password Reset!</h2>
-            <p className="page-subtitle reset-password-inline-8">Your password has been changed successfully. You can now sign in with your new password.</p>
-            <button className="btn-blue reset-password-inline-9" onClick={() => navigate("/login")}>
+            <CheckCircle size={48} className="text-[color:var(--primary)] mt-0 mr-auto mb-4 ml-auto block" />
+            <h2 className="page-title text-[1.5rem] mb-2">Password Reset!</h2>
+            <p className="page-subtitle mb-6">Your password has been changed successfully. You can now sign in with your new password.</p>
+            <button className="btn-blue w-full justify-center p-3" onClick={() => navigate("/login")}>
               Back to Login
             </button>
           </div> : <>
-            <h2 className="page-title reset-password-inline-10">Set New Password</h2>
-            <p className="page-subtitle reset-password-inline-11">Enter your new password below.</p>
+            <h2 className="page-title text-[1.75rem] mb-2">Set New Password</h2>
+            <p className="page-subtitle mb-8">Enter your new password below.</p>
 
-            {error && <div className="reset-password-inline-12">
+            {error && <div className="[background:#fee2e2] [border:1px_solid_#fca5a5] rounded-[10px] py-3 px-4 mb-5 text-[#dc2626] text-[0.9rem] text-left">
                 {error}
               </div>}
 
-            <form onSubmit={handleSubmit} className="reset-password-inline-13">
-              <div className="reset-password-inline-14">
+            <form onSubmit={handleSubmit} className="flex flex-col gap-5">
+              <div className="text-left">
                 <label className="form-label">New Password</label>
-                <div className="reset-password-inline-15">
-                  <Lock size={18} className="reset-password-inline-16" />
-                  <input type={showNew ? "text" : "password"} value={newPassword} onChange={e => setNewPassword(e.target.value)} className="form-input reset-password-inline-17" placeholder="••••••••" required />
-                  <button type="button" onClick={() => setShowNew(!showNew)} className="reset-password-inline-18">
+                <div className="relative">
+                  <Lock size={18} className="absolute left-3.5 top-3 text-[color:var(--text-muted)]" />
+                  <input type={showNew ? "text" : "password"} value={newPassword} onChange={e => setNewPassword(e.target.value)} className="form-input pl-10.5 pr-10.5" placeholder="••••••••" required />
+                  <button type="button" onClick={() => setShowNew(!showNew)} className="absolute right-3.5 top-3 [background:none] [border:none] cursor-pointer text-[color:var(--text-muted)] p-0">
                     {showNew ? <EyeOff size={18} /> : <Eye size={18} />}
                   </button>
                 </div>
               </div>
 
-              <div className="reset-password-inline-19">
+              <div className="text-left">
                 <label className="form-label">Confirm New Password</label>
-                <div className="reset-password-inline-20">
-                  <Lock size={18} className="reset-password-inline-21" />
-                  <input type={showConfirm ? "text" : "password"} value={confirmPassword} onChange={e => setConfirmPassword(e.target.value)} className="form-input reset-password-inline-22" placeholder="••••••••" required />
-                  <button type="button" onClick={() => setShowConfirm(!showConfirm)} className="reset-password-inline-23">
+                <div className="relative">
+                  <Lock size={18} className="absolute left-3.5 top-3 text-[color:var(--text-muted)]" />
+                  <input type={showConfirm ? "text" : "password"} value={confirmPassword} onChange={e => setConfirmPassword(e.target.value)} className="form-input pl-10.5 pr-10.5" placeholder="••••••••" required />
+                  <button type="button" onClick={() => setShowConfirm(!showConfirm)} className="absolute right-3.5 top-3 [background:none] [border:none] cursor-pointer text-[color:var(--text-muted)] p-0">
                     {showConfirm ? <EyeOff size={18} /> : <Eye size={18} />}
                   </button>
                 </div>
               </div>
 
-              <button type="submit" className="btn-blue reset-password-inline-24" disabled={loading}>
-                {loading ? <Loader size={18} className="reset-password-inline-25" /> : "Reset Password"}
+              <button type="submit" className="btn-blue w-full justify-center p-3 mt-2" disabled={loading}>
+                {loading ? <Loader size={18} className="[animation:spin_1s_linear_infinite]" /> : "Reset Password"}
               </button>
             </form>
           </>}

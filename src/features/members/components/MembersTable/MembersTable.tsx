@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
-import { Repeat, Users, Plus, UserCircle, MoreVertical, Link2, UploadCloud } from 'lucide-react';
-import { useAppDispatch } from '../../../utils/reduxHooks';
-import { syncMemberToDeviceAction } from '../../../redux/actions/memberActions';
-import { LinkDeviceUserModal } from './LinkDeviceUserModal';
+import { Users, Plus, UserCircle, MoreVertical, Link2, UploadCloud } from 'lucide-react';
+import { useAppDispatch } from '@/app/hooks';
+import { syncMemberToDeviceAction } from '@/features/members/memberActions';
+import { LinkDeviceUserModal } from '@/features/members/components/LinkDeviceUserModal/LinkDeviceUserModal';
 
 interface MembersTableProps {
   members: any[];
@@ -22,7 +22,7 @@ const StatusBadge = ({ status }: { status: string }) => {
   };
   const style = map[s] || map.frozen;
   return (
-    <span style={{ background: style.bg, color: style.color, padding: '3px 10px', borderRadius: 100, fontSize: 10, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.07em', display: 'inline-block' }}>
+    <span className="py-0.75 px-2.5 rounded-[100px] text-[10px] font-bold uppercase tracking-[0.07em] inline-block" style={{ background: style.bg, color: style.color }}>
       {style.label}
     </span>
   );
@@ -38,48 +38,40 @@ const PaymentBadge = ({ status }: { status: string }) => {
   };
   const style = map[s] || map.paid;
   return (
-    <span style={{ background: style.bg, color: style.color, border: `1px solid ${style.border}`, padding: '3px 10px', borderRadius: 100, fontSize: 10, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.07em', display: 'inline-block' }}>
+    <span className="py-0.75 px-2.5 rounded-[100px] text-[10px] font-bold uppercase tracking-[0.07em] inline-block" style={{ background: style.bg, color: style.color, border: `1px solid ${style.border}` }}>
       {s.charAt(0).toUpperCase() + s.slice(1)}
     </span>
   );
 };
 
-export const MembersTable: React.FC<MembersTableProps> = ({ members, onAddMember, onViewMember, onResendInvite }) => {
+export const MembersTable: React.FC<MembersTableProps> = ({ members, onAddMember, onViewMember }) => {
   const dispatch = useAppDispatch();
-  const [resending, setResending] = useState<Record<string, boolean>>({});
   const [contextMenu, setContextMenu] = useState<{ x: number, y: number, member: any } | null>(null);
   const [linkModalMember, setLinkModalMember] = useState<any>(null);
 
-  const handleResend = async (email: string) => {
-    if (!onResendInvite) return;
-    setResending(prev => ({ ...prev, [email]: true }));
-    await onResendInvite(email);
-    setResending(prev => ({ ...prev, [email]: false }));
-  };
-
   return (
-    <div style={{ width: '100%' }}>
+    <div className="w-full">
 
 
-      <div style={{ overflowX: 'auto' }}>
-        <table style={{ width: '100%', borderCollapse: 'collapse', minWidth: 960 }}>
+      <div className="overflow-x-auto">
+        <table className="w-full [border-collapse:collapse] min-w-[960px]">
           <thead>
-            <tr style={{ background: '#f8fafc', borderBottom: '1px solid #f1f5f9' }}>
+            <tr className="[background:#f8fafc] [border-bottom:1px_solid_#f1f5f9]">
               {['Member', 'Contact', 'Plan Details', 'Status', 'Payment', 'Today', ''].map((h, i) => (
-                <th key={i} style={{ padding: '14px 16px', textAlign: 'left', fontSize: 11, fontWeight: 700, color: '#94a3b8', textTransform: 'uppercase', letterSpacing: '0.08em', whiteSpace: 'nowrap', width: 'auto' }}>{h}</th>
+                <th className="py-3.5 px-4 text-left text-[11px] font-bold text-[#94a3b8] uppercase tracking-[0.08em] whitespace-nowrap w-auto" key={i}>{h}</th>
               ))}
             </tr>
           </thead>
           <tbody>
             {members.length === 0 ? (
               <tr>
-                <td colSpan={6} style={{ padding: 64, textAlign: 'center' }}>
-                  <div style={{ width: 64, height: 64, borderRadius: 18, background: 'rgba(79,70,229,0.08)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 16px', color: '#4f46e5' }}>
+                <td className="p-16 text-center" colSpan={6}>
+                  <div className="w-[64px] h-[64px] rounded-[18px] [background:rgba(79,70,229,0.08)] flex items-center justify-center mt-0 mr-auto mb-4 ml-auto text-[#4f46e5]">
                     <Users size={32} />
                   </div>
-                  <h3 style={{ fontSize: 17, fontWeight: 800, color: '#0f172a', margin: '0 0 6px' }}>No Members Found</h3>
-                  <p style={{ fontSize: 14, color: '#64748b', margin: '0 auto 24px', maxWidth: 320, lineHeight: 1.6 }}>Add your first member to start managing your gym from this centralized dashboard.</p>
-                  <button onClick={onAddMember} style={{ display: 'inline-flex', alignItems: 'center', gap: 8, padding: '10px 22px', background: '#4f46e5', color: '#fff', border: 'none', borderRadius: 12, fontSize: 14, fontWeight: 700, cursor: 'pointer', boxShadow: '0 4px 12px rgba(79,70,229,0.2)' }}>
+                  <h3 className="text-[17px] font-extrabold text-[#0f172a] mt-0 mr-0 mb-1.5 ml-0">No Members Found</h3>
+                  <p className="text-[14px] text-[#64748b] mt-0 mr-auto mb-6 ml-auto max-w-[320px] leading-[1.6]">Add your first member to start managing your gym from this centralized dashboard.</p>
+                  <button className="inline-flex items-center gap-2 py-2.5 px-5.5 [background:#4f46e5] text-[#fff] [border:none] rounded-xl text-[14px] font-bold cursor-pointer [box-shadow:0_4px_12px_rgba(79,70,229,0.2)]" onClick={onAddMember}>
                     <Plus size={16} /> Add Member
                   </button>
                 </td>
@@ -93,20 +85,20 @@ export const MembersTable: React.FC<MembersTableProps> = ({ members, onAddMember
                 const status = m.status || (m.planEndDate && new Date(m.planEndDate) >= new Date() ? 'Active' : 'Expired');
 
                 return (
-                  <tr key={rowId} style={{ borderBottom: '1px solid #f8fafc', background: '#fff', transition: 'background 0.15s' }}
+                  <tr className="[border-bottom:1px_solid_#f8fafc] [background:#fff] [transition:background_0.15s]" key={rowId}
                     onMouseEnter={e => { (e.currentTarget as HTMLElement).style.background = '#f8fafc'; }}
                     onMouseLeave={e => { (e.currentTarget as HTMLElement).style.background = '#fff'; }}
                   >
 
                     {/* Member name */}
-                    <td style={{ padding: '14px 16px', whiteSpace: 'nowrap' }}>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-                        <div style={{ width: 40, height: 40, borderRadius: 12, background: avatarBg, color: avatarColor, display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800, fontSize: 13, flexShrink: 0 }}>
+                    <td className="py-3.5 px-4 whitespace-nowrap">
+                      <div className="flex items-center gap-3">
+                        <div className="w-[40px] h-[40px] rounded-xl flex items-center justify-center font-extrabold text-[13px] shrink-0" style={{ background: avatarBg, color: avatarColor }}>
                           {initials}
                         </div>
                         <div>
-                          <div style={{ fontWeight: 700, fontSize: 14, color: '#0f172a' }}>{m.name || 'Unknown'}</div>
-                          <div style={{ fontSize: 11, color: '#94a3b8', fontFamily: 'monospace', marginTop: 2 }}>
+                          <div className="font-bold text-[14px] text-[#0f172a]">{m.name || 'Unknown'}</div>
+                          <div className="text-[11px] text-[#94a3b8] [font-family:monospace] mt-0.5">
                             {m.biometricId || m.memberId || `#${rowId.substring(0, 6)}`}
                             {m.deviceUserId !== undefined && m.deviceUserId !== null && m.deviceUserId !== '' ? ` | Machine ID: ${m.deviceUserId}` : ''}
                           </div>
@@ -115,37 +107,37 @@ export const MembersTable: React.FC<MembersTableProps> = ({ members, onAddMember
                     </td>
 
                     {/* Contact */}
-                    <td style={{ padding: '14px 16px', whiteSpace: 'nowrap' }}>
-                      <div style={{ fontSize: 13, fontWeight: 600, color: '#374151' }}>{m.mobileNo || '—'}</div>
-                      <div style={{ fontSize: 12, color: '#94a3b8', marginTop: 2 }}>{m.email || '—'}</div>
+                    <td className="py-3.5 px-4 whitespace-nowrap">
+                      <div className="text-[13px] font-semibold text-[#374151]">{m.mobileNo || '—'}</div>
+                      <div className="text-[12px] text-[#94a3b8] mt-0.5">{m.email || '—'}</div>
                     </td>
 
                     {/* Plan */}
-                    <td style={{ padding: '14px 16px', whiteSpace: 'nowrap' }}>
-                      <div style={{ fontSize: 13, fontWeight: 700, color: '#0f172a' }}>{m.plan || 'N/A'}</div>
-                      <div style={{ fontSize: 11, color: '#94a3b8', marginTop: 2 }}>Exp: {m.planEndDate ? new Date(m.planEndDate).toLocaleDateString('en-GB') : '—'}</div>
+                    <td className="py-3.5 px-4 whitespace-nowrap">
+                      <div className="text-[13px] font-bold text-[#0f172a]">{m.plan || 'N/A'}</div>
+                      <div className="text-[11px] text-[#94a3b8] mt-0.5">Exp: {m.planEndDate ? new Date(m.planEndDate).toLocaleDateString('en-GB') : '—'}</div>
                     </td>
 
                     {/* Status */}
-                    <td style={{ padding: '14px 16px', whiteSpace: 'nowrap' }}>
+                    <td className="py-3.5 px-4 whitespace-nowrap">
                       <StatusBadge status={status} />
                     </td>
 
                     {/* Payment */}
-                    <td style={{ padding: '14px 16px', whiteSpace: 'nowrap' }}>
+                    <td className="py-3.5 px-4 whitespace-nowrap">
                       <PaymentBadge status={m.paymentStatus || 'Paid'} />
                     </td>
 
                     {/* Attendance */}
-                    <td style={{ padding: '14px 16px', whiteSpace: 'nowrap' }}>
-                      <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 11, fontWeight: 700, color: '#16a34a', background: '#f0fdf4', padding: '4px 10px', borderRadius: 8, textTransform: 'uppercase', letterSpacing: '0.06em' }}>
-                        <span style={{ width: 6, height: 6, borderRadius: '50%', background: '#22c55e', display: 'inline-block' }}></span> Present
+                    <td className="py-3.5 px-4 whitespace-nowrap">
+                      <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-[#16a34a] [background:#f0fdf4] py-1 px-2.5 rounded-lg uppercase tracking-[0.06em]">
+                        <span className="w-[6px] h-[6px] rounded-[50%] [background:#22c55e] inline-block"></span> Present
                       </span>
                     </td>
 
                     {/* Actions */}
-                    <td style={{ padding: '14px 16px', whiteSpace: 'nowrap', textAlign: 'right' }}>
-                      <button 
+                    <td className="py-3.5 px-4 whitespace-nowrap text-right">
+                      <button className="[background:none] [border:none] cursor-pointer p-1 text-[#94a3b8] rounded-md" 
                         onClick={(e) => {
                           e.stopPropagation();
                           const rect = e.currentTarget.getBoundingClientRect();
@@ -155,7 +147,6 @@ export const MembersTable: React.FC<MembersTableProps> = ({ members, onAddMember
                             member: m 
                           });
                         }}
-                        style={{ background: 'none', border: 'none', cursor: 'pointer', padding: 4, color: '#94a3b8', borderRadius: 6 }}
                         onMouseEnter={e => e.currentTarget.style.color = '#0f172a'}
                         onMouseLeave={e => e.currentTarget.style.color = '#94a3b8'}
                       >
@@ -172,109 +163,49 @@ export const MembersTable: React.FC<MembersTableProps> = ({ members, onAddMember
       </div>
 
       {/* Pagination */}
-      <div style={{ padding: '14px 24px', borderTop: '1px solid #f1f5f9', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-        <span style={{ fontSize: 13, color: '#64748b', fontWeight: 500 }}>
-          Showing <strong style={{ color: '#0f172a' }}>{members.length > 0 ? 1 : 0}</strong> – <strong style={{ color: '#0f172a' }}>{Math.min(members.length, 10)}</strong> of <strong style={{ color: '#0f172a' }}>{members.length}</strong> members
+      <div className="py-3.5 px-6 [border-top:1px_solid_#f1f5f9] flex items-center justify-between">
+        <span className="text-[13px] text-[#64748b] font-medium">
+          Showing <strong className="text-[#0f172a]">{members.length > 0 ? 1 : 0}</strong> – <strong className="text-[#0f172a]">{Math.min(members.length, 10)}</strong> of <strong className="text-[#0f172a]">{members.length}</strong> members
         </span>
-        <div style={{ display: 'flex', gap: 8 }}>
-          <button style={{ padding: '8px 16px', fontSize: 13, fontWeight: 600, background: '#fff', color: '#94a3b8', border: '1px solid #e5e7eb', borderRadius: 10, cursor: 'pointer' }}>Previous</button>
-          <button style={{ padding: '8px 16px', fontSize: 13, fontWeight: 600, background: '#fff', color: '#374151', border: '1px solid #e5e7eb', borderRadius: 10, cursor: 'pointer' }}>Next</button>
+        <div className="flex gap-2">
+          <button className="py-2 px-4 text-[13px] font-semibold [background:#fff] text-[#94a3b8] [border:1px_solid_#e5e7eb] rounded-[10px] cursor-pointer">Previous</button>
+          <button className="py-2 px-4 text-[13px] font-semibold [background:#fff] text-[#374151] [border:1px_solid_#e5e7eb] rounded-[10px] cursor-pointer">Next</button>
         </div>
       </div>
 
       {contextMenu && (
         <>
-          <div 
-            style={{ position: 'fixed', inset: 0, zIndex: 998 }} 
+          <div className="fixed inset-0 z-998" 
             onClick={() => setContextMenu(null)} 
             onContextMenu={(e) => { e.preventDefault(); setContextMenu(null); }} 
           />
-          <div style={{ 
-            position: 'fixed', 
-            top: contextMenu.y, 
-            left: contextMenu.x, 
-            zIndex: 999, 
-            background: '#fff', 
-            boxShadow: '0 4px 20px rgba(0,0,0,0.15)', 
-            borderRadius: 12, 
-            padding: '6px', 
-            minWidth: 160, 
-            border: '1px solid #e2e8f0' 
-          }}>
-            <button 
+          <div className="fixed z-999 [background:#fff] [box-shadow:0_4px_20px_rgba(0,0,0,0.15)] rounded-xl p-1.5 min-w-[160px] [border:1px_solid_#e2e8f0]" style={{ top: contextMenu.y, left: contextMenu.x }}>
+            <button className="w-full py-2.5 px-3 text-left [background:none] [border:none] text-[13px] font-semibold text-[#334155] cursor-pointer flex items-center gap-2.5 rounded-lg [transition:background_0.1s]" 
               onClick={() => {
                 if (onViewMember) onViewMember(contextMenu.member);
                 setContextMenu(null);
-              }}
-              style={{ 
-                width: '100%', 
-                padding: '10px 12px', 
-                textAlign: 'left', 
-                background: 'none', 
-                border: 'none', 
-                fontSize: 13, 
-                fontWeight: 600,
-                color: '#334155', 
-                cursor: 'pointer', 
-                display: 'flex', 
-                alignItems: 'center', 
-                gap: 10,
-                borderRadius: 8,
-                transition: 'background 0.1s'
               }}
               onMouseEnter={(e) => { e.currentTarget.style.background = '#f1f5f9'; e.currentTarget.style.color = '#0f172a'; }}
               onMouseLeave={(e) => { e.currentTarget.style.background = 'none'; e.currentTarget.style.color = '#334155'; }}
             >
               <UserCircle size={16} /> User Details
             </button>
-            <button
+            <button className="w-full py-2.5 px-3 text-left [background:none] [border:none] text-[13px] font-semibold text-[#334155] cursor-pointer flex items-center gap-2.5 rounded-lg [transition:background_0.1s]"
               onClick={() => {
                 setLinkModalMember(contextMenu.member);
                 setContextMenu(null);
-              }}
-              style={{
-                width: '100%',
-                padding: '10px 12px',
-                textAlign: 'left',
-                background: 'none',
-                border: 'none',
-                fontSize: 13,
-                fontWeight: 600,
-                color: '#334155',
-                cursor: 'pointer',
-                display: 'flex',
-                alignItems: 'center',
-                gap: 10,
-                borderRadius: 8,
-                transition: 'background 0.1s'
               }}
               onMouseEnter={(e) => { e.currentTarget.style.background = '#f1f5f9'; e.currentTarget.style.color = '#0f172a'; }}
               onMouseLeave={(e) => { e.currentTarget.style.background = 'none'; e.currentTarget.style.color = '#334155'; }}
             >
               <Link2 size={16} /> Link Machine ID
             </button>
-            <button
+            <button className="w-full py-2.5 px-3 text-left [background:none] [border:none] text-[13px] font-semibold text-[#334155] cursor-pointer flex items-center gap-2.5 rounded-lg [transition:background_0.1s]"
               onClick={() => {
                 const target = contextMenu.member;
                 const memberId = target._id || target.id;
                 setContextMenu(null);
                 dispatch(syncMemberToDeviceAction(memberId, target.biometricDeviceId ? { biometricDeviceId: target.biometricDeviceId } : undefined));
-              }}
-              style={{
-                width: '100%',
-                padding: '10px 12px',
-                textAlign: 'left',
-                background: 'none',
-                border: 'none',
-                fontSize: 13,
-                fontWeight: 600,
-                color: '#334155',
-                cursor: 'pointer',
-                display: 'flex',
-                alignItems: 'center',
-                gap: 10,
-                borderRadius: 8,
-                transition: 'background 0.1s'
               }}
               onMouseEnter={(e) => { e.currentTarget.style.background = '#f1f5f9'; e.currentTarget.style.color = '#0f172a'; }}
               onMouseLeave={(e) => { e.currentTarget.style.background = 'none'; e.currentTarget.style.color = '#334155'; }}

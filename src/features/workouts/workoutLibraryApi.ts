@@ -1,4 +1,4 @@
-import { AxiosInstance } from "../../axios/axiosInstance";
+import { AxiosInstance } from "@/services/axiosInstance";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Workout Library — Member-only API calls  →  /api/workout-library/*

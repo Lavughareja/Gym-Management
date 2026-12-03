@@ -1,7 +1,7 @@
-import React, { useEffect, useState } from 'react';
-import { getDemoRequests, updateDemoRequestStatus, startTrialForRequest } from '../services/demoRequestService';
+import { useEffect, useState } from 'react';
+import { getDemoRequests, updateDemoRequestStatus, startTrialForRequest } from '@/features/super-admin/demoRequestApi';
 import { ClipboardList, Play, Edit3, Clock } from 'lucide-react';
-import ConfirmationModal from '../../components/ConfirmationModal/ConfirmationModal';
+import ConfirmationModal from '@/components/ConfirmationModal/ConfirmationModal';
 import './DemoRequests.css';
 
 const STATUS_OPTIONS = ['Pending', 'Contacted', 'Trial Started', 'Rejected'];

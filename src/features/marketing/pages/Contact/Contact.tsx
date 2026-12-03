@@ -1,6 +1,5 @@
 ﻿import React, { useState } from 'react';
 import { Mail, Phone, MapPin, Clock, Send, CheckCircle, Navigation } from 'lucide-react';
-import "./Contact.css";
 export const Contact: React.FC = () => {
   const [formData, setFormData] = useState({
     name: '',
@@ -47,7 +46,7 @@ export const Contact: React.FC = () => {
   };
   return <div className="page-container">
       {/* Toast Notification */}
-      {formSubmitted && <div className="alert-success contact-inline-1">
+      {formSubmitted && <div className="alert-success fixed top-5 right-5 z-9999 [box-shadow:var(--shadow-lg)]">
           <CheckCircle size={18} />
           <span>Message sent successfully! Our team will reply within 24 hours.</span>
         </div>}
@@ -61,10 +60,10 @@ export const Contact: React.FC = () => {
       {/* Grid Layout */}
       <div className="contact-grid">
         {/* Left Column: Contact details & Map */}
-        <div className="contact-inline-2">
+        <div className="flex flex-col gap-6">
           {/* Details Card */}
           <div className="gym-card">
-            <h3 className="contact-inline-3">Get In Touch</h3>
+            <h3 className="text-[1.1rem] font-semibold">Get In Touch</h3>
             <div className="contact-info-list">
               <div className="contact-info-item">
                 <div className="contact-info-icon">
@@ -100,9 +99,9 @@ export const Contact: React.FC = () => {
 
           {/* Operating Hours Card */}
           <div className="gym-card">
-            <div className="contact-inline-4">
-              <Clock size={20} className="contact-inline-5" />
-              <h3 className="contact-inline-6">Operating Hours</h3>
+            <div className="flex items-center gap-2.5">
+              <Clock size={20} className="text-[color:var(--primary)]" />
+              <h3 className="text-[1.1rem] font-semibold">Operating Hours</h3>
             </div>
             
             <table className="hours-table">
@@ -128,29 +127,23 @@ export const Contact: React.FC = () => {
           </div>
 
           {/* Location Map Mock */}
-          <div className="gym-card contact-inline-7">
-            <h3 className="contact-inline-8">Location Map</h3>
+          <div className="gym-card p-3">
+            <h3 className="text-[1rem] font-semibold pl-3 pt-1.5">Location Map</h3>
             <div className="map-container">
               <div className="map-mock">
                 {/* SVG representing location nodes */}
-                <div className="contact-inline-9">
-                  <Navigation size={18} className="contact-inline-10" />
+                <div className="flex gap-1.5 items-center mt-0 mr-auto mb-2 ml-auto">
+                  <Navigation size={18} className="text-[color:var(--primary)] [transform:rotate(45deg)] [animation:pulse_2s_infinite]" />
                   <span className="map-badge">GymInvite Gym Headquarters</span>
                 </div>
-                <span className="contact-inline-11">Intersection of Core St & Calbell Ave</span>
-                <span className="contact-inline-12">GPS: 40.7128° N, 74.0060° W</span>
+                <span className="text-[0.8rem] text-[color:var(--text-secondary)]">Intersection of Core St & Calbell Ave</span>
+                <span className="text-[0.75rem] text-[color:var(--text-muted)]">GPS: 40.7128° N, 74.0060° W</span>
                 
                 {/* Styled decorative elements representing streets in the map */}
-                <div className="contact-inline-13">
-                  <div style={{
-                  top: -13
-                }} className="contact-inline-14"></div>
-                  <div style={{
-                  top: -13
-                }} className="contact-inline-15"></div>
-                  <div style={{
-                  top: -2
-                }} className="contact-inline-16"></div>
+                <div className="w-[80%] h-[4px] bg-[color:var(--border-color)] mt-3 mr-auto mb-0 ml-auto relative rounded-xs">
+                  <div className="w-[4px] h-[30px] bg-[color:var(--border-color)] absolute left-[40%] -top-3.25"></div>
+                  <div className="w-[4px] h-[30px] bg-[color:var(--border-color)] absolute left-[70%] -top-3.25"></div>
+                  <div className="w-[8px] h-[8px] bg-[color:var(--primary)] rounded-[50%] absolute left-[55%] -top-0.5"></div>
                 </div>
               </div>
             </div>
@@ -159,17 +152,17 @@ export const Contact: React.FC = () => {
 
         {/* Right Column: Inquiry feedback form */}
         <div className="gym-card">
-          <h3 className="contact-inline-17">Send Inquiry Form</h3>
-          <p className="contact-inline-18">Have questions or want to leave a review? Fill out this portal form.</p>
+          <h3 className="text-[1.1rem] font-semibold mb-2">Send Inquiry Form</h3>
+          <p className="text-[0.85rem] text-[color:var(--text-secondary)] mb-5">Have questions or want to leave a review? Fill out this portal form.</p>
           
           <form onSubmit={handleSubmit}>
             <div className="form-group">
-              <label className="form-label" htmlFor="contact-name">Full Name <span className="contact-inline-19">*</span></label>
+              <label className="form-label" htmlFor="contact-name">Full Name <span className="text-[color:var(--danger)]">*</span></label>
               <input id="contact-name" name="name" type="text" className="form-input" placeholder="Enter your name" value={formData.name} onChange={handleChange} required />
             </div>
 
             <div className="form-group">
-              <label className="form-label" htmlFor="contact-email">Email Address <span className="contact-inline-20">*</span></label>
+              <label className="form-label" htmlFor="contact-email">Email Address <span className="text-[color:var(--danger)]">*</span></label>
               <input id="contact-email" name="email" type="email" className="form-input" placeholder="you@example.com" value={formData.email} onChange={handleChange} required />
             </div>
 
@@ -184,13 +177,13 @@ export const Contact: React.FC = () => {
             </div>
 
             <div className="form-group">
-              <label className="form-label" htmlFor="contact-message">Detailed Message <span className="contact-inline-21">*</span></label>
+              <label className="form-label" htmlFor="contact-message">Detailed Message <span className="text-[color:var(--danger)]">*</span></label>
               <textarea id="contact-message" name="message" className="form-input" placeholder="Type your message details here..." value={formData.message} onChange={handleChange} required></textarea>
             </div>
 
-            <button type="submit" className="btn-blue contact-inline-22" disabled={isSubmitting}>
+            <button type="submit" className="btn-blue w-full justify-center mt-2" disabled={isSubmitting}>
               {isSubmitting ? <>
-                  <span className="contact-inline-23" />
+                  <span className="[border:2px_solid_rgba(255,255,255,0.3)] [border-top:2px_solid_white]! rounded-[50%] w-[14px] h-[14px] [animation:spin_0.8s_linear_infinite] inline-block" />
                   <span>Sending Message...</span>
                 </> : <>
                   <Send size={16} />

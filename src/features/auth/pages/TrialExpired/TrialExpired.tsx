@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
 import { AlertCircle, CheckCircle2 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
-import { AxiosInstance } from '../axios/axiosInstance';
-import { AUTH_TOKEN_KEY } from '../utils/constant';
-import { loadRazorpay } from '../utils/razorpayUtils';
+import { upgradeOrderApi, verifyUpgradeApi } from '@/features/payments/paymentApi';
+import { getCurrentUserApi } from '@/features/auth/authApi';
+import { AUTH_TOKEN_KEY } from '@/utils/constants';
+import { loadRazorpay } from '@/features/payments/utils/razorpay';
 import './TrialExpired.css';
 
 const RAZORPAY_KEY_ID = import.meta.env.VITE_RAZORPAY_KEY_ID || '';
@@ -75,19 +76,19 @@ const TrialExpired: React.FC = () => {
     setLoadingPlan(plan.id);
     try {
       // Step 1: Create upgrade order
-      const res = await AxiosInstance.post('/payment/upgrade-order', { plan: plan.id });
+      const res = await upgradeOrderApi({ plan: plan.id });
       const { order, isMock, key } = res.data;
 
       // Handle Mock Mode directly
       if (isMock) {
-        await AxiosInstance.post('/payment/verify-upgrade', {
+        await verifyUpgradeApi({
           razorpayOrderId: order.orderId,
           razorpayPaymentId: 'pay_mock_' + Date.now(),
           razorpaySignature: 'sig_mock_' + Date.now(),
         });
 
         try {
-          const profileRes = await AxiosInstance.get('/auth/me');
+          const profileRes = await getCurrentUserApi();
           const updatedUser = profileRes.data?.user || profileRes.data;
           if (updatedUser) {
             const stored = localStorage.getItem('dashUser');
@@ -125,7 +126,7 @@ const TrialExpired: React.FC = () => {
         handler: async (response: any) => {
           // Step 4: Verify payment
           try {
-            await AxiosInstance.post('/payment/verify-upgrade', {
+            await verifyUpgradeApi({
               razorpayOrderId: response.razorpay_order_id,
               razorpayPaymentId: response.razorpay_payment_id,
               razorpaySignature: response.razorpay_signature,
@@ -133,7 +134,7 @@ const TrialExpired: React.FC = () => {
 
             // Refresh user data from server
             try {
-              const profileRes = await AxiosInstance.get('/auth/me');
+              const profileRes = await getCurrentUserApi();
               const updatedUser = profileRes.data?.user || profileRes.data;
               if (updatedUser) {
                 const stored = localStorage.getItem('dashUser');

@@ -3,10 +3,10 @@ import {
   fetchDashboardStatsApi,
   fetchAllGymsApi,
   toggleGymStatusApi,
-} from "../../services/superAdminApis";
-import { AUTH_TOKEN_KEY } from "../../../utils/constant";
-import { showSnackbar } from "../../../redux/slices/snackbarSlice";
-import { loginApi } from "../../../services/apis/authApis";
+} from "./superAdminApi";
+import { AUTH_TOKEN_KEY } from "@/utils/constants";
+import { showSnackbar } from "@/components/GlobalSnackbar/snackbarSlice";
+import { loginApi } from "@/features/auth/authApi";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Super Admin login (calls real backend login with seeded superadmin creds)

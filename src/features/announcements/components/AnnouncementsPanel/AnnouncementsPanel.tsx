@@ -1,8 +1,8 @@
 ﻿import React, { useState, useEffect } from 'react';
 import { Calendar, Send, Clock, Plus, Bell } from 'lucide-react';
-import { createEventMessageApi, getEventMessagesApi } from '../../services/apis/eventMessageApis';
-import { useAppDispatch } from '../../utils/reduxHooks';
-import { showSnackbar } from '../../redux/slices/snackbarSlice';
+import { createEventMessageApi, getEventMessagesApi } from '@/features/announcements/eventMessageApi';
+import { useAppDispatch } from '@/app/hooks';
+import { showSnackbar } from '@/components/GlobalSnackbar/snackbarSlice';
 
 const AnnouncementsPanel = () => {
   const dispatch = useAppDispatch();
@@ -65,7 +65,7 @@ const AnnouncementsPanel = () => {
 
   return (
     <div className="page-container">
-      <header className="page-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+      <header className="page-header flex justify-between items-center">
         <div>
           <h2 className="page-title">Events & Announcements</h2>
           <p className="page-subtitle">Send push notifications to all gym members, trainers, and managers who have the app installed.</p>
@@ -76,10 +76,10 @@ const AnnouncementsPanel = () => {
       </header>
  
       {showForm && (
-        <div className="gym-card" style={{ marginBottom: 24, border: '1px solid var(--primary)' }}>
-          <h3 style={{ fontSize: '1.2rem', fontWeight: 600, marginBottom: 16 }}>New Announcement</h3>
+        <div className="gym-card mb-6 [border:1px_solid_var(--primary)]">
+          <h3 className="text-[1.2rem] font-semibold mb-4">New Announcement</h3>
           <form onSubmit={handleCreate}>
-            <div className="form-group" style={{ marginBottom: 16 }}>
+            <div className="form-group mb-4">
               <label className="form-label">Title (Event Name or Subject)</label>
               <input 
                 type="text" 
@@ -91,7 +91,7 @@ const AnnouncementsPanel = () => {
               />
             </div>
             
-            <div className="form-group" style={{ marginBottom: 16 }}>
+            <div className="form-group mb-4">
               <label className="form-label">Message Details</label>
               <textarea 
                 className="form-input" 
@@ -102,25 +102,25 @@ const AnnouncementsPanel = () => {
                 maxLength={2000}
                 required 
               />
-              <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 4, fontSize: '0.85rem' }}>
+              <div className="flex justify-between mt-1 text-[0.85rem]">
                 <span style={{ color: message.length >= 2000 ? '#ef4444' : 'var(--text-muted)' }}>
                   {message.length} / 2000 characters
                 </span>
                 {message.length >= 2000 && (
-                  <span style={{ color: '#ef4444' }}>Maximum length reached</span>
+                  <span className="text-[#ef4444]">Maximum length reached</span>
                 )}
               </div>
             </div>
 
-            <div style={{ display: 'flex', gap: 24, marginBottom: 24, flexWrap: 'wrap' }}>
-              <div className="form-group" style={{ flex: 1, minWidth: 200 }}>
+            <div className="flex gap-6 mb-6 flex-wrap">
+              <div className="form-group flex-1 min-w-[200px]">
                 <label className="form-label">Send Timing</label>
-                <div style={{ display: 'flex', gap: 16, marginTop: 8 }}>
-                  <label style={{ display: 'flex', alignItems: 'center', gap: 8, cursor: 'pointer' }}>
+                <div className="flex gap-4 mt-2">
+                  <label className="flex items-center gap-2 cursor-pointer">
                     <input type="radio" checked={sendNow} onChange={() => setSendNow(true)} />
                     <span>Send Now</span>
                   </label>
-                  <label style={{ display: 'flex', alignItems: 'center', gap: 8, cursor: 'pointer' }}>
+                  <label className="flex items-center gap-2 cursor-pointer">
                     <input type="radio" checked={!sendNow} onChange={() => setSendNow(false)} />
                     <span>Schedule for Date</span>
                   </label>
@@ -128,7 +128,7 @@ const AnnouncementsPanel = () => {
               </div>
 
               {!sendNow && (
-                <div className="form-group" style={{ flex: 1, minWidth: 200 }}>
+                <div className="form-group flex-1 min-w-[200px]">
                   <label className="form-label">Scheduled Date</label>
                   <input 
                     type="date" 
@@ -141,7 +141,7 @@ const AnnouncementsPanel = () => {
               )}
             </div>
 
-            <div style={{ display: 'flex', gap: 12 }}>
+            <div className="flex gap-3">
               <button type="submit" className="btn-blue">
                 <Send size={18} style={{ marginRight: 8 }} /> 
                 {sendNow ? 'Send Push Notification' : 'Schedule Announcement'}
@@ -155,47 +155,34 @@ const AnnouncementsPanel = () => {
       )}
 
       <div className="gym-card">
-        <h3 style={{ fontSize: '1.2rem', fontWeight: 600, marginBottom: 16 }}>Announcement History</h3>
+        <h3 className="text-[1.2rem] font-semibold mb-4">Announcement History</h3>
         
         {loading ? (
           <p>Loading...</p>
         ) : events.length === 0 ? (
-          <div style={{ textAlign: 'center', padding: '40px', color: 'var(--text-muted)' }}>
+          <div className="text-center p-10 text-[color:var(--text-muted)]">
             <Bell size={32} style={{ opacity: 0.5, marginBottom: 16 }} />
             <p>No announcements found.</p>
           </div>
         ) : (
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+          <div className="flex flex-col gap-4">
             {events.map((ev: any) => (
-              <div key={ev._id} style={{ 
-                padding: 16, 
-                borderRadius: 8, 
-                background: 'var(--bg-secondary)', 
-                border: '1px solid var(--border-color)',
-                borderLeft: `4px solid ${ev.status === 'Sent' ? '#10b981' : '#f59e0b'}`
-              }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 8 }}>
-                  <h4 style={{ fontWeight: 600, fontSize: '1.1rem' }}>{ev.title}</h4>
-                  <span style={{ 
-                    padding: '4px 8px', 
-                    borderRadius: 12, 
-                    fontSize: '0.8rem', 
-                    fontWeight: 600,
-                    background: ev.status === 'Sent' ? 'rgba(16,185,129,0.1)' : 'rgba(245,158,11,0.1)',
-                    color: ev.status === 'Sent' ? '#10b981' : '#f59e0b'
-                  }}>
+              <div className="p-4 rounded-lg [background:var(--bg-secondary)] [border:1px_solid_var(--border-color)]" key={ev._id} style={{ borderLeft: `4px solid ${ev.status === 'Sent' ? '#10b981' : '#f59e0b'}` }}>
+                <div className="flex justify-between items-start mb-2">
+                  <h4 className="font-semibold text-[1.1rem]">{ev.title}</h4>
+                  <span className="py-1 px-2 rounded-xl text-[0.8rem] font-semibold" style={{ background: ev.status === 'Sent' ? 'rgba(16,185,129,0.1)' : 'rgba(245,158,11,0.1)', color: ev.status === 'Sent' ? '#10b981' : '#f59e0b' }}>
                     {ev.status === 'Sent' ? 'Sent' : 'Pending'}
                   </span>
                 </div>
-                <p style={{ color: 'var(--text-secondary)', marginBottom: 12, whiteSpace: 'pre-wrap' }}>
+                <p className="text-[color:var(--text-secondary)] mb-3 whitespace-pre-wrap">
                   {ev.message}
                 </p>
-                <div style={{ display: 'flex', gap: 16, fontSize: '0.85rem', color: 'var(--text-muted)' }}>
-                  <span style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
+                <div className="flex gap-4 text-[0.85rem] text-[color:var(--text-muted)]">
+                  <span className="flex items-center gap-1">
                     <Calendar size={14} /> 
                     {new Date(ev.scheduledDate).toLocaleDateString('en-GB')}
                   </span>
-                  <span style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
+                  <span className="flex items-center gap-1">
                     <Clock size={14} /> 
                     Created {new Date(ev.createdAt).toLocaleDateString('en-GB')}
                   </span>

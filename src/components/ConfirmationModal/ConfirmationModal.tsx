@@ -26,67 +26,41 @@ const ConfirmationModal: React.FC<ConfirmationModalProps> = ({
 
   return (
     <>
-      <div className="modal-overlay" onClick={onClose} style={{
-        position: "fixed", top: 0, left: 0, right: 0, bottom: 0,
-        background: "rgba(0, 0, 0, 0.5)", zIndex: 9999, display: "flex",
-        alignItems: "center", justifyContent: "center", backdropFilter: "blur(4px)"
-      }}>
-        <div className="modal-content" onClick={(e) => e.stopPropagation()} style={{
-          background: "var(--bg-primary)", padding: "24px", borderRadius: "12px",
-          width: "90%", maxWidth: "400px", boxShadow: "0 10px 25px rgba(0,0,0,0.2)",
-          position: "relative"
-        }}>
-          <button
+      <div className="modal-overlay fixed top-0 left-0 right-0 bottom-0 [background:rgba(0,0,0,0.5)] z-9999 flex items-center justify-center [backdrop-filter:blur(4px)]" onClick={onClose}>
+        <div className="modal-content [background:var(--bg-primary)] p-6 rounded-xl w-[90%] max-w-[400px] [box-shadow:0_10px_25px_rgba(0,0,0,0.2)] relative" onClick={(e) => e.stopPropagation()}>
+          <button className="absolute top-4 right-4 [background:none] [border:none] text-[color:var(--text-muted)] cursor-pointer p-1 flex items-center justify-center"
             onClick={onClose}
-            style={{
-              position: "absolute", top: "16px", right: "16px", background: "none",
-              border: "none", color: "var(--text-muted)", cursor: "pointer",
-              padding: "4px", display: "flex", alignItems: "center", justifyContent: "center"
-            }}
           >
             <X size={20} />
           </button>
           
-          <div style={{ display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center", gap: "16px" }}>
-            <div style={{
-              width: "48px", height: "48px", borderRadius: "50%",
-              background: isDestructive ? "rgba(239, 68, 68, 0.1)" : "rgba(16, 185, 129, 0.1)",
-              color: isDestructive ? "var(--danger)" : "#10b981",
-              display: "flex", alignItems: "center", justifyContent: "center"
-            }}>
+          <div className="flex flex-col items-center text-center gap-4">
+            <div className="w-[48px] h-[48px] rounded-[50%] flex items-center justify-center" style={{ background: isDestructive ? "rgba(239, 68, 68, 0.1)" : "rgba(16, 185, 129, 0.1)", color: isDestructive ? "var(--danger)" : "#10b981" }}>
               <AlertTriangle size={24} />
             </div>
             
             <div>
-              <h3 style={{ fontSize: "1.25rem", fontWeight: 700, marginBottom: "8px", color: "var(--text-primary)" }}>
+              <h3 className="text-[1.25rem] font-bold mb-2 text-[color:var(--text-primary)]">
                 {title}
               </h3>
-              <p style={{ color: "var(--text-secondary)", fontSize: "0.95rem", lineHeight: 1.5 }}>
+              <p className="text-[color:var(--text-secondary)] text-[0.95rem] leading-[1.5]">
                 {message}
               </p>
             </div>
           </div>
           
-          <div style={{ display: "flex", gap: "12px", marginTop: "24px" }}>
-            <button
+          <div className="flex gap-3 mt-6">
+            <button className="flex-1 p-2.5 rounded-lg [border:1px_solid_var(--border-color)] [background:transparent] text-[color:var(--text-primary)] font-semibold cursor-pointer"
               onClick={onClose}
-              style={{
-                flex: 1, padding: "10px", borderRadius: "8px", border: "1px solid var(--border-color)",
-                background: "transparent", color: "var(--text-primary)", fontWeight: 600, cursor: "pointer"
-              }}
             >
               {cancelText}
             </button>
-            <button
+            <button className="flex-1 p-2.5 rounded-lg [border:none] text-[#fff] font-semibold cursor-pointer"
               onClick={() => {
                 onConfirm();
                 onClose();
               }}
-              style={{
-                flex: 1, padding: "10px", borderRadius: "8px", border: "none",
-                background: isDestructive ? "var(--danger)" : "var(--primary)",
-                color: "#fff", fontWeight: 600, cursor: "pointer"
-              }}
+              style={{ background: isDestructive ? "var(--danger)" : "var(--primary)" }}
             >
               {confirmText}
             </button>

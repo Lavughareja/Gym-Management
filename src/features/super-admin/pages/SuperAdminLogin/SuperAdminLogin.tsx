@@ -1,9 +1,9 @@
 ﻿import './SuperAdminLogin.css';
 import React, { useState } from "react";
 import { useDispatch } from "react-redux";
-import type { AppDispatch } from "../../redux/store";
-import { superAdminLoginAction } from "../redux/actions/superAdminActions";
-import { setSaAuthenticated } from "../redux/slices/superAdminSlice";
+import type { AppDispatch } from "@/app/store";
+import { superAdminLoginAction } from "@/features/super-admin/superAdminActions";
+import { setSaAuthenticated } from "@/features/super-admin/superAdminSlice";
 
 const SuperAdminLogin: React.FC = () => {
   const dispatch = useDispatch<AppDispatch>();
@@ -43,7 +43,7 @@ const SuperAdminLogin: React.FC = () => {
         <div className="header">
           <img src="/gym_logo.png" alt="GymInvite Logo" className="logo" />
           <h1 className="title">
-            Gym<span style={{ color: "#3b82f6" }}>Invite</span>
+            Gym<span className="text-[#3b82f6]">Invite</span>
           </h1>
           <p className="subtitle">Super Admin Portal</p>
         </div>

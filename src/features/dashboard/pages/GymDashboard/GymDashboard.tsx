@@ -1,41 +1,40 @@
 import React, { useState, useEffect } from "react";
 import { LogOut, Settings, Sun, Moon, Dumbbell, Users, ClipboardList, Activity, LayoutDashboard, UserCog, UserCheck, Menu, Bell } from "lucide-react";
 import { useNavigate, useLocation, Navigate } from "react-router-dom";
-import { useAppDispatch, useAppSelector } from "../utils/reduxHooks";
+import { useAppDispatch, useAppSelector } from "@/app/hooks";
 import { useSelector } from "react-redux";
-import type { RootState } from "../redux/store";
-import { logoutAction } from "../redux/actions/authActions";
-import { removeFcmToken } from "../utils/firebase";
+import type { RootState } from "@/app/store";
+import { logoutAction } from "@/features/auth/authActions";
+import { removeFcmToken } from "@/services/firebase";
 
 // Dashboard Panels
-import OverviewPanel from "../components/DashboardPanels/OverviewPanel";
-import MembersPanel from "../components/DashboardPanels/MembersPanel";
-import BmiPanel from "../components/DashboardPanels/BmiPanel";
-import TrainersPanel from "../components/DashboardPanels/TrainersPanel";
-import ManagersPanel from "../components/DashboardPanels/ManagersPanel";
-import PlansPanel from "../components/DashboardPanels/PlansPanel";
-import AttendancePanel from "../components/DashboardPanels/AttendancePanel";
-import SettingsPanel from "../components/DashboardPanels/SettingsPanel";
-import PtManagementPanel from "../components/DashboardPanels/PtManagementPanel";
-import AnnouncementsPanel from "../components/DashboardPanels/AnnouncementsPanel";
-import EventsViewPanel from "../components/DashboardPanels/EventsViewPanel";
+import OverviewPanel from "@/features/dashboard/components/OverviewPanel/OverviewPanel";
+import MembersPanel from "@/features/members/components/MembersPanel/MembersPanel";
+import BmiPanel from "@/features/health/components/BmiPanel/BmiPanel";
+import TrainersPanel from "@/features/trainers/components/TrainersPanel/TrainersPanel";
+import ManagersPanel from "@/features/managers/components/ManagersPanel/ManagersPanel";
+import PlansPanel from "@/features/plans/components/PlansPanel/PlansPanel";
+import AttendancePanel from "@/features/attendance/components/AttendancePanel/AttendancePanel";
+import SettingsPanel from "@/features/settings/components/SettingsPanel/SettingsPanel";
+import PtManagementPanel from "@/features/pt/components/PtManagementPanel/PtManagementPanel";
+import AnnouncementsPanel from "@/features/announcements/components/AnnouncementsPanel/AnnouncementsPanel";
+import EventsViewPanel from "@/features/announcements/components/EventsViewPanel/EventsViewPanel";
 
 // Actions
-import { fetchMembersAction } from "../redux/actions/memberActions";
-import { fetchTrainersAction } from "../redux/actions/trainerActions";
-import { fetchManagersAction } from "../redux/actions/managerActions";
-import { fetchPlansAction } from "../redux/actions/planActions";
-import { updateUser } from "../redux/slices/authSlice";
-import CrmPanel from "../components/DashboardPanels/CrmPanel";
-import TrialMembersPanel from "../components/DashboardPanels/TrialMembers/TrialMembersPanel.tsx";
-import ExpenseTrackerPanel from "../components/DashboardPanels/ExpenseTrackerPanel";
-import UserProfileModal from "../components/UserProfileModal/UserProfileModal";
-import TrialBanner from "../components/TrialBanner/TrialBanner";
+import { fetchMembersAction } from "@/features/members/memberActions";
+import { fetchTrainersAction } from "@/features/trainers/trainerActions";
+import { fetchManagersAction } from "@/features/managers/managerActions";
+import { fetchPlansAction } from "@/features/plans/planActions";
+import { updateUser } from "@/features/auth/authSlice";
+import CrmPanel from "@/features/crm/components/CrmPanel/CrmPanel";
+import TrialMembersPanel from "@/features/members/components/TrialMembersPanel/TrialMembersPanel.tsx";
+import ExpenseTrackerPanel from "@/features/expenses/components/ExpenseTrackerPanel/ExpenseTrackerPanel";
+import UserProfileModal from "@/components/UserProfileModal/UserProfileModal";
+import TrialBanner from "@/components/TrialBanner/TrialBanner";
 
 // â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 // Route Map â€” maps URL segments to panel IDs
 // â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
-import "./GymDashboard.css";
 const PANEL_ROUTE_MAP: Record<string, string> = {
   overview: "/dashboard/overview",
   crm: "/dashboard/crm",
@@ -122,9 +121,6 @@ const GymDashboard: React.FC<GymDashboardProps> = ({
       });
     }
   }, [location.pathname, navigate]);
-  if (activeTab === "not_found") {
-    return <Navigate to="/404" replace />;
-  }
 
   // Theme logic
   useEffect(() => {
@@ -141,6 +137,9 @@ const GymDashboard: React.FC<GymDashboardProps> = ({
   useEffect(() => {
     document.title = branding.gymName;
   }, [branding.gymName]);
+  if (activeTab === "not_found") {
+    return <Navigate to="/404" replace />;
+  }
   const handleLogout = async () => {
     await removeFcmToken().catch(() => {});
     await dispatch(logoutAction());
@@ -224,8 +223,8 @@ const GymDashboard: React.FC<GymDashboardProps> = ({
       {/* Sidebar */}
       <aside className={`sidebar ${sidebarOpen ? "open" : ""}`}>
         <div className="sidebar-brand">
-          <div className="brand-icon-wrapper gym-dashboard-inline-1" style={{ background: 'none', boxShadow: 'none', padding: 0 }}>
-            {branding.logoUrl ? <img src={branding.logoUrl} alt={branding.gymName} className="gym-dashboard-inline-2" style={{ height: 48, width: 'auto', maxWidth: 80, objectFit: 'contain' }} /> : <img src="/gym_logo.png" alt="GymInvite" className="gym-dashboard-inline-3" style={{ height: 48, width: 'auto', maxWidth: 80, objectFit: 'contain' }} />}
+          <div className="brand-icon-wrapper [background:none] [box-shadow:none] p-0">
+            {branding.logoUrl ? <img src={branding.logoUrl} alt={branding.gymName} className="h-[48px] w-auto max-w-[80px] object-contain" /> : <img src="/gym_logo.png" alt="GymInvite" className="h-[48px] w-auto max-w-[80px] object-contain" />}
           </div>
           <div>
             <h1 className="brand-name">{branding.gymName.toUpperCase()}</h1>
@@ -233,10 +232,10 @@ const GymDashboard: React.FC<GymDashboardProps> = ({
           </div>
         </div>
 
-        <nav className="gym-dashboard-inline-4">
+        <nav className="flex-1 flex flex-col min-h-0">
           <ul className="sidebar-menu">
             {navItems.filter(item => !item.hide).map(item => <li key={item.id}>
-                <a className={`sidebar-menu-item ${activeTab === item.id ? "active" : ""} gym-dashboard-inline-5`} onClick={() => goToPanel(item.id)}>
+                <a className={`sidebar-menu-item ${activeTab === item.id ? "active" : ""} cursor-pointer`} onClick={() => goToPanel(item.id)}>
                   <item.icon size={20} />
                   <span>{item.label}</span>
                 </a>
@@ -256,22 +255,22 @@ const GymDashboard: React.FC<GymDashboardProps> = ({
             </label>
           </div>
 
-          <div className="profile-card gym-dashboard-inline-6" onClick={() => setShowProfileModal(true)}>
-            <div className="gym-dashboard-inline-7">
-              <div className="profile-avatar gym-dashboard-inline-8" style={{
+          <div className="profile-card justify-between cursor-pointer" onClick={() => setShowProfileModal(true)}>
+            <div className="flex items-center gap-2.5">
+              <div className="profile-avatar overflow-hidden" style={{
               background: userObj.profilePicture ? "transparent" : "var(--primary)"
             }}>
-                {userObj.profilePicture ? <img src={userObj.profilePicture} alt="Profile" className="gym-dashboard-inline-9" /> : userObj?.name?.slice(0, 2).toUpperCase() || "U"}
+                {userObj.profilePicture ? <img src={userObj.profilePicture} alt="Profile" className="w-full h-full object-cover" /> : userObj?.name?.slice(0, 2).toUpperCase() || "U"}
               </div>
               <div className="profile-info">
                 <span className="profile-name">{userObj?.name || "User"}</span>
-                <span className="profile-email gym-dashboard-inline-10">{userObj?.role || "Admin"}</span>
+                <span className="profile-email capitalize">{userObj?.role || "Admin"}</span>
               </div>
             </div>
             <button onClick={e => {
             e.stopPropagation();
             handleLogout();
-          }} title="Logout" className="gym-dashboard-inline-11">
+          }} title="Logout" className="[background:none] [border:none] cursor-pointer text-[color:var(--text-muted)] p-1 rounded-md [transition:color_0.15s]">
               <LogOut size={16} />
             </button>
           </div>
@@ -285,11 +284,11 @@ const GymDashboard: React.FC<GymDashboardProps> = ({
           <button className="menu-toggle-btn" onClick={() => setSidebarOpen(true)} aria-label="Open menu">
             <Menu size={24} />
           </button>
-          <div className="gym-dashboard-inline-12">
-            {branding.logoUrl ? <img src={branding.logoUrl} alt={branding.gymName} className="gym-dashboard-inline-13" /> : <img src="/gym_logo.png" alt="Logo" className="gym-dashboard-inline-14" />}
-            <span className="brand-name gym-dashboard-inline-15">{branding.gymName.toUpperCase()}</span>
+          <div className="flex items-center gap-2">
+            {branding.logoUrl ? <img src={branding.logoUrl} alt={branding.gymName} className="w-[32px] h-[32px] object-contain rounded-lg" /> : <img src="/gym_logo.png" alt="Logo" className="w-[32px] h-[32px] object-contain rounded-lg" />}
+            <span className="brand-name text-[1rem]">{branding.gymName.toUpperCase()}</span>
           </div>
-          <div className="gym-dashboard-inline-16" />
+          <div className="w-[40px]" />
         </header>
 
         {/* Trial countdown banner — only visible to unpaid admin/owner users */}
@@ -311,9 +310,9 @@ const GymDashboard: React.FC<GymDashboardProps> = ({
         {activeTab === "plans" && <PlansPanel gymName={userObj?.gymId?.name || "Your Gym"} />}
         {activeTab === "expenses" && <ExpenseTrackerPanel />}
         {activeTab === "attendance" && <AttendancePanel />}
-        {activeTab === "settings" && (userObj?.role === "admin" || userObj?.role === "owner" ? <SettingsPanel gymName={userObj?.gymId?.name || "Your Gym"} /> : <div className="panel gym-dashboard-inline-17">
-              <h2 className="gym-dashboard-inline-18">Coming Soon</h2>
-              <p className="gym-dashboard-inline-19">Your profile settings will be available here shortly.</p>
+        {activeTab === "settings" && (userObj?.role === "admin" || userObj?.role === "owner" ? <SettingsPanel gymName={userObj?.gymId?.name || "Your Gym"} /> : <div className="panel flex items-center justify-center h-full flex-col text-center">
+              <h2 className="text-[24px] mb-2.5">Coming Soon</h2>
+              <p className="text-[color:var(--text-secondary)]">Your profile settings will be available here shortly.</p>
             </div>)}
       </main>
 

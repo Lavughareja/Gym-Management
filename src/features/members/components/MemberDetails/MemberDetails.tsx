@@ -1,12 +1,12 @@
 import React, { useState, useEffect } from 'react';
 import {
   X, User, Activity, CreditCard, Calendar, Dumbbell, Salad,
-  Camera, StickyNote, QrCode, Loader2, CheckCircle2, Clock,
+  Camera, StickyNote, QrCode, Loader2, Clock,
   Mail, AlertCircle, Droplets, Phone, TrendingUp,
   Image as ImageIcon, FileText, Zap, ChevronLeft, ChevronRight
 } from 'lucide-react';
-import { getMemberDetailsApi } from '../../../services/apis/memberApis';
-import { getMemberMonthAttendanceApi } from '../../../services/apis/attendanceApis';
+import { getMemberDetailsApi } from '@/features/members/memberApi';
+import { getMemberMonthAttendanceApi } from '@/features/attendance/attendanceApi';
 
 interface Props {
   member: any;
@@ -78,89 +78,48 @@ export const MemberDetails: React.FC<Props> = ({ member: initialMember, onClose 
   };
 
   return (
-    <div
-      style={{
-        position: 'fixed', inset: 0, zIndex: 9999,
-        display: 'flex', justifyContent: 'flex-end',
-        background: 'rgba(0,0,0,0.5)', backdropFilter: 'blur(4px)',
-      }}
+    <div className="fixed inset-0 z-9999 flex justify-end [background:rgba(0,0,0,0.5)] [backdrop-filter:blur(4px)]"
       onClick={e => { if (e.target === e.currentTarget) onClose(); }}
     >
-      <div style={{
-        width: '100%', maxWidth: '940px', height: '100%',
-        display: 'flex', flexDirection: 'column',
-        background: 'var(--bg-secondary)',
-        boxShadow: '-8px 0 40px rgba(0,0,0,0.25)',
-        animation: 'mdSlideIn 0.3s cubic-bezier(0.4,0,0.2,1)',
-        overflow: 'hidden',
-      }}>
+      <div className="w-full max-w-[940px] h-full flex flex-col [background:var(--bg-secondary)] [box-shadow:-8px_0_40px_rgba(0,0,0,0.25)] [animation:mdSlideIn_0.3s_cubic-bezier(0.4,0,0.2,1)] overflow-hidden">
 
         {/* ── HEADER ── */}
-        <div style={{
-          flexShrink: 0,
-          background: 'var(--bg-card)',
-          borderBottom: '1px solid var(--border-color)',
-          padding: '18px 24px',
-          display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-          boxShadow: 'var(--shadow-md)',
-        }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '14px', minWidth: 0 }}>
-            <div style={{
-              width: '52px', height: '52px', flexShrink: 0, borderRadius: '14px',
-              background: 'linear-gradient(135deg, var(--primary), #6366f1)',
-              display: 'flex', alignItems: 'center', justifyContent: 'center',
-              color: '#fff', fontWeight: 800, fontSize: '18px',
-              boxShadow: '0 4px 14px var(--primary-glow)',
-            }}>{initials}</div>
+        <div className="shrink-0 [background:var(--bg-card)] [border-bottom:1px_solid_var(--border-color)] py-4.5 px-6 flex items-center justify-between [box-shadow:var(--shadow-md)]">
+          <div className="flex items-center gap-3.5 min-w-0">
+            <div className="w-[52px] h-[52px] shrink-0 rounded-[14px] [background:linear-gradient(135deg,var(--primary),#6366f1)] flex items-center justify-center text-[#fff] font-extrabold text-[18px] [box-shadow:0_4px_14px_var(--primary-glow)]">{initials}</div>
 
-            <div style={{ minWidth: 0 }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap', marginBottom: '4px' }}>
-                <h2 style={{ fontSize: '19px', fontWeight: 800, color: 'var(--text-primary)', margin: 0, lineHeight: 1.2 }}>
+            <div className="min-w-0">
+              <div className="flex items-center gap-2.5 flex-wrap mb-1">
+                <h2 className="text-[19px] font-extrabold text-[color:var(--text-primary)] m-0 leading-[1.2]">
                   {m?.fullName || m?.name || 'Unknown Member'}
                 </h2>
-                <span style={{
-                  padding: '3px 10px', borderRadius: '20px',
-                  fontSize: '10px', fontWeight: 700, letterSpacing: '0.06em', textTransform: 'uppercase',
-                  background: isActive ? 'rgba(16,185,129,0.12)' : 'rgba(239,68,68,0.12)',
-                  color: isActive ? '#10b981' : '#ef4444',
-                  border: `1px solid ${isActive ? 'rgba(16,185,129,0.25)' : 'rgba(239,68,68,0.25)'}`,
-                }}>
+                <span className="py-0.75 px-2.5 rounded-[20px] text-[10px] font-bold tracking-[0.06em] uppercase" style={{ background: isActive ? 'rgba(16,185,129,0.12)' : 'rgba(239,68,68,0.12)', color: isActive ? '#10b981' : '#ef4444', border: `1px solid ${isActive ? 'rgba(16,185,129,0.25)' : 'rgba(239,68,68,0.25)'}` }}>
                   {isActive ? 'Active' : 'Expired'}
                 </span>
               </div>
-              <div style={{
-                display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap',
-                fontSize: '12px', color: 'var(--text-muted)', fontWeight: 500,
-              }}>
+              <div className="flex items-center gap-1.5 flex-wrap text-[12px] text-[color:var(--text-muted)] font-medium">
                 <QrCode size={12} />
                 <span>{m?.biometricId || m?.memberId || `#${(m?._id || m?.id)?.substring(0, 6)}`}</span>
                 {m?.deviceUserId !== undefined && m?.deviceUserId !== null && m?.deviceUserId !== '' && (
                   <>
-                    <span style={{ opacity: 0.4 }}>|</span>
+                    <span className="opacity-40">|</span>
                     <span>Machine ID: {m.deviceUserId}</span>
                   </>
                 )}
-                <span style={{ opacity: 0.4 }}>|</span>
-                <span style={{ color: 'var(--primary)', fontWeight: 700 }}>{m?.planId?.name || m?.plan || 'No Plan'}</span>
-                <span style={{ opacity: 0.4 }}>|</span>
+                <span className="opacity-40">|</span>
+                <span className="text-[color:var(--primary)] font-bold">{m?.planId?.name || m?.plan || 'No Plan'}</span>
+                <span className="opacity-40">|</span>
                 <span>Joined {m?.createdAt ? new Date(m.createdAt).toLocaleDateString('en-GB') : '—'}</span>
-                <span style={{ opacity: 0.4 }}>|</span>
-                <span>Expires: <span style={{ color: isActive ? '#10b981' : '#ef4444', fontWeight: 700 }}>
+                <span className="opacity-40">|</span>
+                <span>Expires: <span className="font-bold" style={{ color: isActive ? '#10b981' : '#ef4444' }}>
                   {m?.planEndDate ? new Date(m.planEndDate).toLocaleDateString('en-GB') : 'N/A'}
                 </span></span>
               </div>
             </div>
           </div>
 
-          <button
+          <button className="shrink-0 w-[36px] h-[36px] [border:1px_solid_var(--border-color)] rounded-[10px] [background:transparent] text-[color:var(--text-muted)] cursor-pointer flex items-center justify-center [transition:all_0.15s_ease]"
             onClick={onClose}
-            style={{
-              flexShrink: 0, width: '36px', height: '36px',
-              border: '1px solid var(--border-color)', borderRadius: '10px',
-              background: 'transparent', color: 'var(--text-muted)', cursor: 'pointer',
-              display: 'flex', alignItems: 'center', justifyContent: 'center',
-              transition: 'all 0.15s ease',
-            }}
             onMouseEnter={e => {
               const b = e.currentTarget as HTMLButtonElement;
               b.style.background = 'rgba(239,68,68,0.1)';
@@ -179,34 +138,18 @@ export const MemberDetails: React.FC<Props> = ({ member: initialMember, onClose 
         </div>
 
         {/* ── BODY ── */}
-        <div style={{ flex: 1, display: 'flex', overflow: 'hidden', minHeight: 0 }}>
+        <div className="flex-1 flex overflow-hidden min-h-0">
 
           {/* Sidebar */}
-          <div style={{
-            width: '196px', flexShrink: 0,
-            background: 'var(--bg-card)',
-            borderRight: '1px solid var(--border-color)',
-            overflowY: 'auto', overflowX: 'hidden',
-            padding: '10px 8px',
-            display: 'flex', flexDirection: 'column', gap: '2px',
-          }}>
+          <div className="w-[196px] shrink-0 [background:var(--bg-card)] [border-right:1px_solid_var(--border-color)] overflow-y-auto overflow-x-hidden py-2.5 px-2 flex flex-col gap-0.5">
             {tabs.map(tab => {
               const Icon = tab.Icon;
               const active = activeTab === tab.id;
               return (
-                <button
+                <button className="w-full flex items-center gap-2.5 py-2.5 px-3 rounded-[10px] [border:none] cursor-pointer text-left text-[13px] [transition:all_0.15s_ease] whitespace-nowrap shrink-0"
                   key={tab.id}
                   onClick={() => setActiveTab(tab.id)}
-                  style={{
-                    width: '100%', display: 'flex', alignItems: 'center', gap: '10px',
-                    padding: '10px 12px', borderRadius: '10px',
-                    border: 'none', cursor: 'pointer', textAlign: 'left',
-                    fontSize: '13px', fontWeight: active ? 700 : 500,
-                    background: active ? 'var(--primary-light)' : 'transparent',
-                    color: active ? 'var(--primary)' : 'var(--text-secondary)',
-                    transition: 'all 0.15s ease',
-                    whiteSpace: 'nowrap', flexShrink: 0,
-                  }}
+                  style={{ fontWeight: active ? 700 : 500, background: active ? 'var(--primary-light)' : 'transparent', color: active ? 'var(--primary)' : 'var(--text-secondary)' }}
                   onMouseEnter={e => {
                     if (!active) {
                       const b = e.currentTarget as HTMLButtonElement;
@@ -232,24 +175,18 @@ export const MemberDetails: React.FC<Props> = ({ member: initialMember, onClose 
           </div>
 
           {/* Content */}
-          <div style={{
-            flex: 1, overflowY: 'auto', overflowX: 'hidden',
-            padding: '24px', background: 'var(--bg-secondary)', minWidth: 0,
-          }}>
+          <div className="flex-1 overflow-y-auto overflow-x-hidden p-6 [background:var(--bg-secondary)] min-w-0">
             {loading ? (
-              <div style={{
-                display: 'flex', flexDirection: 'column', alignItems: 'center',
-                justifyContent: 'center', height: '100%', gap: '12px',
-              }}>
+              <div className="flex flex-col items-center justify-center h-full gap-3">
                 <Loader2 size={36} style={{ color: 'var(--primary)', animation: 'mdSpin 1s linear infinite' }} />
-                <p style={{ fontWeight: 600, fontSize: '14px', color: 'var(--text-muted)' }}>Loading member data...</p>
+                <p className="font-semibold text-[14px] text-[color:var(--text-muted)]">Loading member data...</p>
               </div>
             ) : (
-              <div style={{ maxWidth: '660px', margin: '0 auto', display: 'flex', flexDirection: 'column', gap: '20px' }}>
+              <div className="max-w-[660px] my-0 mx-auto flex flex-col gap-5">
 
                 {/* OVERVIEW */}
                 {activeTab === 'overview' && (<>
-                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '14px' }}>
+                  <div className="grid [grid-template-columns:1fr_1fr] gap-3.5">
                     <StatCard label="Remaining Days" value={String(remainingDays)} accent={remainingDays > 0 ? 'var(--primary)' : '#ef4444'}
                       sub={`Expires: ${m?.planEndDate ? new Date(m.planEndDate).toLocaleDateString('en-GB') : 'N/A'}`} Icon={Clock} />
                     <StatCard label="Last Visit"
@@ -260,11 +197,11 @@ export const MemberDetails: React.FC<Props> = ({ member: initialMember, onClose 
                     <StatCard label="Mobile No" value={m?.mobileNo || '—'} sub="Primary contact" accent="#6366f1" Icon={Phone} />
                   </div>
                   <div style={cardStyle}>
-                    <div style={{ padding: '13px 20px', borderBottom: '1px solid var(--border-color)', background: 'var(--bg-secondary)', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                    <div className="py-3.25 px-5 [border-bottom:1px_solid_var(--border-color)] [background:var(--bg-secondary)] flex items-center gap-2">
                       <User size={15} style={{ color: 'var(--primary)' }} />
-                      <h3 style={{ fontSize: '13px', fontWeight: 700, color: 'var(--text-primary)', margin: 0 }}>Personal Information</h3>
+                      <h3 className="text-[13px] font-bold text-[color:var(--text-primary)] m-0">Personal Information</h3>
                     </div>
-                    <div style={{ padding: '18px 20px', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '18px 24px' }}>
+                    <div className="py-4.5 px-5 grid [grid-template-columns:1fr_1fr] gap-y-4.5 gap-x-6">
                       <InfoRow Icon={Mail} label="Email Address" value={m?.email || '—'} />
                       <InfoRow Icon={Droplets} label="Blood Group" value={m?.bloodGroup || '—'} iconColor="#ef4444" />
                       <InfoRow Icon={AlertCircle} label="Emergency Contact" value={m?.emergencyNumber || '—'} iconColor="#f59e0b" />
@@ -283,22 +220,22 @@ export const MemberDetails: React.FC<Props> = ({ member: initialMember, onClose 
                   <PageTitle Icon={CreditCard} title="Payment History" />
                   <div style={cardStyle}>
                     {invoices.length > 0 ? (
-                      <div style={{ overflowX: 'auto' }}>
-                        <table style={{ width: '100%', borderCollapse: 'collapse', minWidth: '540px' }}>
+                      <div className="overflow-x-auto">
+                        <table className="w-full [border-collapse:collapse] min-w-[540px]">
                           <thead>
-                            <tr style={{ background: 'var(--bg-secondary)', borderBottom: '1px solid var(--border-color)' }}>
+                            <tr className="[background:var(--bg-secondary)] [border-bottom:1px_solid_var(--border-color)]">
                               <Th>Invoice</Th><Th>Plan</Th><Th>Date</Th><Th>Valid Till</Th><Th>Amount</Th><Th right>Status</Th>
                             </tr>
                           </thead>
                           <tbody>
                             {invoices.map((inv: any, i: number) => (
-                              <tr key={i} style={{ borderBottom: '1px solid var(--border-color)' }}>
-                                <Td><span style={{ color: 'var(--primary)', fontWeight: 700 }}>{inv.invoiceNumber}</span></Td>
+                              <tr className="[border-bottom:1px_solid_var(--border-color)]" key={i}>
+                                <Td><span className="text-[color:var(--primary)] font-bold">{inv.invoiceNumber}</span></Td>
                                 <Td>{inv.planName || 'Custom Plan'}</Td>
                                 <Td muted>{new Date(inv.createdAt).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' })}</Td>
                                 <Td>{inv.endDate ? new Date(inv.endDate).toLocaleDateString('en-GB') : 'N/A'}</Td>
-                                <Td><span style={{ fontWeight: 800 }}>Rs.{inv.amount}</span></Td>
-                                <td style={{ padding: '11px 16px', textAlign: 'right' }}>
+                                <Td><span className="font-extrabold">Rs.{inv.amount}</span></Td>
+                                <td className="py-2.75 px-4 text-right">
                                   <Badge color={inv.status?.toLowerCase() === 'paid' ? '#10b981' : '#f59e0b'}>{inv.status}</Badge>
                                 </td>
                               </tr>
@@ -316,27 +253,27 @@ export const MemberDetails: React.FC<Props> = ({ member: initialMember, onClose 
                   {memberData?.workouts && memberData.workouts.length > 0 ? (
                     memberData.workouts.map((plan: any, i: number) => (
                       <div key={i} style={cardStyle}>
-                        <div style={{ padding: '13px 20px', borderBottom: '1px solid var(--border-color)', background: 'var(--bg-secondary)', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                        <div className="py-3.25 px-5 [border-bottom:1px_solid_var(--border-color)] [background:var(--bg-secondary)] flex items-center gap-2">
                           <Dumbbell size={15} style={{ color: 'var(--primary)' }} />
-                          <h3 style={{ fontSize: '13px', fontWeight: 700, color: 'var(--text-primary)', margin: 0 }}>{plan.date || 'Assigned Plan'}</h3>
+                          <h3 className="text-[13px] font-bold text-[color:var(--text-primary)] m-0">{plan.date || 'Assigned Plan'}</h3>
                         </div>
-                        <div style={{ padding: '16px 20px' }}>
+                        <div className="py-4 px-5">
                           {plan.exercises && plan.exercises.length > 0 ? (
-                            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
+                            <div className="grid [grid-template-columns:1fr_1fr] gap-2.5">
                               {plan.exercises.map((ex: any, j: number) => (
-                                <div key={j} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '12px 14px', borderRadius: '10px', background: 'var(--bg-secondary)', border: '1px solid var(--border-color)' }}>
+                                <div className="flex items-center justify-between py-3 px-3.5 rounded-[10px] [background:var(--bg-secondary)] [border:1px_solid_var(--border-color)]" key={j}>
                                   <div>
-                                    <p style={{ fontWeight: 700, fontSize: '13px', color: 'var(--text-primary)', margin: 0 }}>{ex.name}</p>
-                                    {ex.notes && <p style={{ fontSize: '11px', color: 'var(--text-muted)', marginTop: '2px', margin: 0 }}>{ex.notes}</p>}
+                                    <p className="font-bold text-[13px] text-[color:var(--text-primary)] m-0">{ex.name}</p>
+                                    {ex.notes && <p className="text-[11px] text-[color:var(--text-muted)] m-0">{ex.notes}</p>}
                                   </div>
-                                  <div style={{ textAlign: 'right', flexShrink: 0 }}>
-                                    <span style={{ background: 'var(--primary-light)', color: 'var(--primary)', fontSize: '11px', fontWeight: 700, padding: '3px 8px', borderRadius: '6px' }}>{ex.sets}s x {ex.reps}r</span>
-                                    {ex.weight && <p style={{ fontSize: '10px', color: 'var(--text-muted)', marginTop: '4px', margin: 0 }}>{ex.weight}</p>}
+                                  <div className="text-right shrink-0">
+                                    <span className="[background:var(--primary-light)] text-[color:var(--primary)] text-[11px] font-bold py-0.75 px-2 rounded-md">{ex.sets}s x {ex.reps}r</span>
+                                    {ex.weight && <p className="text-[10px] text-[color:var(--text-muted)] m-0">{ex.weight}</p>}
                                   </div>
                                 </div>
                               ))}
                             </div>
-                          ) : <p style={{ fontSize: '13px', color: 'var(--text-muted)', fontStyle: 'italic' }}>No exercises logged.</p>}
+                          ) : <p className="text-[13px] text-[color:var(--text-muted)] italic">No exercises logged.</p>}
                         </div>
                       </div>
                     ))
@@ -349,24 +286,24 @@ export const MemberDetails: React.FC<Props> = ({ member: initialMember, onClose 
                   {memberData?.diets && memberData.diets.length > 0 ? (
                     memberData.diets.map((plan: any, i: number) => (
                       <div key={i} style={cardStyle}>
-                        <div style={{ padding: '13px 20px', borderBottom: '1px solid var(--border-color)', background: 'var(--bg-secondary)', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                        <div className="py-3.25 px-5 [border-bottom:1px_solid_var(--border-color)] [background:var(--bg-secondary)] flex items-center justify-between">
+                          <div className="flex items-center gap-2">
                             <Salad size={15} style={{ color: '#10b981' }} />
-                            <h3 style={{ fontSize: '13px', fontWeight: 700, color: 'var(--text-primary)', margin: 0 }}>{plan.date || 'Assigned Diet'}</h3>
+                            <h3 className="text-[13px] font-bold text-[color:var(--text-primary)] m-0">{plan.date || 'Assigned Diet'}</h3>
                           </div>
-                          {plan.waterIntake && <span style={{ background: 'rgba(59,130,246,0.1)', color: '#3b82f6', padding: '3px 10px', borderRadius: '20px', fontSize: '11px', fontWeight: 700 }}>Water: {plan.waterIntake}L</span>}
+                          {plan.waterIntake && <span className="[background:rgba(59,130,246,0.1)] text-[#3b82f6] py-0.75 px-2.5 rounded-[20px] text-[11px] font-bold">Water: {plan.waterIntake}L</span>}
                         </div>
-                        <div style={{ padding: '16px 20px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                        <div className="py-4 px-5 flex flex-col gap-2">
                           {plan.meals && plan.meals.length > 0 ? plan.meals.map((meal: any, j: number) => (
-                            <div key={j} style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', padding: '12px 14px', borderRadius: '10px', background: 'var(--bg-secondary)', border: '1px solid var(--border-color)' }}>
+                            <div className="flex items-start justify-between py-3 px-3.5 rounded-[10px] [background:var(--bg-secondary)] [border:1px_solid_var(--border-color)]" key={j}>
                               <div>
-                                <span style={{ fontSize: '10px', fontWeight: 700, letterSpacing: '0.06em', textTransform: 'uppercase', color: '#10b981', display: 'block', marginBottom: '3px' }}>{meal.mealType}</span>
-                                <p style={{ fontWeight: 700, fontSize: '13px', color: 'var(--text-primary)', margin: 0 }}>{meal.foodItems}</p>
-                                {meal.notes && <p style={{ fontSize: '11px', color: 'var(--text-muted)', margin: 0, marginTop: '2px' }}>{meal.notes}</p>}
+                                <span className="text-[10px] font-bold tracking-[0.06em] uppercase text-[#10b981] block mb-0.75">{meal.mealType}</span>
+                                <p className="font-bold text-[13px] text-[color:var(--text-primary)] m-0">{meal.foodItems}</p>
+                                {meal.notes && <p className="text-[11px] text-[color:var(--text-muted)] m-0 mt-0.5">{meal.notes}</p>}
                               </div>
-                              {meal.calories && <span style={{ fontSize: '11px', fontWeight: 700, whiteSpace: 'nowrap', background: 'var(--bg-card)', border: '1px solid var(--border-color)', padding: '3px 10px', borderRadius: '6px', color: 'var(--text-secondary)' }}>{meal.calories} kcal</span>}
+                              {meal.calories && <span className="text-[11px] font-bold whitespace-nowrap [background:var(--bg-card)] [border:1px_solid_var(--border-color)] py-0.75 px-2.5 rounded-md text-[color:var(--text-secondary)]">{meal.calories} kcal</span>}
                             </div>
-                          )) : <p style={{ fontSize: '13px', color: 'var(--text-muted)', fontStyle: 'italic' }}>No meals logged.</p>}
+                          )) : <p className="text-[13px] text-[color:var(--text-muted)] italic">No meals logged.</p>}
                         </div>
                       </div>
                     ))
@@ -379,15 +316,15 @@ export const MemberDetails: React.FC<Props> = ({ member: initialMember, onClose 
                   {memberData?.measurements && memberData.measurements.length > 0 ? (
                     memberData.measurements.map((meas: any, i: number) => (
                       <div key={i} style={cardStyle}>
-                        <div style={{ padding: '13px 20px', borderBottom: '1px solid var(--border-color)', background: 'var(--bg-secondary)', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                        <div className="py-3.25 px-5 [border-bottom:1px_solid_var(--border-color)] [background:var(--bg-secondary)] flex items-center justify-between">
+                          <div className="flex items-center gap-2">
                             <TrendingUp size={15} style={{ color: 'var(--primary)' }} />
-                            <h3 style={{ fontSize: '13px', fontWeight: 700, color: 'var(--text-primary)', margin: 0 }}>Date: {meas.date || new Date(meas.createdAt).toLocaleDateString('en-GB')}</h3>
+                            <h3 className="text-[13px] font-bold text-[color:var(--text-primary)] m-0">Date: {meas.date || new Date(meas.createdAt).toLocaleDateString('en-GB')}</h3>
                           </div>
-                          {meas.bmi && <span style={{ padding: '3px 10px', borderRadius: '20px', fontSize: '11px', fontWeight: 700, background: meas.bmi > 25 ? 'rgba(239,68,68,0.12)' : 'rgba(16,185,129,0.12)', color: meas.bmi > 25 ? '#ef4444' : '#10b981' }}>BMI: {meas.bmi}</span>}
+                          {meas.bmi && <span className="py-0.75 px-2.5 rounded-[20px] text-[11px] font-bold" style={{ background: meas.bmi > 25 ? 'rgba(239,68,68,0.12)' : 'rgba(16,185,129,0.12)', color: meas.bmi > 25 ? '#ef4444' : '#10b981' }}>BMI: {meas.bmi}</span>}
                         </div>
-                        <div style={{ padding: '16px 20px' }}>
-                          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '10px' }}>
+                        <div className="py-4 px-5">
+                          <div className="grid [grid-template-columns:repeat(4,1fr)] gap-2.5">
                             {[
                               { label: 'Weight', value: meas.weight, unit: 'kg' },
                               { label: 'Height', value: meas.height, unit: 'cm' },
@@ -398,15 +335,15 @@ export const MemberDetails: React.FC<Props> = ({ member: initialMember, onClose 
                               { label: 'Arms', value: meas.arms, unit: 'cm' },
                               { label: 'Thighs', value: meas.thighs, unit: 'cm' },
                             ].filter(s => s.value).map((stat, idx) => (
-                              <div key={idx} style={{ textAlign: 'center', padding: '14px 8px', borderRadius: '10px', background: 'var(--bg-secondary)', border: '1px solid var(--border-color)' }}>
-                                <p style={{ fontSize: '10px', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '6px' }}>{stat.label}</p>
-                                <p style={{ fontSize: '20px', fontWeight: 800, color: 'var(--text-primary)', lineHeight: 1, margin: 0 }}>
-                                  {stat.value}<span style={{ fontSize: '10px', fontWeight: 500, color: 'var(--text-muted)', marginLeft: '2px' }}>{stat.unit}</span>
+                              <div className="text-center py-3.5 px-2 rounded-[10px] [background:var(--bg-secondary)] [border:1px_solid_var(--border-color)]" key={idx}>
+                                <p className="text-[10px] font-bold text-[color:var(--text-muted)] uppercase tracking-[0.05em] mb-1.5">{stat.label}</p>
+                                <p className="text-[20px] font-extrabold text-[color:var(--text-primary)] leading-[1] m-0">
+                                  {stat.value}<span className="text-[10px] font-medium text-[color:var(--text-muted)] ml-0.5">{stat.unit}</span>
                                 </p>
                               </div>
                             ))}
                           </div>
-                          {meas.notes && <div style={{ marginTop: '12px', padding: '12px 14px', borderRadius: '10px', background: 'var(--bg-secondary)', border: '1px solid var(--border-color)', fontSize: '13px', color: 'var(--text-primary)' }}><strong>Notes:</strong> {meas.notes}</div>}
+                          {meas.notes && <div className="mt-3 py-3 px-3.5 rounded-[10px] [background:var(--bg-secondary)] [border:1px_solid_var(--border-color)] text-[13px] text-[color:var(--text-primary)]"><strong>Notes:</strong> {meas.notes}</div>}
                         </div>
                       </div>
                     ))
@@ -443,13 +380,13 @@ export const MemberDetails: React.FC<Props> = ({ member: initialMember, onClose 
 
 function StatCard({ label, value, sub, accent, Icon }: { label: string; value: string; sub: string; accent: string; Icon: any }) {
   return (
-    <div style={{ background: 'var(--bg-card)', borderRadius: '14px', border: '1px solid var(--border-color)', padding: '18px 20px', boxShadow: 'var(--shadow-sm)', position: 'relative', overflow: 'hidden' }}>
-      <div style={{ position: 'absolute', top: '14px', right: '14px', width: '32px', height: '32px', borderRadius: '8px', background: `${accent}1a`, display: 'flex', alignItems: 'center', justifyContent: 'center', color: accent }}>
+    <div className="[background:var(--bg-card)] rounded-[14px] [border:1px_solid_var(--border-color)] py-4.5 px-5 [box-shadow:var(--shadow-sm)] relative overflow-hidden">
+      <div className="absolute top-3.5 right-3.5 w-[32px] h-[32px] rounded-lg flex items-center justify-center" style={{ background: `${accent}1a`, color: accent }}>
         <Icon size={16} />
       </div>
-      <p style={{ fontSize: '10px', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '8px' }}>{label}</p>
-      <p style={{ fontSize: '26px', fontWeight: 800, color: accent, lineHeight: 1, marginBottom: '6px' }}>{value}</p>
-      <p style={{ fontSize: '12px', color: 'var(--text-muted)', fontWeight: 500 }}>{sub}</p>
+      <p className="text-[10px] font-bold text-[color:var(--text-muted)] uppercase tracking-[0.06em] mb-2">{label}</p>
+      <p className="text-[26px] font-extrabold leading-[1] mb-1.5" style={{ color: accent }}>{value}</p>
+      <p className="text-[12px] text-[color:var(--text-muted)] font-medium">{sub}</p>
     </div>
   );
 }
@@ -457,8 +394,8 @@ function StatCard({ label, value, sub, accent, Icon }: { label: string; value: s
 function InfoRow({ Icon, label, value, iconColor }: { Icon: any; label: string; value: string; iconColor?: string }) {
   return (
     <div>
-      <p style={{ fontSize: '10px', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '6px' }}>{label}</p>
-      <p style={{ fontSize: '13px', fontWeight: 600, color: 'var(--text-primary)', display: 'flex', alignItems: 'center', gap: '6px', margin: 0 }}>
+      <p className="text-[10px] font-bold text-[color:var(--text-muted)] uppercase tracking-[0.06em] mb-1.5">{label}</p>
+      <p className="text-[13px] font-semibold text-[color:var(--text-primary)] flex items-center gap-1.5 m-0">
         <Icon size={13} style={{ color: iconColor || 'var(--text-muted)', flexShrink: 0 }} /> {value}
       </p>
     </div>
@@ -467,21 +404,21 @@ function InfoRow({ Icon, label, value, iconColor }: { Icon: any; label: string; 
 
 function PageTitle({ Icon, title }: { Icon: any; title: string }) {
   return (
-    <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: 'var(--text-primary)' }}>
+    <div className="flex items-center gap-2 text-[color:var(--text-primary)]">
       <Icon size={17} style={{ color: 'var(--primary)', flexShrink: 0 }} />
-      <h2 style={{ fontSize: '17px', fontWeight: 800, margin: 0 }}>{title}</h2>
+      <h2 className="text-[17px] font-extrabold m-0">{title}</h2>
     </div>
   );
 }
 
 function EmptyState({ Icon, title, sub }: { Icon: any; title: string; sub: string }) {
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '48px 24px', textAlign: 'center', gap: '12px' }}>
-      <div style={{ width: '60px', height: '60px', borderRadius: '50%', background: 'var(--bg-secondary)', border: '1px solid var(--border-color)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--text-muted)' }}>
+    <div className="flex flex-col items-center justify-center py-12 px-6 text-center gap-3">
+      <div className="w-[60px] h-[60px] rounded-[50%] [background:var(--bg-secondary)] [border:1px_solid_var(--border-color)] flex items-center justify-center text-[color:var(--text-muted)]">
         <Icon size={28} />
       </div>
-      <p style={{ fontWeight: 700, fontSize: '15px', color: 'var(--text-primary)', margin: 0 }}>{title}</p>
-      <p style={{ fontSize: '13px', color: 'var(--text-muted)', margin: 0, maxWidth: '260px' }}>{sub}</p>
+      <p className="font-bold text-[15px] text-[color:var(--text-primary)] m-0">{title}</p>
+      <p className="text-[13px] text-[color:var(--text-muted)] m-0 max-w-[260px]">{sub}</p>
     </div>
   );
 }
@@ -496,7 +433,7 @@ function Badge({ color, children }: { color: string; children: React.ReactNode }
 
 function Th({ children, right }: { children: React.ReactNode; right?: boolean }) {
   return (
-    <th style={{ padding: '10px 16px', textAlign: right ? 'right' : 'left', fontSize: '10px', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
+    <th className="py-2.5 px-4 text-[10px] font-bold text-[color:var(--text-muted)] uppercase tracking-[0.06em]" style={{ textAlign: right ? 'right' : 'left' }}>
       {children}
     </th>
   );
@@ -504,7 +441,7 @@ function Th({ children, right }: { children: React.ReactNode; right?: boolean })
 
 function Td({ children, muted }: { children: React.ReactNode; muted?: boolean }) {
   return (
-    <td style={{ padding: '11px 16px', fontSize: '13px', fontWeight: muted ? 500 : 600, color: muted ? 'var(--text-muted)' : 'var(--text-primary)' }}>
+    <td className="py-2.75 px-4 text-[13px]" style={{ fontWeight: muted ? 500 : 600, color: muted ? 'var(--text-muted)' : 'var(--text-primary)' }}>
       {children}
     </td>
   );
@@ -590,33 +527,31 @@ function AttendanceCalendar({ recentAttendance, memberId }: { recentAttendance: 
   return (
     <div>
       {/* Header */}
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 16 }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+      <div className="flex items-center justify-between mb-4">
+        <div className="flex items-center gap-2">
           <Calendar size={17} style={{ color: 'var(--primary)', flexShrink: 0 }} />
-          <h2 style={{ fontSize: '17px', fontWeight: 800, margin: 0, color: 'var(--text-primary)' }}>Attendance</h2>
+          <h2 className="text-[17px] font-extrabold m-0 text-[color:var(--text-primary)]">Attendance</h2>
         </div>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-          <button
+        <div className="flex items-center gap-2">
+          <button className="[background:var(--bg-card)] [border:1px_solid_var(--border-color)] rounded-lg py-1.25 px-2.5 cursor-pointer flex items-center text-[color:var(--text-primary)]"
             onClick={prevMonth}
-            style={{ background: 'var(--bg-card)', border: '1px solid var(--border-color)', borderRadius: 8, padding: '5px 10px', cursor: 'pointer', display: 'flex', alignItems: 'center', color: 'var(--text-primary)' }}
           >
             <ChevronLeft size={16} />
           </button>
-          <span style={{ fontSize: 14, fontWeight: 700, color: 'var(--text-primary)', minWidth: 130, textAlign: 'center' }}>
+          <span className="text-[14px] font-bold text-[color:var(--text-primary)] min-w-[130px] text-center">
             {monthName} {viewYear}
           </span>
-          <button
+          <button className="[background:var(--bg-card)] [border:1px_solid_var(--border-color)] rounded-lg py-1.25 px-2.5 flex items-center"
             onClick={nextMonth}
             disabled={isCurrentOrFuture}
-            style={{ background: 'var(--bg-card)', border: '1px solid var(--border-color)', borderRadius: 8, padding: '5px 10px', cursor: isCurrentOrFuture ? 'not-allowed' : 'pointer', display: 'flex', alignItems: 'center', color: isCurrentOrFuture ? 'var(--text-muted)' : 'var(--text-primary)', opacity: isCurrentOrFuture ? 0.4 : 1 }}
+            style={{ cursor: isCurrentOrFuture ? 'not-allowed' : 'pointer', color: isCurrentOrFuture ? 'var(--text-muted)' : 'var(--text-primary)', opacity: isCurrentOrFuture ? 0.4 : 1 }}
           >
             <ChevronRight size={16} />
           </button>
-          <button
+          <button className="[background:var(--bg-card)] [border:1px_solid_var(--border-color)] rounded-lg py-1.25 px-2.5 cursor-pointer text-[12px] font-semibold text-[color:var(--text-primary)]"
             onClick={() => setRefreshTick(t => t + 1)}
             disabled={fetchingMonth}
             title="Refresh attendance"
-            style={{ background: 'var(--bg-card)', border: '1px solid var(--border-color)', borderRadius: 8, padding: '5px 10px', cursor: 'pointer', fontSize: 12, fontWeight: 600, color: 'var(--text-primary)' }}
           >
             Refresh
           </button>
@@ -624,31 +559,31 @@ function AttendanceCalendar({ recentAttendance, memberId }: { recentAttendance: 
       </div>
 
       {/* Stats row */}
-      <div style={{ display: 'flex', gap: 10, marginBottom: 16 }}>
-        <div style={{ flex: 1, padding: '10px 14px', borderRadius: 10, background: 'rgba(16,185,129,0.08)', border: '1px solid rgba(16,185,129,0.2)', textAlign: 'center' }}>
-          <p style={{ fontSize: 22, fontWeight: 800, color: '#10b981', margin: 0 }}>{presentCount}</p>
-          <p style={{ fontSize: 11, fontWeight: 700, color: '#10b981', textTransform: 'uppercase', letterSpacing: '0.06em', margin: 0 }}>Present</p>
+      <div className="flex gap-2.5 mb-4">
+        <div className="flex-1 py-2.5 px-3.5 rounded-[10px] [background:rgba(16,185,129,0.08)] [border:1px_solid_rgba(16,185,129,0.2)] text-center">
+          <p className="text-[22px] font-extrabold text-[#10b981] m-0">{presentCount}</p>
+          <p className="text-[11px] font-bold text-[#10b981] uppercase tracking-[0.06em] m-0">Present</p>
         </div>
-        <div style={{ flex: 1, padding: '10px 14px', borderRadius: 10, background: 'rgba(239,68,68,0.08)', border: '1px solid rgba(239,68,68,0.2)', textAlign: 'center' }}>
-          <p style={{ fontSize: 22, fontWeight: 800, color: '#ef4444', margin: 0 }}>{absentCount}</p>
-          <p style={{ fontSize: 11, fontWeight: 700, color: '#ef4444', textTransform: 'uppercase', letterSpacing: '0.06em', margin: 0 }}>Absent</p>
+        <div className="flex-1 py-2.5 px-3.5 rounded-[10px] [background:rgba(239,68,68,0.08)] [border:1px_solid_rgba(239,68,68,0.2)] text-center">
+          <p className="text-[22px] font-extrabold text-[#ef4444] m-0">{absentCount}</p>
+          <p className="text-[11px] font-bold text-[#ef4444] uppercase tracking-[0.06em] m-0">Absent</p>
         </div>
-        <div style={{ flex: 1, padding: '10px 14px', borderRadius: 10, background: 'rgba(100,116,139,0.08)', border: '1px solid rgba(100,116,139,0.2)', textAlign: 'center' }}>
-          <p style={{ fontSize: 22, fontWeight: 800, color: 'var(--text-secondary)', margin: 0 }}>{daysInMonth}</p>
-          <p style={{ fontSize: 11, fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.06em', margin: 0 }}>Total Days</p>
+        <div className="flex-1 py-2.5 px-3.5 rounded-[10px] [background:rgba(100,116,139,0.08)] [border:1px_solid_rgba(100,116,139,0.2)] text-center">
+          <p className="text-[22px] font-extrabold text-[color:var(--text-secondary)] m-0">{daysInMonth}</p>
+          <p className="text-[11px] font-bold text-[color:var(--text-muted)] uppercase tracking-[0.06em] m-0">Total Days</p>
         </div>
       </div>
 
       {/* Loading overlay */}
       {fetchingMonth && (
-        <div style={{ display: 'flex', justifyContent: 'center', padding: '20px 0', color: 'var(--text-muted)', gap: 8, fontSize: 13 }}>
+        <div className="flex justify-center py-5 px-0 text-[color:var(--text-muted)] gap-2 text-[13px]">
           <Loader2 size={16} style={{ animation: 'mdSpin 1s linear infinite' }} /> Loading attendance...
         </div>
       )}
 
       {/* Day grid */}
       {!fetchingMonth && (
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7, 1fr)', gap: 6 }}>
+        <div className="grid [grid-template-columns:repeat(7,1fr)] gap-1.5">
           {Array.from({ length: daysInMonth }, (_, i) => {
             const day = i + 1;
             const dateKey = `${viewYear}-${String(viewMonth + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
@@ -677,14 +612,14 @@ function AttendanceCalendar({ recentAttendance, memberId }: { recentAttendance: 
                 key={day}
                 style={{ background: bg, border, borderRadius: 10, padding: '8px 4px', textAlign: 'center' }}
               >
-                <div style={{ fontSize: 9, fontWeight: 600, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.04em', marginBottom: 2 }}>
+                <div className="text-[9px] font-semibold text-[color:var(--text-muted)] uppercase tracking-[0.04em] mb-0.5">
                   {dayName}
                 </div>
-                <div style={{ fontSize: 15, fontWeight: 800, color: isToday ? 'var(--primary)' : textColor, lineHeight: 1 }}>
+                <div className="text-[15px] font-extrabold leading-[1]" style={{ color: isToday ? 'var(--primary)' : textColor }}>
                   {day}
                 </div>
                 {!isFuture && (
-                  <div style={{ fontSize: 8, fontWeight: 700, marginTop: 3, textTransform: 'uppercase', letterSpacing: '0.04em', color: textColor }}>
+                  <div className="text-[8px] font-bold mt-0.75 uppercase tracking-[0.04em]" style={{ color: textColor }}>
                     {isPresent ? 'Present' : 'Absent'}
                   </div>
                 )}
@@ -695,15 +630,15 @@ function AttendanceCalendar({ recentAttendance, memberId }: { recentAttendance: 
       )}
 
       {/* Legend */}
-      <div style={{ display: 'flex', gap: 16, marginTop: 14, flexWrap: 'wrap' }}>
-        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5, fontSize: 12, color: 'var(--text-secondary)' }}>
-          <span style={{ width: 12, height: 12, borderRadius: 3, background: 'rgba(16,185,129,0.2)', border: '1.5px solid rgba(16,185,129,0.4)', display: 'inline-block' }} /> Present
+      <div className="flex gap-4 mt-3.5 flex-wrap">
+        <span className="inline-flex items-center gap-1.25 text-[12px] text-[color:var(--text-secondary)]">
+          <span className="w-[12px] h-[12px] rounded-[3px] [background:rgba(16,185,129,0.2)] [border:1.5px_solid_rgba(16,185,129,0.4)] inline-block" /> Present
         </span>
-        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5, fontSize: 12, color: 'var(--text-secondary)' }}>
-          <span style={{ width: 12, height: 12, borderRadius: 3, background: 'rgba(239,68,68,0.1)', border: '1px solid rgba(239,68,68,0.3)', display: 'inline-block' }} /> Absent
+        <span className="inline-flex items-center gap-1.25 text-[12px] text-[color:var(--text-secondary)]">
+          <span className="w-[12px] h-[12px] rounded-[3px] [background:rgba(239,68,68,0.1)] [border:1px_solid_rgba(239,68,68,0.3)] inline-block" /> Absent
         </span>
-        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5, fontSize: 12, color: 'var(--text-secondary)' }}>
-          <span style={{ width: 12, height: 12, borderRadius: 3, background: 'var(--bg-secondary)', border: '1px solid var(--border-color)', display: 'inline-block' }} /> Future
+        <span className="inline-flex items-center gap-1.25 text-[12px] text-[color:var(--text-secondary)]">
+          <span className="w-[12px] h-[12px] rounded-[3px] [background:var(--bg-secondary)] [border:1px_solid_var(--border-color)] inline-block" /> Future
         </span>
       </div>
     </div>

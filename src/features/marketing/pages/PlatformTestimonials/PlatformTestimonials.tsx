@@ -1,7 +1,7 @@
 ﻿import React, { useEffect } from 'react';
-import { Navbar, Footer } from './Home';
+import { Navbar, Footer } from '@/features/marketing/pages/Home/Home';
 import { Star, Play, Quote, TrendingUp, Users, ShieldCheck, Heart } from 'lucide-react';
-import './PlatformTestimonialsPage.css';
+import './PlatformTestimonials.css';
 
 const LOGOS = ['GoldsGym', 'AnytimeFit', 'CrossFit', 'Equinox', 'F45', 'Barry\'s', 'SnapFitness', 'Crunch'];
 
@@ -14,7 +14,7 @@ const TESTIMONIALS = [
   { id: 6, name: 'James Wilson', role: 'Director, MuscleFactory', img: 'https://i.pravatar.cc/150?img=14', rating: 5, text: 'Managing 5 branches used to be chaotic. With GymInvite, I get a consolidated view of all my businesses on one dashboard. I can finally sleep peacefully knowing everything is tracked.', type: 'Franchise' },
 ];
 
-export const PlatformTestimonials: React.FC<{ onBack: () => void }> = ({ onBack }) => {
+export const PlatformTestimonials: React.FC = () => {
 
   useEffect(() => {
     window.scrollTo(0, 0);

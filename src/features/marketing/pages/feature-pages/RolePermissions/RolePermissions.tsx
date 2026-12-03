@@ -1,10 +1,6 @@
 ﻿import React, { useEffect, useState } from 'react';
 import { ArrowRight, CheckCircle2, ChevronDown, Shield, Users, Key, Lock, Settings, UserCog, UserX, AlertTriangle, EyeOff, Search, Edit3 } from 'lucide-react';
-import { Navbar, Footer } from '../Home';
-import "./RolePermissions.css";
-export interface RolePermissionsProps {
-  onBack: () => void;
-}
+import { Navbar, Footer } from '@/features/marketing/pages/Home/Home';
 const painPoints = [{
   icon: <UserX size={22} color="#f87171" />,
   title: "Staff deleting data intentionally",
@@ -79,84 +75,80 @@ const faqs = [{
   q: "How does phone number masking work?",
   a: "Staff can click a 'WhatsApp' or 'Call' button in the app to contact the member, but the actual 10-digit number is replaced with asterisks (e.g., 98****4321) on their screen."
 }];
-export const RolePermissions: React.FC<RolePermissionsProps> = ({
-  onBack
-}) => {
+export const RolePermissions: React.FC = () => {
   const [activeTab, setActiveTab] = useState(0);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
   const tabIcons = [<Shield size={20} />, <Search size={20} />, <EyeOff size={20} />];
-  return <div className="role-permissions-inline-1">
+  return <div className="[background:#fff] min-h-screen [font-family:Inter,Segoe_UI,sans-serif]">
       <Navbar onLogin={() => {}} />
 
       {/* ══ HERO — Slate / Teal gradient ══ */}
-      <section className="role-permissions-inline-2">
-        <div className="role-permissions-inline-3" />
-        <div className="role-permissions-inline-4" />
+      <section className="[background:linear-gradient(135deg,#0f172a_0%,#115e59_55%,#0f766e_100%)] text-[#fff] pt-35 pb-25 relative overflow-hidden">
+        <div className="absolute top-[-25%] right-[-8%] w-[560px] h-[560px] rounded-[50%] [background:rgba(20,184,166,0.2)] [filter:blur(100px)] pointer-events-none" />
+        <div className="absolute bottom-[-15%] left-[8%] w-[380px] h-[380px] rounded-[50%] [background:rgba(16,185,129,0.15)] [filter:blur(80px)] pointer-events-none" />
 
-        <div className="role-permissions-inline-5">
-          <div className="role-permissions-inline-6">
+        <div className="max-w-[1200px] my-0 mx-auto py-0 px-8 relative z-1">
+          <div className="grid [grid-template-columns:1fr_1fr] gap-20 items-center">
 
             {/* Left */}
             <div>
-              <div className="role-permissions-inline-7">
-                <span className="role-permissions-inline-8" />
+              <div className="inline-flex items-center gap-2 [background:rgba(255,255,255,0.1)] [border:1px_solid_rgba(255,255,255,0.18)] py-1.5 px-4 rounded-[100px] text-[11px] font-bold uppercase tracking-[0.1em] mb-6 text-[#99f6e4]">
+                <span className="w-[7px] h-[7px] rounded-[50%] [background:#2dd4bf] inline-block" />
                 Role Permissions
               </div>
 
-              <h1 style={{
-              letterSpacing: -2
-            }} className="role-permissions-inline-9">
+              <h1 className="text-[60px] font-black leading-[1.08] mt-0 mr-0 mb-6 ml-0 text-[#fff] tracking-[-2px]">
                 Your data.{' '}
-                <span className="role-permissions-inline-10">
+                <span className="[background:linear-gradient(90deg,#5eead4,#99f6e4)] [webkit-background-clip:text] [webkit-text-fill-color:transparent]">
                   Your rules.
                 </span>
               </h1>
 
-              <p className="role-permissions-inline-11">
+              <p className="text-[18px] leading-[1.7] text-[#ccfbf1] mb-10 max-w-[480px]">
                 Stop sharing the admin password. Give your staff individual logins with granular access control. Hide financials, block data exports, and track every action in the audit log.
               </p>
 
-              <div className="role-permissions-inline-12">
-                <button className="role-permissions-inline-13">
+              <div className="flex gap-4 mb-9 flex-wrap">
+                <button className="py-3.5 px-8 [background:#0d9488] text-[#fff] [border:none] rounded-[14px] text-[15px] font-bold cursor-pointer flex items-center gap-2 [box-shadow:0_8px_32px_rgba(13,148,136,0.4)]">
                   Start Free Trial <ArrowRight size={18} />
                 </button>
-                <button className="role-permissions-inline-14">
+                <button className="py-3.5 px-8 [background:transparent] text-[#fff] [border:1.5px_solid_rgba(255,255,255,0.28)] rounded-[14px] text-[15px] font-bold cursor-pointer">
                   Book a Demo
                 </button>
               </div>
 
-              <div className="role-permissions-inline-15">
-                {['Granular toggles', 'Audit logging', 'Number masking'].map(t => <span key={t} className="role-permissions-inline-16">
+              <div className="flex gap-6 flex-wrap">
+                {['Granular toggles', 'Audit logging', 'Number masking'].map(t => <span key={t} className="flex items-center gap-1.5 text-[13px] font-semibold text-[#99f6e4]">
                     <CheckCircle2 size={14} color="#2dd4bf" /> {t}
                   </span>)}
               </div>
             </div>
 
             {/* Right — Permissions Mockup */}
-            <div className="role-permissions-inline-17">
-              <div className="role-permissions-inline-18">
+            <div className="flex justify-center relative">
+              <div className="w-full max-w-[400px] [background:#fff] rounded-3xl [box-shadow:0_40px_80px_rgba(0,0,0,0.4)] overflow-hidden">
                 
                 {/* Header */}
-                <div className="role-permissions-inline-19">
-                  <div className="role-permissions-inline-20">
-                    <div className="role-permissions-inline-21">
-                      <div className="role-permissions-inline-22">
+                <div className="[background:linear-gradient(135deg,#0f766e,#065f46)] p-6">
+                  <div className="flex justify-between items-center mb-4">
+                    <div className="flex items-center gap-3">
+                      <div className="w-[40px] h-[40px] rounded-[50%] [background:rgba(255,255,255,0.2)] flex items-center justify-center">
                         <Shield size={20} color="#fff" />
                       </div>
                       <div>
-                        <div className="role-permissions-inline-23">Edit Role</div>
-                        <div className="role-permissions-inline-24">Front Desk Executive</div>
+                        <div className="font-extrabold text-[18px] text-[#fff]">Edit Role</div>
+                        <div className="text-[12px] text-[rgba(255,255,255,0.8)]">Front Desk Executive</div>
                       </div>
                     </div>
                   </div>
                 </div>
 
                 {/* Toggles */}
-                <div className="role-permissions-inline-25">
-                  <div className="role-permissions-inline-26">Members Module</div>
+                <div className="py-3 px-6">
+                  <div className="text-[11px] font-bold text-[#64748b] uppercase tracking-[0.08em] mb-3 mt-3">Members Module</div>
                   
                   {[{
                   label: 'View Member Profiles',
@@ -171,20 +163,20 @@ export const RolePermissions: React.FC<RolePermissionsProps> = ({
                   label: 'Delete Members',
                   on: false,
                   danger: true
-                }].map((p, i) => <div key={i} className="role-permissions-inline-27">
+                }].map((p, i) => <div key={i} className="flex justify-between items-center py-3 px-0 [border-bottom:1px_solid_#f1f5f9]">
                       <span style={{
                     color: p.danger ? '#ef4444' : '#334155'
-                  }} className="role-permissions-inline-28">{p.label}</span>
+                  }} className="text-[14px] font-semibold">{p.label}</span>
                       <div style={{
                     background: p.on ? '#0d9488' : '#e2e8f0'
-                  }} className="role-permissions-inline-29">
+                  }} className="w-[44px] h-[24px] rounded-[100px] relative cursor-pointer [transition:0.2s]">
                         <div style={{
                       left: p.on ? 22 : 2
-                    }} className="role-permissions-inline-30" />
+                    }} className="absolute top-0.5 w-[20px] h-[20px] rounded-[50%] [background:#fff] [box-shadow:0_2px_4px_rgba(0,0,0,0.1)] [transition:0.2s]" />
                       </div>
                     </div>)}
 
-                  <div className="role-permissions-inline-31">Financials & Reports</div>
+                  <div className="text-[11px] font-bold text-[#64748b] uppercase tracking-[0.08em] mb-3 mt-6">Financials & Reports</div>
                   
                   {[{
                   label: 'View Total Revenue',
@@ -195,44 +187,37 @@ export const RolePermissions: React.FC<RolePermissionsProps> = ({
                   danger: true
                 }].map((p, i) => <div key={i} style={{
                   borderBottom: i === 0 ? '1px solid #f1f5f9' : 'none'
-                }} className="role-permissions-inline-32">
+                }} className="flex justify-between items-center py-3 px-0">
                       <span style={{
                     color: p.danger ? '#ef4444' : '#334155'
-                  }} className="role-permissions-inline-33">{p.label}</span>
+                  }} className="text-[14px] font-semibold">{p.label}</span>
                       <div style={{
                     background: p.on ? '#0d9488' : '#e2e8f0'
-                  }} className="role-permissions-inline-34">
+                  }} className="w-[44px] h-[24px] rounded-[100px] relative cursor-pointer [transition:0.2s]">
                         <div style={{
                       left: p.on ? 22 : 2
-                    }} className="role-permissions-inline-35" />
+                    }} className="absolute top-0.5 w-[20px] h-[20px] rounded-[50%] [background:#fff] [box-shadow:0_2px_4px_rgba(0,0,0,0.1)] [transition:0.2s]" />
                       </div>
                     </div>)}
                 </div>
                 
-                <div className="role-permissions-inline-36">
-                  <button className="role-permissions-inline-37">
+                <div className="pt-4 pr-6 pb-6 pl-6 [background:#f8fafc] [border-top:1px_solid_#f1f5f9]">
+                  <button className="w-full p-3 [background:#0d9488] text-[#fff] [border:none] rounded-xl font-bold text-[14px] cursor-pointer">
                     Save Role Permissions
                   </button>
                 </div>
               </div>
 
-              <div style={{
-              zIndex: -1,
-              right: -40
-            }} className="role-permissions-inline-38" />
-              <div style={{
-              zIndex: -1,
-              left: -30,
-              bottom: -20
-            }} className="role-permissions-inline-39" />
+              <div className="absolute top-[20%] w-[130px] h-[130px] rounded-[50%] [background:#14b8a6] [filter:blur(50px)] opacity-30 -z-1 -right-10" />
+              <div className="absolute w-[160px] h-[160px] rounded-[50%] [background:#047857] [filter:blur(60px)] opacity-20 -z-1 -left-7.5 -bottom-5" />
             </div>
           </div>
         </div>
       </section>
 
       {/* ══ STAT ROW ══ */}
-      <div className="role-permissions-inline-40">
-        <div className="role-permissions-inline-41">
+      <div className="[background:#fff] [border-bottom:1px_solid_#f1f5f9]">
+        <div className="max-w-[1100px] my-0 mx-auto py-0 px-8 grid [grid-template-columns:repeat(4,1fr)] gap-0">
           {[{
           val: 'Unlimited',
           label: 'Custom staff roles'
@@ -247,74 +232,68 @@ export const RolePermissions: React.FC<RolePermissionsProps> = ({
           label: 'Data leak anxiety'
         }].map((s, i) => <div key={i} style={{
           borderRight: i < 3 ? '1px solid #f1f5f9' : 'none'
-        }} className="role-permissions-inline-42">
-              <div style={{
-            letterSpacing: -1
-          }} className="role-permissions-inline-43">{s.val}</div>
-              <div className="role-permissions-inline-44">{s.label}</div>
+        }} className="py-8 px-6 text-center">
+              <div className="text-[34px] font-black text-[#0d9488] tracking-[-1px]">{s.val}</div>
+              <div className="text-[13px] text-[#64748b] font-semibold mt-1">{s.label}</div>
             </div>)}
         </div>
       </div>
 
       {/* ══ PAIN POINTS ══ */}
-      <section className="role-permissions-inline-45">
-        <div className="role-permissions-inline-46">
-          <div className="role-permissions-inline-47">
-            <span className="role-permissions-inline-48">The Problem</span>
-            <h2 style={{
-            letterSpacing: -1.5
-          }} className="role-permissions-inline-49">One password for everyone is dangerous.</h2>
-            <p className="role-permissions-inline-50">When all staff use the same admin login, you can't protect your financials, you can't stop data theft, and you can't prove who made a mistake.</p>
+      <section className="[background:#f8fafc] py-24 px-0">
+        <div className="max-w-[1200px] my-0 mx-auto py-0 px-8">
+          <div className="text-center max-w-[680px] mt-0 mr-auto mb-16 ml-auto">
+            <span className="[background:#fee2e2] text-[#dc2626] text-[10px] font-bold py-1 px-3.5 rounded-[100px] uppercase tracking-[0.12em] inline-block mb-4">The Problem</span>
+            <h2 className="text-[44px] font-black text-[#0f172a] mt-0 mr-0 mb-4 ml-0 leading-[1.1] tracking-[-1.5px]">One password for everyone is dangerous.</h2>
+            <p className="text-[18px] text-[#64748b] leading-[1.7]">When all staff use the same admin login, you can't protect your financials, you can't stop data theft, and you can't prove who made a mistake.</p>
           </div>
-          <div className="role-permissions-inline-51">
-            {painPoints.map((p, i) => <div key={i} className="role-permissions-inline-52">
-                <div className="role-permissions-inline-53">{p.icon}</div>
-                <h3 className="role-permissions-inline-54">{p.title}</h3>
-                <p className="role-permissions-inline-55">{p.desc}</p>
+          <div className="grid [grid-template-columns:1fr_1fr] gap-6 max-w-[900px] my-0 mx-auto">
+            {painPoints.map((p, i) => <div key={i} className="[background:#fff] p-8 rounded-[20px] [border:1px_solid_#fee2e2] [box-shadow:0_4px_20px_rgba(0,0,0,0.03)]">
+                <div className="w-[48px] h-[48px] [background:#fff1f2] rounded-[14px] flex items-center justify-center mb-5">{p.icon}</div>
+                <h3 className="text-[18px] font-extrabold text-[#0f172a] mb-2.5">{p.title}</h3>
+                <p className="text-[15px] text-[#64748b] leading-[1.65] m-0">{p.desc}</p>
               </div>)}
           </div>
         </div>
       </section>
 
       {/* ══ TABS ══ */}
-      <section className="role-permissions-inline-56">
-        <div className="role-permissions-inline-57">
-          <div className="role-permissions-inline-58">
-            <span className="role-permissions-inline-59">How It Works</span>
-            <h2 style={{
-            letterSpacing: -1.5
-          }} className="role-permissions-inline-60">Total control over your gym's brain.</h2>
+      <section className="[background:#fff] py-24 px-0 [border-top:1px_solid_#f1f5f9]">
+        <div className="max-w-[1200px] my-0 mx-auto py-0 px-8">
+          <div className="text-center max-w-[680px] mt-0 mr-auto mb-16 ml-auto">
+            <span className="[background:#ccfbf1] text-[#0d9488] text-[10px] font-bold py-1 px-3.5 rounded-[100px] uppercase tracking-[0.12em] inline-block mb-4">How It Works</span>
+            <h2 className="text-[44px] font-black text-[#0f172a] mt-0 mr-0 mb-4 ml-0 leading-[1.1] tracking-[-1.5px]">Total control over your gym's brain.</h2>
           </div>
 
-          <div className="role-permissions-inline-61">
-            <div className="role-permissions-inline-62">
+          <div className="[background:#0f172a] rounded-[32px] overflow-hidden max-w-[960px] my-0 mx-auto [box-shadow:0_40px_80px_rgba(0,0,0,0.3)]">
+            <div className="flex gap-2 [border-bottom:1px_solid_rgba(255,255,255,0.08)] p-4">
               {tabs.map((t, i) => <button key={i} onClick={() => setActiveTab(i)} style={{
               border: `1px solid ${activeTab === i ? 'rgba(255,255,255,0.12)' : 'transparent'}`,
               background: activeTab === i ? 'rgba(255,255,255,0.08)' : 'transparent'
-            }} className="role-permissions-inline-63">
+            }} className="flex-1 flex flex-col items-center gap-2 py-5 px-3 rounded-2xl cursor-pointer [transition:all_0.2s]">
                   <div style={{
                 background: activeTab === i ? '#0d9488' : 'rgba(255,255,255,0.05)',
                 color: activeTab === i ? '#fff' : '#64748b'
-              }} className="role-permissions-inline-64">{tabIcons[i]}</div>
+              }} className="w-[44px] h-[44px] rounded-[50%] flex items-center justify-center">{tabIcons[i]}</div>
                   <span style={{
                 color: activeTab === i ? '#fff' : '#475569'
-              }} className="role-permissions-inline-65">{t.label}</span>
-                  <span className="role-permissions-inline-66">{t.sub}</span>
+              }} className="font-bold text-[15px]">{t.label}</span>
+                  <span className="text-[11px] text-[#475569] font-medium">{t.sub}</span>
                 </button>)}
             </div>
-            <div className="role-permissions-inline-67">
-              <div className="role-permissions-inline-68">
-                <h3 className="role-permissions-inline-69">{tabs[activeTab].title}</h3>
-                <p className="role-permissions-inline-70">{tabs[activeTab].desc}</p>
-                <ul className="role-permissions-inline-71">
-                  {tabs[activeTab].bullets.map((b, i) => <li key={i} className="role-permissions-inline-72">
-                      <CheckCircle2 size={17} color="#2dd4bf" className="role-permissions-inline-73" /> {b}
+            <div className="p-12 flex gap-16 items-center">
+              <div className="flex-1">
+                <h3 className="text-[30px] font-black text-[#fff] mb-4 leading-[1.2]">{tabs[activeTab].title}</h3>
+                <p className="text-[16px] text-[#94a3b8] leading-[1.7] mb-8">{tabs[activeTab].desc}</p>
+                <ul className="[list-style:none] p-0 m-0 flex flex-col gap-3.5">
+                  {tabs[activeTab].bullets.map((b, i) => <li key={i} className="flex items-center gap-3 text-[14px] font-semibold text-[#cbd5e1]">
+                      <CheckCircle2 size={17} color="#2dd4bf" className="[flex-shrink:0px]" /> {b}
                     </li>)}
                 </ul>
               </div>
-              <div className="role-permissions-inline-74">
+              <div className="w-[240px] [flex-shrink:0px] aspect-[4/3] [background:#1e293b] rounded-[20px] [border:5px_solid_#334155] flex flex-col items-center justify-center gap-3 [box-shadow:0_20px_60px_rgba(0,0,0,0.4)]">
                 <Lock size={40} color="#334155" />
-                <span className="role-permissions-inline-75">📷 Add screenshot</span>
+                <span className="text-[11px] font-bold uppercase tracking-[0.1em] text-[#475569] text-center py-0 px-3 leading-[1.5]">📷 Add screenshot</span>
               </div>
             </div>
           </div>
@@ -322,61 +301,55 @@ export const RolePermissions: React.FC<RolePermissionsProps> = ({
       </section>
 
       {/* ══ SCENARIOS ══ */}
-      <section className="role-permissions-inline-76">
-        <div className="role-permissions-inline-77">
-          <div className="role-permissions-inline-78">
-            <span className="role-permissions-inline-79">Real Scenarios</span>
-            <h2 style={{
-            letterSpacing: -1.5
-          }} className="role-permissions-inline-80">Peace of mind, finally.</h2>
+      <section className="[background:#f8fafc] py-24 px-0 [border-top:1px_solid_#f1f5f9]">
+        <div className="max-w-[1200px] my-0 mx-auto py-0 px-8">
+          <div className="text-center max-w-[680px] mt-0 mr-auto mb-16 ml-auto">
+            <span className="[background:#ccfbf1] text-[#0d9488] text-[10px] font-bold py-1 px-3.5 rounded-[100px] uppercase tracking-[0.12em] inline-block mb-4">Real Scenarios</span>
+            <h2 className="text-[44px] font-black text-[#0f172a] m-0 leading-[1.1] tracking-[-1.5px]">Peace of mind, finally.</h2>
           </div>
-          <div className="role-permissions-inline-81">
-            {scenarios.map((s, i) => <div key={i} className="role-permissions-inline-82">
-                <div className="role-permissions-inline-83">{s.icon}</div>
-                <h3 className="role-permissions-inline-84">{s.title}</h3>
-                <p className="role-permissions-inline-85">{s.desc}</p>
+          <div className="grid [grid-template-columns:repeat(3,1fr)] gap-6 max-w-[1100px] my-0 mx-auto">
+            {scenarios.map((s, i) => <div key={i} className="[background:#fff] p-7 rounded-[20px] [border:1px_solid_#f1f5f9] [box-shadow:0_2px_16px_rgba(0,0,0,0.02)]">
+                <div className="w-[40px] h-[40px] [background:#f8fafc] rounded-[10px] flex items-center justify-center mb-5">{s.icon}</div>
+                <h3 className="text-[15px] font-extrabold text-[#0f172a] mb-2">{s.title}</h3>
+                <p className="text-[13px] text-[#64748b] leading-[1.65] m-0">{s.desc}</p>
               </div>)}
           </div>
         </div>
       </section>
 
       {/* ══ FAQ ══ */}
-      <section className="role-permissions-inline-86">
-        <div className="role-permissions-inline-87">
-          <h2 style={{
-          letterSpacing: -1.5
-        }} className="role-permissions-inline-88">Frequently asked</h2>
-          <div className="role-permissions-inline-89">
-            {faqs.map((f, i) => <div key={i} className="role-permissions-inline-90">
-                <button onClick={() => setOpenFaq(openFaq === i ? null : i)} className="role-permissions-inline-91">
+      <section className="[background:#fff] py-24 px-0 [border-top:1px_solid_#f1f5f9]">
+        <div className="max-w-[720px] my-0 mx-auto py-0 px-8">
+          <h2 className="text-[44px] font-black text-[#0f172a] text-center mb-12 tracking-[-1.5px]">Frequently asked</h2>
+          <div className="flex flex-col gap-3">
+            {faqs.map((f, i) => <div key={i} className="[background:#f8fafc] [border:1px_solid_#e2e8f0] rounded-[18px] overflow-hidden [box-shadow:0_2px_10px_rgba(0,0,0,0.02)]">
+                <button onClick={() => setOpenFaq(openFaq === i ? null : i)} className="w-full py-5 px-6 text-left flex justify-between items-center font-bold text-[15px] text-[#0f172a] [background:none] [border:none] cursor-pointer">
                   {f.q}
                   <ChevronDown size={20} color="#94a3b8" style={{
                 transform: openFaq === i ? 'rotate(180deg)' : 'none'
-              }} className="role-permissions-inline-92" />
+              }} className="[transition:transform_0.2s] [flex-shrink:0px]" />
                 </button>
-                {openFaq === i && <div className="role-permissions-inline-93">{f.a}</div>}
+                {openFaq === i && <div className="pt-0 pr-6 pb-5 pl-6 text-[15px] text-[#64748b] leading-[1.7]">{f.a}</div>}
               </div>)}
           </div>
         </div>
       </section>
 
       {/* ══ CTA ══ */}
-      <section className="role-permissions-inline-94">
-        <div className="role-permissions-inline-95">
-          <div className="role-permissions-inline-96">
+      <section className="[background:linear-gradient(135deg,#0f766e_0%,#065f46_100%)] py-24 px-8 text-center">
+        <div className="max-w-[680px] my-0 mx-auto text-[#fff]">
+          <div className="w-[64px] h-[64px] [background:rgba(255,255,255,0.12)] rounded-[50%] flex items-center justify-center mt-0 mr-auto mb-8 ml-auto">
             <Shield size={30} color="#fff" />
           </div>
-          <h2 style={{
-          letterSpacing: -1.5
-        }} className="role-permissions-inline-97">Lock down your gym's data today.</h2>
-          <p className="role-permissions-inline-98">Stop sharing passwords. Give every staff member exactly the access they need, and track every move they make.</p>
-          <div className="role-permissions-inline-99">
-            <button className="role-permissions-inline-100">
-              Start Free Trial <ArrowRight size={17} className="role-permissions-inline-101" />
+          <h2 className="text-[48px] font-black mb-5 leading-[1.1] tracking-[-1.5px]">Lock down your gym's data today.</h2>
+          <p className="text-[18px] text-[#ccfbf1] leading-[1.7] mb-10">Stop sharing passwords. Give every staff member exactly the access they need, and track every move they make.</p>
+          <div className="flex gap-4 justify-center flex-wrap mb-6">
+            <button className="py-4 px-9 [background:#fff] text-[#0d9488] [border:none] rounded-[14px] text-[15px] font-extrabold cursor-pointer [box-shadow:0_8px_32px_rgba(0,0,0,0.15)]">
+              Start Free Trial <ArrowRight size={17} className="inline [vertical-align:middle] ml-1.5" />
             </button>
-            <button className="role-permissions-inline-102">Book a Demo</button>
+            <button className="py-4 px-9 [background:transparent] text-[#fff] [border:2px_solid_rgba(255,255,255,0.35)] rounded-[14px] text-[15px] font-bold cursor-pointer">Book a Demo</button>
           </div>
-          <p className="role-permissions-inline-103">No setup fees • Cancel anytime • Bank-grade security</p>
+          <p className="text-[13px] text-[#ccfbf1] font-medium">No setup fees • Cancel anytime • Bank-grade security</p>
         </div>
       </section>
 

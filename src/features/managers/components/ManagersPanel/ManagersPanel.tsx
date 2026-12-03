@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { Plus, X, UserCog, Loader } from "lucide-react";
-import { useAppDispatch, useAppSelector } from "../../utils/reduxHooks";
-import { inviteManagerAction, resendManagerInviteAction, deleteManagerAction, updateManagerPermissionAction } from "../../redux/actions/managerActions";
+import { useAppDispatch, useAppSelector } from "@/app/hooks";
+import { inviteManagerAction, resendManagerInviteAction, deleteManagerAction } from "@/features/managers/managerActions";
 
 interface Props {
   role: string;
@@ -34,7 +34,7 @@ const ManagersPanel: React.FC<Props> = ({ role }) => {
 
   return (
     <div className="page-container">
-      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 24, flexWrap: "wrap", gap: 12 }}>
+      <div className="flex items-center justify-between mb-6 flex-wrap gap-3">
         <div>
           <h2 className="page-title">Managers</h2>
           <p className="page-subtitle">Manage your gym branch managers and their access.</p>
@@ -46,12 +46,12 @@ const ManagersPanel: React.FC<Props> = ({ role }) => {
 
       {showAddManager && (
         <div style={overlayStyle}>
-          <div className="gym-card" style={{ maxWidth: 440, width: "100%", padding: "32px" }}>
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 20 }}>
-              <h3 style={{ fontSize: "1.1rem", fontWeight: 700 }}>Invite New Manager</h3>
-              <button onClick={() => setShowAddManager(false)} style={{ background: "none", border: "none", cursor: "pointer", color: "var(--text-muted)" }}><X size={20} /></button>
+          <div className="gym-card max-w-[440px] w-full p-8">
+            <div className="flex justify-between items-center mb-5">
+              <h3 className="text-[1.1rem] font-bold">Invite New Manager</h3>
+              <button className="[background:none] [border:none] cursor-pointer text-[color:var(--text-muted)]" onClick={() => setShowAddManager(false)}><X size={20} /></button>
             </div>
-            <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+            <div className="flex flex-col gap-3.5">
               <div>
                 <label className="form-label">Full Name</label>
                 <input type="text" value={newManager.fullName} onChange={e => setNewManager({ ...newManager, fullName: e.target.value })} placeholder="John Doe" className="form-input" />
@@ -69,13 +69,13 @@ const ManagersPanel: React.FC<Props> = ({ role }) => {
                 <input type="date" value={newManager.dateOfBirth} onChange={e => setNewManager({ ...newManager, dateOfBirth: e.target.value })} className="form-input" />
               </div>
 
-              <div style={{ display: "flex", gap: 10, marginTop: 8 }}>
-                <button className="btn-blue" style={{ flex: 1, justifyContent: "center" }}
+              <div className="flex gap-2.5 mt-2">
+                <button className="btn-blue flex-1 justify-center"
                   disabled={inviteLoading}
                   onClick={handleInviteManager}>
                   {inviteLoading ? <Loader size={16} style={{ animation: "spin 1s linear infinite" }} /> : "Send Invite"}
                 </button>
-                <button className="btn-blue-outline" style={{ flex: 1, justifyContent: "center" }} onClick={() => setShowAddManager(false)}>Cancel</button>
+                <button className="btn-blue-outline flex-1 justify-center" onClick={() => setShowAddManager(false)}>Cancel</button>
               </div>
             </div>
           </div>
@@ -83,51 +83,51 @@ const ManagersPanel: React.FC<Props> = ({ role }) => {
       )}
 
       {loading ? (
-        <div style={{ textAlign: "center", padding: "40px" }}><Loader size={32} style={{ animation: "spin 1s linear infinite", color: "var(--primary)" }} /></div>
+        <div className="text-center p-10"><Loader size={32} style={{ animation: "spin 1s linear infinite", color: "var(--primary)" }} /></div>
       ) : managers.length === 0 ? (
-        <div className="gym-card" style={{ textAlign: "center", padding: "60px 32px" }}>
+        <div className="gym-card text-center py-15 px-8">
           <UserCog size={48} style={{ color: "var(--text-muted)", margin: "0 auto 16px" }} />
-          <h3 style={{ fontSize: "1.1rem", fontWeight: 700, color: "var(--text-primary)", marginBottom: 8 }}>No Managers Yet</h3>
-          <p style={{ color: "var(--text-secondary)", fontSize: "0.875rem", marginBottom: 24 }}>Assign trusted staff as branch managers to help run operations.</p>
-          <button className="btn-blue" style={{ justifyContent: "center" }} onClick={() => setShowAddManager(true)}>
+          <h3 className="text-[1.1rem] font-bold text-[color:var(--text-primary)] mb-2">No Managers Yet</h3>
+          <p className="text-[color:var(--text-secondary)] text-[0.875rem] mb-6">Assign trusted staff as branch managers to help run operations.</p>
+          <button className="btn-blue justify-center" onClick={() => setShowAddManager(true)}>
             <Plus size={16} /> Invite Manager
           </button>
         </div>
       ) : (
-        <div className="gym-card" style={{ padding: 0, overflow: "hidden" }}>
-          <div style={{ overflowX: "auto" }}>
-            <table style={{ width: "100%", borderCollapse: "collapse" }}>
+        <div className="gym-card p-0 overflow-hidden">
+          <div className="overflow-x-auto">
+            <table className="w-full [border-collapse:collapse]">
               <thead>
-                <tr style={{ background: "var(--bg-secondary)", borderBottom: "1px solid var(--border-color)" }}>
-                  <th style={{ padding: "12px 16px", textAlign: "left", fontSize: "0.75rem", fontWeight: 700, color: "var(--text-muted)", textTransform: "uppercase", letterSpacing: "0.05em", whiteSpace: "nowrap" }}>Name</th>
-                  <th style={{ padding: "12px 16px", textAlign: "left", fontSize: "0.75rem", fontWeight: 700, color: "var(--text-muted)", textTransform: "uppercase", letterSpacing: "0.05em", whiteSpace: "nowrap" }}>Email</th>
-                  <th style={{ padding: "12px 16px", textAlign: "left", fontSize: "0.75rem", fontWeight: 700, color: "var(--text-muted)", textTransform: "uppercase", letterSpacing: "0.05em", whiteSpace: "nowrap" }}>Status</th>
+                <tr className="[background:var(--bg-secondary)] [border-bottom:1px_solid_var(--border-color)]">
+                  <th className="py-3 px-4 text-left text-[0.75rem] font-bold text-[color:var(--text-muted)] uppercase tracking-[0.05em] whitespace-nowrap">Name</th>
+                  <th className="py-3 px-4 text-left text-[0.75rem] font-bold text-[color:var(--text-muted)] uppercase tracking-[0.05em] whitespace-nowrap">Email</th>
+                  <th className="py-3 px-4 text-left text-[0.75rem] font-bold text-[color:var(--text-muted)] uppercase tracking-[0.05em] whitespace-nowrap">Status</th>
 
-                  <th style={{ padding: "12px 16px", textAlign: "left", fontSize: "0.75rem", fontWeight: 700, color: "var(--text-muted)", textTransform: "uppercase", letterSpacing: "0.05em", whiteSpace: "nowrap" }}>Actions</th>
+                  <th className="py-3 px-4 text-left text-[0.75rem] font-bold text-[color:var(--text-muted)] uppercase tracking-[0.05em] whitespace-nowrap">Actions</th>
                 </tr>
               </thead>
               <tbody>
                 {managers.map((m: any) => (
-                  <tr key={m._id || m.id} style={{ borderBottom: "1px solid var(--border-color)", transition: "background 0.1s" }}
+                  <tr className="[border-bottom:1px_solid_var(--border-color)] [transition:background_0.1s]" key={m._id || m.id}
                     onMouseEnter={e => (e.currentTarget.style.background = "var(--bg-secondary)")}
                     onMouseLeave={e => (e.currentTarget.style.background = "transparent")}>
-                    <td style={{ padding: "14px 16px", fontWeight: 600, fontSize: "0.875rem", color: "var(--text-primary)" }}>{m.fullName}</td>
-                    <td style={{ padding: "14px 16px", fontSize: "0.875rem", color: "var(--text-secondary)" }}>{m.email}</td>
-                    <td style={{ padding: "14px 16px" }}>
+                    <td className="py-3.5 px-4 font-semibold text-[0.875rem] text-[color:var(--text-primary)]">{m.fullName}</td>
+                    <td className="py-3.5 px-4 text-[0.875rem] text-[color:var(--text-secondary)]">{m.email}</td>
+                    <td className="py-3.5 px-4">
                       <span className={`checkin-status ${m.isActive || m.status === 'Active' ? "status-active" : "status-inactive"}`}>
                         {m.isActive || m.status === 'Active' ? "Active" : "Pending Setup"}
                       </span>
                     </td>
 
-                    <td style={{ padding: "14px 16px" }}>
+                    <td className="py-3.5 px-4">
                       {(!m.isActive && m.status !== 'Active') && (
-                        <button className="btn-blue-outline" style={{ fontSize: "0.75rem", padding: "4px 8px" }}
+                        <button className="btn-blue-outline text-[0.75rem] py-1 px-2"
                           onClick={() => dispatch(resendManagerInviteAction(m.email))}>
                           Resend Invite
                         </button>
                       )}
                       {(role === "admin" || role === "superadmin") && (
-                        <button className="btn-blue-outline" style={{ fontSize: "0.75rem", padding: "4px 8px", borderColor: "#ef4444", color: "#ef4444", marginLeft: "8px" }}
+                        <button className="btn-blue-outline text-[0.75rem] py-1 px-2 [border-color:#ef4444] text-[#ef4444] ml-2"
                           onClick={() => {
                             if (window.confirm(`Are you sure you want to delete ${m.fullName}?`)) {
                               dispatch(deleteManagerAction(m._id || m.id));

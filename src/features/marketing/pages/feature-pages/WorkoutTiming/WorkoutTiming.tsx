@@ -1,10 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { ArrowRight, CheckCircle2, ChevronDown, Timer, History, Trophy, Dumbbell, Clock, CalendarHeart, Zap } from 'lucide-react';
-import { Navbar, Footer } from '../Home';
-import "./WorkoutTiming.css";
-export interface WorkoutTimingProps {
-  onBack: () => void;
-}
+import { Navbar, Footer } from '@/features/marketing/pages/Home/Home';
 const painPoints = [{
   icon: <Clock size={22} color="#f87171" />,
   title: "Scrolling Instagram between sets",
@@ -67,130 +63,120 @@ const faqs = [{
   q: "What if there is poor internet in the basement gym?",
   a: "No problem. The live logging works completely offline. As soon as the member connects to Wi-Fi upstairs, the entire workout syncs to the cloud."
 }];
-export const WorkoutTiming: React.FC<WorkoutTimingProps> = ({
-  onBack
-}) => {
+export const WorkoutTiming: React.FC = () => {
   const [activeTab, setActiveTab] = useState(0);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
   const tabIcons = [<Timer size={20} />, <Dumbbell size={20} />, <Trophy size={20} />];
-  return <div className="workout-timing-inline-1">
+  return <div className="[background:#fff] min-h-screen [font-family:Inter,Segoe_UI,sans-serif]">
       <Navbar onLogin={() => {}} />
 
       {/* ══ HERO — Yellow / Amber gradient ══ */}
-      <section className="workout-timing-inline-2">
-        <div className="workout-timing-inline-3" />
-        <div className="workout-timing-inline-4" />
+      <section className="[background:linear-gradient(135deg,#78350f_0%,#d97706_50%,#f59e0b_100%)] text-[#fff] pt-35 pb-25 relative overflow-hidden">
+        <div className="absolute top-[-20%] right-[-5%] w-[600px] h-[600px] rounded-[50%] [background:rgba(252,211,77,0.15)] [filter:blur(120px)] pointer-events-none" />
+        <div className="absolute bottom-[-10%] left-[5%] w-[400px] h-[400px] rounded-[50%] [background:rgba(251,191,36,0.2)] [filter:blur(90px)] pointer-events-none" />
 
-        <div className="workout-timing-inline-5">
-          <div className="workout-timing-inline-6">
+        <div className="max-w-[1200px] my-0 mx-auto py-0 px-8 relative z-1">
+          <div className="grid [grid-template-columns:1fr_1fr] gap-20 items-center">
 
             {/* Left */}
             <div>
-              <div className="workout-timing-inline-7">
-                <span className="workout-timing-inline-8" />
+              <div className="inline-flex items-center gap-2 [background:rgba(255,255,255,0.1)] [border:1px_solid_rgba(255,255,255,0.18)] py-1.5 px-4 rounded-[100px] text-[11px] font-bold uppercase tracking-[0.1em] mb-6 text-[#fef3c7]">
+                <span className="w-[7px] h-[7px] rounded-[50%] [background:#fcd34d] inline-block" />
                 Workout Logging & Timing
               </div>
 
-              <h1 style={{
-              letterSpacing: -2
-            }} className="workout-timing-inline-9">
+              <h1 className="text-[60px] font-black leading-[1.08] mt-0 mr-0 mb-6 ml-0 text-[#fff] tracking-[-2px]">
                 Never miss a set.{' '}
-                <span className="workout-timing-inline-10">
+                <span className="[background:linear-gradient(90deg,#fcd34d,#fef3c7)] [webkit-background-clip:text] [webkit-text-fill-color:transparent]">
                   Never guess the weight.
                 </span>
               </h1>
 
-              <p className="workout-timing-inline-11">
+              <p className="text-[18px] leading-[1.7] text-[#fef3c7] mb-10 max-w-[480px]">
                 Keep your members engaged on the floor with smart rest timers, progressive overload tracking, and personalized PR celebrations — all built into your gym's app.
               </p>
 
-              <div className="workout-timing-inline-12">
-                <button className="workout-timing-inline-13">
+              <div className="flex gap-4 mb-9 flex-wrap">
+                <button className="py-3.5 px-8 [background:#d97706] text-[#fff] [border:none] rounded-[14px] text-[15px] font-bold cursor-pointer flex items-center gap-2 [box-shadow:0_8px_32px_rgba(217,119,6,0.4)]">
                   Start Free Trial <ArrowRight size={18} />
                 </button>
-                <button className="workout-timing-inline-14">
+                <button className="py-3.5 px-8 [background:transparent] text-[#fff] [border:1.5px_solid_rgba(255,255,255,0.28)] rounded-[14px] text-[15px] font-bold cursor-pointer">
                   See it in action
                 </button>
               </div>
 
-              <div className="workout-timing-inline-15">
-                {['Smart Haptic Timers', 'Offline Support', 'Auto 1RM Calcs'].map(t => <span key={t} className="workout-timing-inline-16">
+              <div className="flex gap-6 flex-wrap">
+                {['Smart Haptic Timers', 'Offline Support', 'Auto 1RM Calcs'].map(t => <span key={t} className="flex items-center gap-1.5 text-[13px] font-semibold text-[#fef3c7]">
                     <CheckCircle2 size={14} color="#fcd34d" /> {t}
                   </span>)}
               </div>
             </div>
 
             {/* Right — App Mockup for Logging */}
-            <div className="workout-timing-inline-17">
-              <div className="workout-timing-inline-18">
-                <div className="workout-timing-inline-19"></div>
+            <div className="flex justify-center relative">
+              <div className="w-[280px] [background:#1e293b] rounded-[40px] p-2 [box-shadow:0_40px_80px_rgba(0,0,0,0.5)] relative [border:2px_solid_#334155]">
+                <div className="absolute top-2 left-[50%] [transform:translateX(-50%)] w-[100px] h-[24px] [background:#000] [border-bottom-left-radius:16px] [border-bottom-right-radius:16px] z-10"></div>
                 
-                <div className="workout-timing-inline-20">
+                <div className="[background:#fff] rounded-[32px] overflow-hidden h-[580px] relative flex flex-col">
                   {/* Timer Header */}
-                  <div className="workout-timing-inline-21">
-                    <div className="workout-timing-inline-22">Resting</div>
-                    <div style={{
-                    letterSpacing: -2
-                  }} className="workout-timing-inline-23">00:42</div>
-                    <div className="workout-timing-inline-24">
-                       <div className="workout-timing-inline-25" />
+                  <div className="[background:#d97706] pt-12 pr-5 pb-6 pl-5 text-[#fff] text-center">
+                    <div className="text-[12px] font-semibold text-[rgba(255,255,255,0.8)] mb-1 uppercase">Resting</div>
+                    <div className="text-[48px] font-extrabold [font-family:monospace] tracking-[-2px]">00:42</div>
+                    <div className="w-full h-[4px] [background:rgba(255,255,255,0.2)] rounded-xs mt-3 overflow-hidden">
+                       <div className="w-[60%] h-full [background:#fff]" />
                     </div>
                   </div>
 
                   {/* Logging Area */}
-                  <div className="workout-timing-inline-26">
-                    <div className="workout-timing-inline-27">Barbell Squat</div>
+                  <div className="p-5 flex-1">
+                    <div className="text-[16px] font-extrabold text-[#0f172a] mb-4">Barbell Squat</div>
                     
                     {/* Logged Sets */}
-                    <div className="workout-timing-inline-28">
-                      <div className="workout-timing-inline-29">
-                         <div className="workout-timing-inline-30">
-                            <div className="workout-timing-inline-31">1</div>
-                            <div className="workout-timing-inline-32">80 kg × 10</div>
+                    <div className="flex flex-col gap-2 mb-4">
+                      <div className="flex items-center justify-between py-3 px-4 [background:#f8fafc] rounded-xl [border:1px_solid_#e2e8f0]">
+                         <div className="flex gap-3 items-center">
+                            <div className="w-[24px] h-[24px] rounded-[50%] [background:#e2e8f0] flex items-center justify-center text-[11px] font-bold text-[#64748b]">1</div>
+                            <div className="text-[14px] font-semibold text-[#0f172a]">80 kg × 10</div>
                          </div>
                          <CheckCircle2 size={18} color="#10b981" />
                       </div>
-                      <div className="workout-timing-inline-33">
-                         <div className="workout-timing-inline-34">
-                            <div className="workout-timing-inline-35">2</div>
-                            <div className="workout-timing-inline-36">85 kg × 8</div>
+                      <div className="flex items-center justify-between py-3 px-4 [background:#f8fafc] rounded-xl [border:1px_solid_#e2e8f0]">
+                         <div className="flex gap-3 items-center">
+                            <div className="w-[24px] h-[24px] rounded-[50%] [background:#e2e8f0] flex items-center justify-center text-[11px] font-bold text-[#64748b]">2</div>
+                            <div className="text-[14px] font-semibold text-[#0f172a]">85 kg × 8</div>
                          </div>
                          <CheckCircle2 size={18} color="#10b981" />
                       </div>
                     </div>
 
                     {/* Current Set Input */}
-                    <div className="workout-timing-inline-37">
-                      <div className="workout-timing-inline-38">Set 3 (Target: 90kg)</div>
-                      <div className="workout-timing-inline-39">
-                        <input type="text" defaultValue="90" className="workout-timing-inline-40" />
-                        <div className="workout-timing-inline-41">kg</div>
-                        <input type="text" defaultValue="8" className="workout-timing-inline-42" />
-                        <div className="workout-timing-inline-43">reps</div>
+                    <div className="p-4 [border:2px_solid_#fbbf24] rounded-2xl [background:#fffbeb]">
+                      <div className="text-[12px] font-bold text-[#b45309] mb-3 uppercase">Set 3 (Target: 90kg)</div>
+                      <div className="flex gap-2">
+                        <input type="text" defaultValue="90" className="flex-1 py-2.5 px-3 [border:1px_solid_#fcd34d] rounded-lg text-[15px] font-bold text-center [background:#fff]" />
+                        <div className="flex items-center text-[#64748b] text-[14px]">kg</div>
+                        <input type="text" defaultValue="8" className="flex-1 py-2.5 px-3 [border:1px_solid_#fcd34d] rounded-lg text-[15px] font-bold text-center [background:#fff]" />
+                        <div className="flex items-center text-[#64748b] text-[14px]">reps</div>
                       </div>
-                      <button className="workout-timing-inline-44">Finish Rest First</button>
+                      <button className="w-full p-3 [background:#d97706] text-[#fff] [border:none] rounded-lg text-[14px] font-extrabold mt-3 opacity-50">Finish Rest First</button>
                     </div>
 
                   </div>
                 </div>
               </div>
-              <div style={{
-              zIndex: -1
-            }} className="workout-timing-inline-45" />
-              <div style={{
-              zIndex: -1
-            }} className="workout-timing-inline-46" />
+              <div className="absolute right-5 top-[20%] w-[160px] h-[160px] rounded-[50%] [background:#f59e0b] [filter:blur(60px)] opacity-40 -z-1" />
+              <div className="absolute left-0 bottom-5 w-[200px] h-[200px] rounded-[50%] [background:#d97706] [filter:blur(70px)] opacity-30 -z-1" />
             </div>
           </div>
         </div>
       </section>
 
       {/* ══ STAT ROW ══ */}
-      <div className="workout-timing-inline-47">
-        <div className="workout-timing-inline-48">
+      <div className="[background:#fff] [border-bottom:1px_solid_#f1f5f9]">
+        <div className="max-w-[1100px] my-0 mx-auto py-0 px-8 grid [grid-template-columns:repeat(4,1fr)] gap-0">
           {[{
           val: '100%',
           label: 'Offline support'
@@ -205,74 +191,68 @@ export const WorkoutTiming: React.FC<WorkoutTimingProps> = ({
           label: '1RM Estimates'
         }].map((s, i) => <div key={i} style={{
           borderRight: i < 3 ? '1px solid #f1f5f9' : 'none'
-        }} className="workout-timing-inline-49">
-              <div style={{
-            letterSpacing: -1
-          }} className="workout-timing-inline-50">{s.val}</div>
-              <div className="workout-timing-inline-51">{s.label}</div>
+        }} className="py-8 px-6 text-center">
+              <div className="text-[34px] font-black text-[#d97706] tracking-[-1px]">{s.val}</div>
+              <div className="text-[13px] text-[#64748b] font-semibold mt-1">{s.label}</div>
             </div>)}
         </div>
       </div>
 
       {/* ══ PAIN POINTS ══ */}
-      <section className="workout-timing-inline-52">
-        <div className="workout-timing-inline-53">
-          <div className="workout-timing-inline-54">
-            <span className="workout-timing-inline-55">The Problem</span>
-            <h2 style={{
-            letterSpacing: -1.5
-          }} className="workout-timing-inline-56">Stop guessing on the gym floor.</h2>
-            <p className="workout-timing-inline-57">Members who don't track their workouts hit plateaus faster, get frustrated, and churn. Taking out a notebook or juggling 3 different apps is annoying.</p>
+      <section className="[background:#f8fafc] py-24 px-0">
+        <div className="max-w-[1200px] my-0 mx-auto py-0 px-8">
+          <div className="text-center max-w-[680px] mt-0 mr-auto mb-16 ml-auto">
+            <span className="[background:#fee2e2] text-[#dc2626] text-[10px] font-bold py-1 px-3.5 rounded-[100px] uppercase tracking-[0.12em] inline-block mb-4">The Problem</span>
+            <h2 className="text-[44px] font-black text-[#0f172a] mt-0 mr-0 mb-4 ml-0 leading-[1.1] tracking-[-1.5px]">Stop guessing on the gym floor.</h2>
+            <p className="text-[18px] text-[#64748b] leading-[1.7]">Members who don't track their workouts hit plateaus faster, get frustrated, and churn. Taking out a notebook or juggling 3 different apps is annoying.</p>
           </div>
-          <div className="workout-timing-inline-58">
-            {painPoints.map((p, i) => <div key={i} className="workout-timing-inline-59">
-                <div className="workout-timing-inline-60">{p.icon}</div>
-                <h3 className="workout-timing-inline-61">{p.title}</h3>
-                <p className="workout-timing-inline-62">{p.desc}</p>
+          <div className="grid [grid-template-columns:1fr_1fr] gap-6 max-w-[900px] my-0 mx-auto">
+            {painPoints.map((p, i) => <div key={i} className="[background:#fff] p-8 rounded-[20px] [border:1px_solid_#fee2e2] [box-shadow:0_4px_20px_rgba(0,0,0,0.03)]">
+                <div className="w-[48px] h-[48px] [background:#fff1f2] rounded-[14px] flex items-center justify-center mb-5">{p.icon}</div>
+                <h3 className="text-[18px] font-extrabold text-[#0f172a] mb-2.5">{p.title}</h3>
+                <p className="text-[15px] text-[#64748b] leading-[1.65] m-0">{p.desc}</p>
               </div>)}
           </div>
         </div>
       </section>
 
       {/* ══ TABS ══ */}
-      <section className="workout-timing-inline-63">
-        <div className="workout-timing-inline-64">
-          <div className="workout-timing-inline-65">
-            <span className="workout-timing-inline-66">How It Works</span>
-            <h2 style={{
-            letterSpacing: -1.5
-          }} className="workout-timing-inline-67">Everything in one flow.</h2>
+      <section className="[background:#fff] py-24 px-0 [border-top:1px_solid_#f1f5f9]">
+        <div className="max-w-[1200px] my-0 mx-auto py-0 px-8">
+          <div className="text-center max-w-[680px] mt-0 mr-auto mb-16 ml-auto">
+            <span className="[background:#fef3c7] text-[#d97706] text-[10px] font-bold py-1 px-3.5 rounded-[100px] uppercase tracking-[0.12em] inline-block mb-4">How It Works</span>
+            <h2 className="text-[44px] font-black text-[#0f172a] mt-0 mr-0 mb-4 ml-0 leading-[1.1] tracking-[-1.5px]">Everything in one flow.</h2>
           </div>
 
-          <div className="workout-timing-inline-68">
-            <div className="workout-timing-inline-69">
+          <div className="[background:#0f172a] rounded-[32px] overflow-hidden max-w-[960px] my-0 mx-auto [box-shadow:0_40px_80px_rgba(0,0,0,0.3)]">
+            <div className="flex gap-2 [border-bottom:1px_solid_rgba(255,255,255,0.08)] p-4">
               {tabs.map((t, i) => <button key={i} onClick={() => setActiveTab(i)} style={{
               border: `1px solid ${activeTab === i ? 'rgba(255,255,255,0.12)' : 'transparent'}`,
               background: activeTab === i ? 'rgba(255,255,255,0.08)' : 'transparent'
-            }} className="workout-timing-inline-70">
+            }} className="flex-1 flex flex-col items-center gap-2 py-5 px-3 rounded-2xl cursor-pointer [transition:all_0.2s]">
                   <div style={{
                 background: activeTab === i ? '#d97706' : 'rgba(255,255,255,0.05)',
                 color: activeTab === i ? '#fff' : '#64748b'
-              }} className="workout-timing-inline-71">{tabIcons[i]}</div>
+              }} className="w-[44px] h-[44px] rounded-[50%] flex items-center justify-center">{tabIcons[i]}</div>
                   <span style={{
                 color: activeTab === i ? '#fff' : '#475569'
-              }} className="workout-timing-inline-72">{t.label}</span>
-                  <span className="workout-timing-inline-73">{t.sub}</span>
+              }} className="font-bold text-[15px]">{t.label}</span>
+                  <span className="text-[11px] text-[#475569] font-medium">{t.sub}</span>
                 </button>)}
             </div>
-            <div className="workout-timing-inline-74">
-              <div className="workout-timing-inline-75">
-                <h3 className="workout-timing-inline-76">{tabs[activeTab].title}</h3>
-                <p className="workout-timing-inline-77">{tabs[activeTab].desc}</p>
-                <ul className="workout-timing-inline-78">
-                  {tabs[activeTab].bullets.map((b, i) => <li key={i} className="workout-timing-inline-79">
-                      <CheckCircle2 size={17} color="#fbbf24" className="workout-timing-inline-80" /> {b}
+            <div className="p-12 flex gap-16 items-center">
+              <div className="flex-1">
+                <h3 className="text-[30px] font-black text-[#fff] mb-4 leading-[1.2]">{tabs[activeTab].title}</h3>
+                <p className="text-[16px] text-[#94a3b8] leading-[1.7] mb-8">{tabs[activeTab].desc}</p>
+                <ul className="[list-style:none] p-0 m-0 flex flex-col gap-3.5">
+                  {tabs[activeTab].bullets.map((b, i) => <li key={i} className="flex items-center gap-3 text-[14px] font-semibold text-[#cbd5e1]">
+                      <CheckCircle2 size={17} color="#fbbf24" className="[flex-shrink:0px]" /> {b}
                     </li>)}
                 </ul>
               </div>
-              <div className="workout-timing-inline-81">
+              <div className="w-[240px] [flex-shrink:0px] aspect-[4/3] [background:#1e293b] rounded-[20px] [border:5px_solid_#334155] flex flex-col items-center justify-center gap-3 [box-shadow:0_20px_60px_rgba(0,0,0,0.4)]">
                 <Timer size={40} color="#334155" />
-                <span className="workout-timing-inline-82">📷 App Timer Mockup</span>
+                <span className="text-[11px] font-bold uppercase tracking-[0.1em] text-[#475569] text-center py-0 px-3 leading-[1.5]">📷 App Timer Mockup</span>
               </div>
             </div>
           </div>
@@ -280,59 +260,53 @@ export const WorkoutTiming: React.FC<WorkoutTimingProps> = ({
       </section>
 
       {/* ══ SCENARIOS ══ */}
-      <section className="workout-timing-inline-83">
-        <div className="workout-timing-inline-84">
-          <div className="workout-timing-inline-85">
-            <span className="workout-timing-inline-86">Real Scenarios</span>
-            <h2 style={{
-            letterSpacing: -1.5
-          }} className="workout-timing-inline-87">Better workouts, automatically.</h2>
+      <section className="[background:#f8fafc] py-24 px-0 [border-top:1px_solid_#f1f5f9]">
+        <div className="max-w-[1200px] my-0 mx-auto py-0 px-8">
+          <div className="text-center max-w-[680px] mt-0 mr-auto mb-16 ml-auto">
+            <span className="[background:#fef3c7] text-[#d97706] text-[10px] font-bold py-1 px-3.5 rounded-[100px] uppercase tracking-[0.12em] inline-block mb-4">Real Scenarios</span>
+            <h2 className="text-[44px] font-black text-[#0f172a] m-0 leading-[1.1] tracking-[-1.5px]">Better workouts, automatically.</h2>
           </div>
-          <div className="workout-timing-inline-88">
-            {scenarios.map((s, i) => <div key={i} className="workout-timing-inline-89">
-                <div className="workout-timing-inline-90">{s.icon}</div>
-                <h3 className="workout-timing-inline-91">{s.title}</h3>
-                <p className="workout-timing-inline-92">{s.desc}</p>
+          <div className="grid [grid-template-columns:repeat(3,1fr)] gap-6 max-w-[1100px] my-0 mx-auto">
+            {scenarios.map((s, i) => <div key={i} className="[background:#fff] p-7 rounded-[20px] [border:1px_solid_#f1f5f9] [box-shadow:0_2px_16px_rgba(0,0,0,0.02)]">
+                <div className="w-[40px] h-[40px] [background:#f8fafc] rounded-[10px] flex items-center justify-center mb-5">{s.icon}</div>
+                <h3 className="text-[15px] font-extrabold text-[#0f172a] mb-2">{s.title}</h3>
+                <p className="text-[13px] text-[#64748b] leading-[1.65] m-0">{s.desc}</p>
               </div>)}
           </div>
         </div>
       </section>
 
       {/* ══ FAQ ══ */}
-      <section className="workout-timing-inline-93">
-        <div className="workout-timing-inline-94">
-          <h2 style={{
-          letterSpacing: -1.5
-        }} className="workout-timing-inline-95">Frequently asked</h2>
-          <div className="workout-timing-inline-96">
-            {faqs.map((f, i) => <div key={i} className="workout-timing-inline-97">
-                <button onClick={() => setOpenFaq(openFaq === i ? null : i)} className="workout-timing-inline-98">
+      <section className="[background:#fff] py-24 px-0 [border-top:1px_solid_#f1f5f9]">
+        <div className="max-w-[720px] my-0 mx-auto py-0 px-8">
+          <h2 className="text-[44px] font-black text-[#0f172a] text-center mb-12 tracking-[-1.5px]">Frequently asked</h2>
+          <div className="flex flex-col gap-3">
+            {faqs.map((f, i) => <div key={i} className="[background:#f8fafc] [border:1px_solid_#e2e8f0] rounded-[18px] overflow-hidden [box-shadow:0_2px_10px_rgba(0,0,0,0.02)]">
+                <button onClick={() => setOpenFaq(openFaq === i ? null : i)} className="w-full py-5 px-6 text-left flex justify-between items-center font-bold text-[15px] text-[#0f172a] [background:none] [border:none] cursor-pointer">
                   {f.q}
                   <ChevronDown size={20} color="#94a3b8" style={{
                 transform: openFaq === i ? 'rotate(180deg)' : 'none'
-              }} className="workout-timing-inline-99" />
+              }} className="[transition:transform_0.2s] [flex-shrink:0px]" />
                 </button>
-                {openFaq === i && <div className="workout-timing-inline-100">{f.a}</div>}
+                {openFaq === i && <div className="pt-0 pr-6 pb-5 pl-6 text-[15px] text-[#64748b] leading-[1.7]">{f.a}</div>}
               </div>)}
           </div>
         </div>
       </section>
 
       {/* ══ CTA ══ */}
-      <section className="workout-timing-inline-101">
-        <div className="workout-timing-inline-102">
-          <div className="workout-timing-inline-103">
+      <section className="[background:linear-gradient(135deg,#92400e_0%,#78350f_100%)] py-24 px-8 text-center">
+        <div className="max-w-[680px] my-0 mx-auto text-[#fff]">
+          <div className="w-[64px] h-[64px] [background:rgba(255,255,255,0.12)] rounded-[50%] flex items-center justify-center mt-0 mr-auto mb-8 ml-auto">
             <Clock size={30} color="#fff" />
           </div>
-          <h2 style={{
-          letterSpacing: -1.5
-        }} className="workout-timing-inline-104">Make every set count.</h2>
-          <p className="workout-timing-inline-105">Upgrade your members' experience with smart logging and auto-timers, driving better results and higher retention.</p>
-          <div className="workout-timing-inline-106">
-            <button className="workout-timing-inline-107">
-              Start Free Trial <ArrowRight size={17} className="workout-timing-inline-108" />
+          <h2 className="text-[48px] font-black mb-5 leading-[1.1] tracking-[-1.5px]">Make every set count.</h2>
+          <p className="text-[18px] text-[#fcd34d] leading-[1.7] mb-10">Upgrade your members' experience with smart logging and auto-timers, driving better results and higher retention.</p>
+          <div className="flex gap-4 justify-center flex-wrap mb-6">
+            <button className="py-4 px-9 [background:#fff] text-[#92400e] [border:none] rounded-[14px] text-[15px] font-extrabold cursor-pointer [box-shadow:0_8px_32px_rgba(0,0,0,0.15)]">
+              Start Free Trial <ArrowRight size={17} className="inline [vertical-align:middle] ml-1.5" />
             </button>
-            <button className="workout-timing-inline-109">Talk to Sales</button>
+            <button className="py-4 px-9 [background:transparent] text-[#fff] [border:2px_solid_rgba(255,255,255,0.35)] rounded-[14px] text-[15px] font-bold cursor-pointer">Talk to Sales</button>
           </div>
         </div>
       </section>

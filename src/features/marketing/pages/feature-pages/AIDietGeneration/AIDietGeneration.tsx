@@ -1,10 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { ArrowRight, CheckCircle2, ChevronDown, BrainCircuit, Utensils, Carrot, Settings2, Activity, Heart, Beef } from 'lucide-react';
-import { Navbar, Footer } from '../Home';
-import "./AIDietGeneration.css";
-export interface AIDietGenerationProps {
-  onBack: () => void;
-}
+import { Navbar, Footer } from '@/features/marketing/pages/Home/Home';
 const painPoints = [{
   icon: <Utensils size={22} color="#f87171" />,
   title: "Manual diet plans take hours",
@@ -63,144 +59,136 @@ const faqs = [{
   q: "How do members track what they actually ate?",
   a: "Members simply open their daily plan in the app and check off the meals they ate. If they went off-plan, they can log custom calories which updates their daily progress bar."
 }];
-export const AIDietGeneration: React.FC<AIDietGenerationProps> = ({
-  onBack
-}) => {
+export const AIDietGeneration: React.FC = () => {
   const [activeTab, setActiveTab] = useState(0);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
   const tabIcons = [<BrainCircuit size={20} />, <Settings2 size={20} />, <Utensils size={20} />];
-  return <div className="aidiet-generation-inline-1">
+  return <div className="[background:#fff] min-h-screen [font-family:Inter,Segoe_UI,sans-serif]">
       <Navbar onLogin={() => {}} />
 
       {/* ══ HERO — Emerald / Teal gradient ══ */}
-      <section className="aidiet-generation-inline-2">
-        <div className="aidiet-generation-inline-3" />
-        <div className="aidiet-generation-inline-4" />
+      <section className="[background:linear-gradient(135deg,#064e3b_0%,#059669_50%,#10b981_100%)] text-[#fff] pt-35 pb-25 relative overflow-hidden">
+        <div className="absolute top-[-20%] right-[-5%] w-[600px] h-[600px] rounded-[50%] [background:rgba(167,243,208,0.15)] [filter:blur(120px)] pointer-events-none" />
+        <div className="absolute bottom-[-10%] left-[5%] w-[400px] h-[400px] rounded-[50%] [background:rgba(52,211,153,0.2)] [filter:blur(90px)] pointer-events-none" />
 
-        <div className="aidiet-generation-inline-5">
-          <div className="aidiet-generation-inline-6">
+        <div className="max-w-[1200px] my-0 mx-auto py-0 px-8 relative z-1">
+          <div className="grid [grid-template-columns:1fr_1fr] gap-20 items-center">
 
             {/* Left */}
             <div>
-              <div className="aidiet-generation-inline-7">
-                <span className="aidiet-generation-inline-8" />
+              <div className="inline-flex items-center gap-2 [background:rgba(255,255,255,0.1)] [border:1px_solid_rgba(255,255,255,0.18)] py-1.5 px-4 rounded-[100px] text-[11px] font-bold uppercase tracking-[0.1em] mb-6 text-[#d1fae5]">
+                <span className="w-[7px] h-[7px] rounded-[50%] [background:#6ee7b7] inline-block" />
                 AI Diet Generation
               </div>
 
-              <h1 style={{
-              letterSpacing: -2
-            }} className="aidiet-generation-inline-9">
+              <h1 className="text-[60px] font-black leading-[1.08] mt-0 mr-0 mb-6 ml-0 text-[#fff] tracking-[-2px]">
                 Custom diets.{' '}
-                <span className="aidiet-generation-inline-10">
+                <span className="[background:linear-gradient(90deg,#6ee7b7,#ecfdf5)] [webkit-background-clip:text] [webkit-text-fill-color:transparent]">
                   In 10 seconds.
                 </span>
               </h1>
 
-              <p className="aidiet-generation-inline-11">
+              <p className="text-[18px] leading-[1.7] text-[#ecfdf5] mb-10 max-w-[480px]">
                 Stop wasting hours on Excel. Let our AI engine generate hyper-personalized meal plans based on macros, allergies, and local cuisine preferences instantly.
               </p>
 
-              <div className="aidiet-generation-inline-12">
-                <button className="aidiet-generation-inline-13">
+              <div className="flex gap-4 mb-9 flex-wrap">
+                <button className="py-3.5 px-8 [background:#059669] text-[#fff] [border:none] rounded-[14px] text-[15px] font-bold cursor-pointer flex items-center gap-2 [box-shadow:0_8px_32px_rgba(5,150,105,0.4)]">
                   Start Free Trial <ArrowRight size={18} />
                 </button>
-                <button className="aidiet-generation-inline-14">
+                <button className="py-3.5 px-8 [background:transparent] text-[#fff] [border:1.5px_solid_rgba(255,255,255,0.28)] rounded-[14px] text-[15px] font-bold cursor-pointer">
                   See a sample diet
                 </button>
               </div>
 
-              <div className="aidiet-generation-inline-15">
-                {['Precise Macro Splitting', 'Smart Food Swaps', 'Grocery Lists'].map(t => <span key={t} className="aidiet-generation-inline-16">
+              <div className="flex gap-6 flex-wrap">
+                {['Precise Macro Splitting', 'Smart Food Swaps', 'Grocery Lists'].map(t => <span key={t} className="flex items-center gap-1.5 text-[13px] font-semibold text-[#d1fae5]">
                     <CheckCircle2 size={14} color="#6ee7b7" /> {t}
                   </span>)}
               </div>
             </div>
 
             {/* Right — App Mockup for Diet */}
-            <div className="aidiet-generation-inline-17">
-              <div className="aidiet-generation-inline-18">
-                <div className="aidiet-generation-inline-19"></div>
+            <div className="flex justify-center relative">
+              <div className="w-[280px] [background:#1e293b] rounded-[40px] p-2 [box-shadow:0_40px_80px_rgba(0,0,0,0.5)] relative [border:2px_solid_#334155]">
+                <div className="absolute top-2 left-[50%] [transform:translateX(-50%)] w-[100px] h-[24px] [background:#000] [border-bottom-left-radius:16px] [border-bottom-right-radius:16px] z-10"></div>
                 
-                <div className="aidiet-generation-inline-20">
+                <div className="[background:#f8fafc] rounded-[32px] overflow-hidden h-[580px] relative flex flex-col">
                   {/* Header */}
-                  <div className="aidiet-generation-inline-21">
-                    <div className="aidiet-generation-inline-22">Today's Target</div>
-                    <div className="aidiet-generation-inline-23">
-                      <div className="aidiet-generation-inline-24">2,200</div>
-                      <div className="aidiet-generation-inline-25">kcal</div>
+                  <div className="[background:#059669] pt-12 pr-5 pb-6 pl-5 text-[#fff]">
+                    <div className="text-[12px] font-semibold text-[rgba(255,255,255,0.8)] mb-1">Today's Target</div>
+                    <div className="flex items-baseline gap-1 mb-4">
+                      <div className="text-[32px] font-extrabold">2,200</div>
+                      <div className="text-[14px] text-[rgba(255,255,255,0.8)]">kcal</div>
                     </div>
                     
                     {/* Macros */}
-                    <div className="aidiet-generation-inline-26">
-                       <div className="aidiet-generation-inline-27">
-                         <div className="aidiet-generation-inline-28">Protein</div>
-                         <div className="aidiet-generation-inline-29">150g</div>
+                    <div className="grid [grid-template-columns:repeat(3,1fr)] gap-2">
+                       <div className="[background:rgba(255,255,255,0.15)] p-2 rounded-lg text-center">
+                         <div className="text-[10px] uppercase text-[#a7f3d0]">Protein</div>
+                         <div className="text-[14px] font-bold">150g</div>
                        </div>
-                       <div className="aidiet-generation-inline-30">
-                         <div className="aidiet-generation-inline-31">Carbs</div>
-                         <div className="aidiet-generation-inline-32">220g</div>
+                       <div className="[background:rgba(255,255,255,0.15)] p-2 rounded-lg text-center">
+                         <div className="text-[10px] uppercase text-[#a7f3d0]">Carbs</div>
+                         <div className="text-[14px] font-bold">220g</div>
                        </div>
-                       <div className="aidiet-generation-inline-33">
-                         <div className="aidiet-generation-inline-34">Fat</div>
-                         <div className="aidiet-generation-inline-35">80g</div>
+                       <div className="[background:rgba(255,255,255,0.15)] p-2 rounded-lg text-center">
+                         <div className="text-[10px] uppercase text-[#a7f3d0]">Fat</div>
+                         <div className="text-[14px] font-bold">80g</div>
                        </div>
                     </div>
                   </div>
 
                   {/* Meals Area */}
-                  <div className="aidiet-generation-inline-36">
+                  <div className="p-5 flex-1 overflow-y-auto">
                     
                     {/* Meal 1 */}
-                    <div className="aidiet-generation-inline-37">
-                      <div className="aidiet-generation-inline-38">Breakfast</div>
-                      <div className="aidiet-generation-inline-39">Oatmeal & Whey</div>
-                      <div className="aidiet-generation-inline-40">50g Oats, 1 scoop Whey, 10g Almonds</div>
-                      <div className="aidiet-generation-inline-41">
-                        <div className="aidiet-generation-inline-42">380 kcal</div>
-                        <button className="aidiet-generation-inline-43">Swap</button>
+                    <div className="[background:#fff] p-4 rounded-2xl [border:1px_solid_#e2e8f0] mb-3 relative">
+                      <div className="text-[11px] font-bold text-[#059669] mb-1 uppercase tracking-[0.05em]">Breakfast</div>
+                      <div className="text-[14px] font-extrabold text-[#0f172a] mb-1">Oatmeal & Whey</div>
+                      <div className="text-[12px] text-[#64748b] mb-3">50g Oats, 1 scoop Whey, 10g Almonds</div>
+                      <div className="flex justify-between items-center">
+                        <div className="text-[12px] font-bold text-[#0f172a]">380 kcal</div>
+                        <button className="text-[11px] font-bold text-[#3b82f6] [background:#eff6ff] [border:none] py-1 px-2.5 rounded-[100px]">Swap</button>
                       </div>
                     </div>
 
                     {/* Meal 2 */}
-                    <div className="aidiet-generation-inline-44">
-                      <div className="aidiet-generation-inline-45"><CheckCircle2 size={20} /></div>
-                      <div className="aidiet-generation-inline-46">Lunch</div>
-                      <div className="aidiet-generation-inline-47">Grilled Chicken Salad</div>
-                      <div className="aidiet-generation-inline-48">150g Breast, Mixed greens, Olive oil</div>
-                      <div className="aidiet-generation-inline-49">420 kcal</div>
+                    <div className="[background:#fff] p-4 rounded-2xl [border:1px_solid_#10b981] [box-shadow:0_4px_12px_rgba(16,185,129,0.1)] mb-3 relative">
+                      <div className="absolute top-3 right-3 text-[#10b981]"><CheckCircle2 size={20} /></div>
+                      <div className="text-[11px] font-bold text-[#059669] mb-1 uppercase tracking-[0.05em]">Lunch</div>
+                      <div className="text-[14px] font-extrabold text-[#0f172a] mb-1">Grilled Chicken Salad</div>
+                      <div className="text-[12px] text-[#64748b] mb-3">150g Breast, Mixed greens, Olive oil</div>
+                      <div className="text-[12px] font-bold text-[#0f172a]">420 kcal</div>
                     </div>
 
                     {/* Meal 3 */}
-                    <div className="aidiet-generation-inline-50">
-                      <div className="aidiet-generation-inline-51">Dinner</div>
-                      <div className="aidiet-generation-inline-52">Salmon & Quinoa</div>
-                      <div className="aidiet-generation-inline-53">120g Salmon, 100g Quinoa, Asparagus</div>
-                      <div className="aidiet-generation-inline-54">
-                        <div className="aidiet-generation-inline-55">550 kcal</div>
-                        <button className="aidiet-generation-inline-56">Swap</button>
+                    <div className="[background:#fff] p-4 rounded-2xl [border:1px_solid_#e2e8f0] mb-3 relative">
+                      <div className="text-[11px] font-bold text-[#059669] mb-1 uppercase tracking-[0.05em]">Dinner</div>
+                      <div className="text-[14px] font-extrabold text-[#0f172a] mb-1">Salmon & Quinoa</div>
+                      <div className="text-[12px] text-[#64748b] mb-3">120g Salmon, 100g Quinoa, Asparagus</div>
+                      <div className="flex justify-between items-center">
+                        <div className="text-[12px] font-bold text-[#0f172a]">550 kcal</div>
+                        <button className="text-[11px] font-bold text-[#3b82f6] [background:#eff6ff] [border:none] py-1 px-2.5 rounded-[100px]">Swap</button>
                       </div>
                     </div>
 
                   </div>
                 </div>
               </div>
-              <div style={{
-              zIndex: -1
-            }} className="aidiet-generation-inline-57" />
-              <div style={{
-              zIndex: -1
-            }} className="aidiet-generation-inline-58" />
+              <div className="absolute right-5 top-[20%] w-[160px] h-[160px] rounded-[50%] [background:#10b981] [filter:blur(60px)] opacity-40 -z-1" />
+              <div className="absolute left-0 bottom-5 w-[200px] h-[200px] rounded-[50%] [background:#059669] [filter:blur(70px)] opacity-30 -z-1" />
             </div>
           </div>
         </div>
       </section>
 
       {/* ══ STAT ROW ══ */}
-      <div className="aidiet-generation-inline-59">
-        <div className="aidiet-generation-inline-60">
+      <div className="[background:#fff] [border-bottom:1px_solid_#f1f5f9]">
+        <div className="max-w-[1100px] my-0 mx-auto py-0 px-8 grid [grid-template-columns:repeat(4,1fr)] gap-0">
           {[{
           val: '10s',
           label: 'To generate a weekly plan'
@@ -215,74 +203,68 @@ export const AIDietGeneration: React.FC<AIDietGenerationProps> = ({
           label: 'Math required'
         }].map((s, i) => <div key={i} style={{
           borderRight: i < 3 ? '1px solid #f1f5f9' : 'none'
-        }} className="aidiet-generation-inline-61">
-              <div style={{
-            letterSpacing: -1
-          }} className="aidiet-generation-inline-62">{s.val}</div>
-              <div className="aidiet-generation-inline-63">{s.label}</div>
+        }} className="py-8 px-6 text-center">
+              <div className="text-[34px] font-black text-[#10b981] tracking-[-1px]">{s.val}</div>
+              <div className="text-[13px] text-[#64748b] font-semibold mt-1">{s.label}</div>
             </div>)}
         </div>
       </div>
 
       {/* ══ PAIN POINTS ══ */}
-      <section className="aidiet-generation-inline-64">
-        <div className="aidiet-generation-inline-65">
-          <div className="aidiet-generation-inline-66">
-            <span className="aidiet-generation-inline-67">The Problem</span>
-            <h2 style={{
-            letterSpacing: -1.5
-          }} className="aidiet-generation-inline-68">Nutrition is the bottleneck.</h2>
-            <p className="aidiet-generation-inline-69">Diet is 70% of the result, but writing custom meal plans for 100 different members is a mathematical nightmare for your trainers. So they give up and hand out generic PDFs.</p>
+      <section className="[background:#f8fafc] py-24 px-0">
+        <div className="max-w-[1200px] my-0 mx-auto py-0 px-8">
+          <div className="text-center max-w-[680px] mt-0 mr-auto mb-16 ml-auto">
+            <span className="[background:#fee2e2] text-[#dc2626] text-[10px] font-bold py-1 px-3.5 rounded-[100px] uppercase tracking-[0.12em] inline-block mb-4">The Problem</span>
+            <h2 className="text-[44px] font-black text-[#0f172a] mt-0 mr-0 mb-4 ml-0 leading-[1.1] tracking-[-1.5px]">Nutrition is the bottleneck.</h2>
+            <p className="text-[18px] text-[#64748b] leading-[1.7]">Diet is 70% of the result, but writing custom meal plans for 100 different members is a mathematical nightmare for your trainers. So they give up and hand out generic PDFs.</p>
           </div>
-          <div className="aidiet-generation-inline-70">
-            {painPoints.map((p, i) => <div key={i} className="aidiet-generation-inline-71">
-                <div className="aidiet-generation-inline-72">{p.icon}</div>
-                <h3 className="aidiet-generation-inline-73">{p.title}</h3>
-                <p className="aidiet-generation-inline-74">{p.desc}</p>
+          <div className="grid [grid-template-columns:repeat(3,1fr)] gap-6 max-w-[1000px] my-0 mx-auto">
+            {painPoints.map((p, i) => <div key={i} className="[background:#fff] p-8 rounded-[20px] [border:1px_solid_#fee2e2] [box-shadow:0_4px_20px_rgba(0,0,0,0.03)]">
+                <div className="w-[48px] h-[48px] [background:#fff1f2] rounded-[14px] flex items-center justify-center mb-5">{p.icon}</div>
+                <h3 className="text-[18px] font-extrabold text-[#0f172a] mb-2.5">{p.title}</h3>
+                <p className="text-[15px] text-[#64748b] leading-[1.65] m-0">{p.desc}</p>
               </div>)}
           </div>
         </div>
       </section>
 
       {/* ══ TABS ══ */}
-      <section className="aidiet-generation-inline-75">
-        <div className="aidiet-generation-inline-76">
-          <div className="aidiet-generation-inline-77">
-            <span className="aidiet-generation-inline-78">How It Works</span>
-            <h2 style={{
-            letterSpacing: -1.5
-          }} className="aidiet-generation-inline-79">Let the machine do the math.</h2>
+      <section className="[background:#fff] py-24 px-0 [border-top:1px_solid_#f1f5f9]">
+        <div className="max-w-[1200px] my-0 mx-auto py-0 px-8">
+          <div className="text-center max-w-[680px] mt-0 mr-auto mb-16 ml-auto">
+            <span className="[background:#d1fae5] text-[#059669] text-[10px] font-bold py-1 px-3.5 rounded-[100px] uppercase tracking-[0.12em] inline-block mb-4">How It Works</span>
+            <h2 className="text-[44px] font-black text-[#0f172a] mt-0 mr-0 mb-4 ml-0 leading-[1.1] tracking-[-1.5px]">Let the machine do the math.</h2>
           </div>
 
-          <div className="aidiet-generation-inline-80">
-            <div className="aidiet-generation-inline-81">
+          <div className="[background:#0f172a] rounded-[32px] overflow-hidden max-w-[960px] my-0 mx-auto [box-shadow:0_40px_80px_rgba(0,0,0,0.3)]">
+            <div className="flex gap-2 [border-bottom:1px_solid_rgba(255,255,255,0.08)] p-4">
               {tabs.map((t, i) => <button key={i} onClick={() => setActiveTab(i)} style={{
               border: `1px solid ${activeTab === i ? 'rgba(255,255,255,0.12)' : 'transparent'}`,
               background: activeTab === i ? 'rgba(255,255,255,0.08)' : 'transparent'
-            }} className="aidiet-generation-inline-82">
+            }} className="flex-1 flex flex-col items-center gap-2 py-5 px-3 rounded-2xl cursor-pointer [transition:all_0.2s]">
                   <div style={{
                 background: activeTab === i ? '#10b981' : 'rgba(255,255,255,0.05)',
                 color: activeTab === i ? '#fff' : '#64748b'
-              }} className="aidiet-generation-inline-83">{tabIcons[i]}</div>
+              }} className="w-[44px] h-[44px] rounded-[50%] flex items-center justify-center">{tabIcons[i]}</div>
                   <span style={{
                 color: activeTab === i ? '#fff' : '#475569'
-              }} className="aidiet-generation-inline-84">{t.label}</span>
-                  <span className="aidiet-generation-inline-85">{t.sub}</span>
+              }} className="font-bold text-[15px]">{t.label}</span>
+                  <span className="text-[11px] text-[#475569] font-medium">{t.sub}</span>
                 </button>)}
             </div>
-            <div className="aidiet-generation-inline-86">
-              <div className="aidiet-generation-inline-87">
-                <h3 className="aidiet-generation-inline-88">{tabs[activeTab].title}</h3>
-                <p className="aidiet-generation-inline-89">{tabs[activeTab].desc}</p>
-                <ul className="aidiet-generation-inline-90">
-                  {tabs[activeTab].bullets.map((b, i) => <li key={i} className="aidiet-generation-inline-91">
-                      <CheckCircle2 size={17} color="#6ee7b7" className="aidiet-generation-inline-92" /> {b}
+            <div className="p-12 flex gap-16 items-center">
+              <div className="flex-1">
+                <h3 className="text-[30px] font-black text-[#fff] mb-4 leading-[1.2]">{tabs[activeTab].title}</h3>
+                <p className="text-[16px] text-[#94a3b8] leading-[1.7] mb-8">{tabs[activeTab].desc}</p>
+                <ul className="[list-style:none] p-0 m-0 flex flex-col gap-3.5">
+                  {tabs[activeTab].bullets.map((b, i) => <li key={i} className="flex items-center gap-3 text-[14px] font-semibold text-[#cbd5e1]">
+                      <CheckCircle2 size={17} color="#6ee7b7" className="[flex-shrink:0px]" /> {b}
                     </li>)}
                 </ul>
               </div>
-              <div className="aidiet-generation-inline-93">
+              <div className="w-[240px] [flex-shrink:0px] aspect-[4/3] [background:#1e293b] rounded-[20px] [border:5px_solid_#334155] flex flex-col items-center justify-center gap-3 [box-shadow:0_20px_60px_rgba(0,0,0,0.4)]">
                 <BrainCircuit size={40} color="#334155" />
-                <span className="aidiet-generation-inline-94">📷 App Diet Plan</span>
+                <span className="text-[11px] font-bold uppercase tracking-[0.1em] text-[#475569] text-center py-0 px-3 leading-[1.5]">📷 App Diet Plan</span>
               </div>
             </div>
           </div>
@@ -290,59 +272,53 @@ export const AIDietGeneration: React.FC<AIDietGenerationProps> = ({
       </section>
 
       {/* ══ SCENARIOS ══ */}
-      <section className="aidiet-generation-inline-95">
-        <div className="aidiet-generation-inline-96">
-          <div className="aidiet-generation-inline-97">
-            <span className="aidiet-generation-inline-98">Real Scenarios</span>
-            <h2 style={{
-            letterSpacing: -1.5
-          }} className="aidiet-generation-inline-99">Built for real life.</h2>
+      <section className="[background:#f8fafc] py-24 px-0 [border-top:1px_solid_#f1f5f9]">
+        <div className="max-w-[1200px] my-0 mx-auto py-0 px-8">
+          <div className="text-center max-w-[680px] mt-0 mr-auto mb-16 ml-auto">
+            <span className="[background:#d1fae5] text-[#059669] text-[10px] font-bold py-1 px-3.5 rounded-[100px] uppercase tracking-[0.12em] inline-block mb-4">Real Scenarios</span>
+            <h2 className="text-[44px] font-black text-[#0f172a] m-0 leading-[1.1] tracking-[-1.5px]">Built for real life.</h2>
           </div>
-          <div className="aidiet-generation-inline-100">
-            {scenarios.map((s, i) => <div key={i} className="aidiet-generation-inline-101">
-                <div className="aidiet-generation-inline-102">{s.icon}</div>
-                <h3 className="aidiet-generation-inline-103">{s.title}</h3>
-                <p className="aidiet-generation-inline-104">{s.desc}</p>
+          <div className="grid [grid-template-columns:repeat(3,1fr)] gap-6 max-w-[1100px] my-0 mx-auto">
+            {scenarios.map((s, i) => <div key={i} className="[background:#fff] p-7 rounded-[20px] [border:1px_solid_#f1f5f9] [box-shadow:0_2px_16px_rgba(0,0,0,0.02)]">
+                <div className="w-[40px] h-[40px] [background:#f8fafc] rounded-[10px] flex items-center justify-center mb-5">{s.icon}</div>
+                <h3 className="text-[15px] font-extrabold text-[#0f172a] mb-2">{s.title}</h3>
+                <p className="text-[13px] text-[#64748b] leading-[1.65] m-0">{s.desc}</p>
               </div>)}
           </div>
         </div>
       </section>
 
       {/* ══ FAQ ══ */}
-      <section className="aidiet-generation-inline-105">
-        <div className="aidiet-generation-inline-106">
-          <h2 style={{
-          letterSpacing: -1.5
-        }} className="aidiet-generation-inline-107">Frequently asked</h2>
-          <div className="aidiet-generation-inline-108">
-            {faqs.map((f, i) => <div key={i} className="aidiet-generation-inline-109">
-                <button onClick={() => setOpenFaq(openFaq === i ? null : i)} className="aidiet-generation-inline-110">
+      <section className="[background:#fff] py-24 px-0 [border-top:1px_solid_#f1f5f9]">
+        <div className="max-w-[720px] my-0 mx-auto py-0 px-8">
+          <h2 className="text-[44px] font-black text-[#0f172a] text-center mb-12 tracking-[-1.5px]">Frequently asked</h2>
+          <div className="flex flex-col gap-3">
+            {faqs.map((f, i) => <div key={i} className="[background:#f8fafc] [border:1px_solid_#e2e8f0] rounded-[18px] overflow-hidden [box-shadow:0_2px_10px_rgba(0,0,0,0.02)]">
+                <button onClick={() => setOpenFaq(openFaq === i ? null : i)} className="w-full py-5 px-6 text-left flex justify-between items-center font-bold text-[15px] text-[#0f172a] [background:none] [border:none] cursor-pointer">
                   {f.q}
                   <ChevronDown size={20} color="#94a3b8" style={{
                 transform: openFaq === i ? 'rotate(180deg)' : 'none'
-              }} className="aidiet-generation-inline-111" />
+              }} className="[transition:transform_0.2s] [flex-shrink:0px]" />
                 </button>
-                {openFaq === i && <div className="aidiet-generation-inline-112">{f.a}</div>}
+                {openFaq === i && <div className="pt-0 pr-6 pb-5 pl-6 text-[15px] text-[#64748b] leading-[1.7]">{f.a}</div>}
               </div>)}
           </div>
         </div>
       </section>
 
       {/* ══ CTA ══ */}
-      <section className="aidiet-generation-inline-113">
-        <div className="aidiet-generation-inline-114">
-          <div className="aidiet-generation-inline-115">
+      <section className="[background:linear-gradient(135deg,#064e3b_0%,#065f46_100%)] py-24 px-8 text-center">
+        <div className="max-w-[680px] my-0 mx-auto text-[#fff]">
+          <div className="w-[64px] h-[64px] [background:rgba(255,255,255,0.12)] rounded-[50%] flex items-center justify-center mt-0 mr-auto mb-8 ml-auto">
             <BrainCircuit size={30} color="#fff" />
           </div>
-          <h2 style={{
-          letterSpacing: -1.5
-        }} className="aidiet-generation-inline-116">Scale your PT business.</h2>
-          <p className="aidiet-generation-inline-117">Deliver high-quality, customized nutrition plans to hundreds of members without spending your entire weekend in Excel.</p>
-          <div className="aidiet-generation-inline-118">
-            <button className="aidiet-generation-inline-119">
-              Start Free Trial <ArrowRight size={17} className="aidiet-generation-inline-120" />
+          <h2 className="text-[48px] font-black mb-5 leading-[1.1] tracking-[-1.5px]">Scale your PT business.</h2>
+          <p className="text-[18px] text-[#a7f3d0] leading-[1.7] mb-10">Deliver high-quality, customized nutrition plans to hundreds of members without spending your entire weekend in Excel.</p>
+          <div className="flex gap-4 justify-center flex-wrap mb-6">
+            <button className="py-4 px-9 [background:#fff] text-[#064e3b] [border:none] rounded-[14px] text-[15px] font-extrabold cursor-pointer [box-shadow:0_8px_32px_rgba(0,0,0,0.15)]">
+              Start Free Trial <ArrowRight size={17} className="inline [vertical-align:middle] ml-1.5" />
             </button>
-            <button className="aidiet-generation-inline-121">See a Demo</button>
+            <button className="py-4 px-9 [background:transparent] text-[#fff] [border:2px_solid_rgba(255,255,255,0.35)] rounded-[14px] text-[15px] font-bold cursor-pointer">See a Demo</button>
           </div>
         </div>
       </section>

@@ -1,7 +1,7 @@
-import type { AppDispatch } from "../store";
-import { getPlansApi, createPlanApi, deletePlanApi } from "../../services/apis/planApis";
-import { fetchPlansStart, fetchPlansSuccess, fetchPlansFailure } from "../slices/planSlice";
-import { showSnackbar } from "../slices/snackbarSlice";
+import type { AppDispatch } from "@/app/store";
+import { getPlansApi, createPlanApi, deletePlanApi } from "./planApi";
+import { fetchPlansStart, fetchPlansSuccess, fetchPlansFailure } from "./planSlice";
+import { showSnackbar } from "@/components/GlobalSnackbar/snackbarSlice";
 
 export const fetchPlansAction = () => async (dispatch: AppDispatch) => {
   dispatch(fetchPlansStart());

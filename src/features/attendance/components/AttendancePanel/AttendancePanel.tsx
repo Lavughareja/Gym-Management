@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Search, History, Loader } from "lucide-react";
-import { useAppDispatch, useAppSelector } from "../../utils/reduxHooks";
-import { fetchLiveAttendanceAction } from "../../redux/actions/attendanceActions";
+import { useAppDispatch, useAppSelector } from "@/app/hooks";
+import { fetchLiveAttendanceAction } from "@/features/attendance/attendanceActions";
 
 const AttendancePanel: React.FC = () => {
   const dispatch = useAppDispatch();
@@ -20,38 +20,37 @@ const AttendancePanel: React.FC = () => {
 
   return (
     <div className="page-container">
-      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 24, flexWrap: "wrap", gap: 12 }}>
+      <div className="flex items-center justify-between mb-6 flex-wrap gap-3">
         <div>
           <h2 className="page-title">Live Attendance</h2>
           <p className="page-subtitle">Real-time biometric check-ins</p>
         </div>
-        <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+        <div className="flex items-center gap-2">
           <div className="pulse-indicator">
             <div className="pulse-dot"></div>
           </div>
-          <span style={{ fontSize: "0.875rem", color: "var(--text-secondary)", fontWeight: 500 }}>Live Feed Active</span>
+          <span className="text-[0.875rem] text-[color:var(--text-secondary)] font-medium">Live Feed Active</span>
         </div>
       </div>
 
-      <div className="gym-card" style={{ padding: "12px 16px", marginBottom: 20, display: "flex", alignItems: "center", gap: 10 }}>
+      <div className="gym-card py-3 px-4 mb-5 flex items-center gap-2.5">
         <Search size={16} style={{ color: "var(--text-muted)", flexShrink: 0 }} />
-        <input
+        <input className="[border:none] [outline:none] [background:transparent] text-[0.9rem] text-[color:var(--text-primary)] w-full"
           value={attendanceSearch}
           onChange={e => setAttendanceSearch(e.target.value)}
           placeholder="Search attendance by member name…"
-          style={{ border: "none", outline: "none", background: "transparent", fontSize: "0.9rem", color: "var(--text-primary)", width: "100%" }}
         />
       </div>
 
-      <div className="gym-card" style={{ padding: 0, overflow: "hidden" }}>
-        <div style={{ padding: "16px 20px", borderBottom: "1px solid var(--border-color)", background: "var(--bg-secondary)", display: "flex", alignItems: "center", gap: 10 }}>
+      <div className="gym-card p-0 overflow-hidden">
+        <div className="py-4 px-5 [border-bottom:1px_solid_var(--border-color)] [background:var(--bg-secondary)] flex items-center gap-2.5">
           <History size={18} style={{ color: "var(--primary)" }} />
-          <h3 style={{ fontSize: "1rem", fontWeight: 700, color: "var(--text-primary)" }}>Recent Scans</h3>
+          <h3 className="text-[1rem] font-bold text-[color:var(--text-primary)]">Recent Scans</h3>
           {loading && events.length === 0 && <Loader size={16} style={{ animation: "spin 1s linear infinite", marginLeft: "auto", color: "var(--primary)" }} />}
         </div>
-        <div style={{ maxHeight: "calc(100vh - 300px)", overflowY: "auto" }}>
+        <div className="max-h-[calc(100vh_-_300px)] overflow-y-auto">
           {filteredEvents.length === 0 ? (
-            <div style={{ padding: "40px", textAlign: "center", color: "var(--text-muted)" }}>
+            <div className="p-10 text-center text-[color:var(--text-muted)]">
               No recent attendance records found.
             </div>
           ) : (
@@ -67,17 +66,17 @@ const AttendancePanel: React.FC = () => {
               }
 
               return (
-                <div key={index} style={{ padding: "16px 20px", borderBottom: "1px solid var(--border-color)", display: "flex", alignItems: "center", justifyContent: "space-between", animation: "slideIn 0.3s ease forwards" }}>
-                  <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
-                    <div className="checkin-avatar" style={{ background: "var(--primary-light)", color: "var(--primary)" }}>
+                <div className="py-4 px-5 [border-bottom:1px_solid_var(--border-color)] flex items-center justify-between [animation:slideIn_0.3s_ease_forwards]" key={index}>
+                  <div className="flex items-center gap-4">
+                    <div className="checkin-avatar [background:var(--primary-light)] text-[color:var(--primary)]">
                       {record.avatar || "??"}
                     </div>
                     <div>
-                      <h4 style={{ margin: 0, fontSize: "0.95rem", fontWeight: 600, color: "var(--text-primary)" }}>{record.memberName}</h4>
-                      <p style={{ margin: "4px 0 0 0", fontSize: "0.8rem", color: "var(--text-muted)" }}>{record.time}</p>
+                      <h4 className="m-0 text-[0.95rem] font-semibold text-[color:var(--text-primary)]">{record.memberName}</h4>
+                      <p className="mt-1 mr-0 mb-0 ml-0 text-[0.8rem] text-[color:var(--text-muted)]">{record.time}</p>
                     </div>
                   </div>
-                  <span style={{ fontSize: "0.75rem", fontWeight: 600, color: statusColor, background: statusBg, padding: "4px 10px", borderRadius: 12 }}>
+                  <span className="text-[0.75rem] font-semibold py-1 px-2.5 rounded-xl" style={{ color: statusColor, background: statusBg }}>
                     {statusLabel}
                   </span>
                 </div>

@@ -42,8 +42,7 @@ export const MembersFilter: React.FC<MembersFilterProps> = ({ searchTerm, setSea
               placeholder="Search by ID, Name, Phone, or Email..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full h-full pr-3 rounded-lg border border-slate-200 focus:border-slate-300 outline-none transition-all text-[13px] text-slate-700 bg-white placeholder:text-slate-400"
-              style={{ paddingLeft: '34px' }}
+              className="w-full h-full pr-3 rounded-lg border border-slate-200 focus:border-slate-300 outline-none transition-all text-[13px] text-slate-700 bg-white placeholder:text-slate-400 pl-8.5"
             />
           </div>
         </div>

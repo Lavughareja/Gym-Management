@@ -75,4 +75,16 @@ export const apiRoutes = {
   demoRequests: '/demo-requests',
   demoRequestStatus: '/demo-requests/:id/status',
   startTrial: '/demo-requests/:id/start-trial',
+
+  // ── Profile ───────────────────────────────────────────────────────────────
+  currentUser: '/auth/me',
+  updateProfile: '/auth/profile',
+
+  // ── Trials ────────────────────────────────────────────────────────────────
+  trials: '/trials',
+
+  // ── Dashboard ─────────────────────────────────────────────────────────────
+  dashboardOverview: '/dashboard/overview',
+  trainerOverview: '/dashboard/trainer-overview',
+  managerOverview: '/dashboard/manager-overview',
 } as const;

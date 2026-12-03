@@ -1,8 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { X, Loader2, CheckCircle2 } from 'lucide-react';
-import { useAppDispatch, useAppSelector } from '../../../utils/reduxHooks';
-import { addMemberAction } from '../../../redux/actions/memberActions';
-import { fetchDevicesAction } from '../../../redux/actions/deviceActions';
+import { useAppDispatch, useAppSelector } from '@/app/hooks';
+import { addMemberAction } from '@/features/members/memberActions';
+import { fetchDevicesAction } from '@/features/devices/deviceActions';
 
 interface Props {
   onClose: () => void;
@@ -128,40 +128,23 @@ export const AddMemberModal: React.FC<Props> = ({ onClose, onSave }) => {
   };
 
   return (
-    <div style={{
-      position: 'fixed', inset: 0,
-      background: 'rgba(0,0,0,0.45)',
-      zIndex: 1000,
-      display: 'flex', alignItems: 'center', justifyContent: 'center',
-      padding: 16,
-    }}>
-      <div style={{
-        background: '#fff',
-        borderRadius: 18,
-        width: '100%',
-        maxWidth: 520,
-        maxHeight: '90vh',
-        display: 'flex',
-        flexDirection: 'column',
-        overflow: 'hidden',
-        boxShadow: '0 8px 40px rgba(0,0,0,0.18)',
-      }}>
+    <div className="fixed inset-0 [background:rgba(0,0,0,0.45)] z-1000 flex items-center justify-center p-4">
+      <div className="[background:#fff] rounded-[18px] w-full max-w-[520px] max-h-[90vh] flex flex-col overflow-hidden [box-shadow:0_8px_40px_rgba(0,0,0,0.18)]">
         {/* Header */}
-        <div style={{ padding: '24px 28px 0', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-          <h2 style={{ fontSize: 20, fontWeight: 800, color: '#0f172a', margin: 0 }}>Add New Member</h2>
-          <button
+        <div className="pt-6 pr-7 pb-0 pl-7 flex items-center justify-between">
+          <h2 className="text-[20px] font-extrabold text-[#0f172a] m-0">Add New Member</h2>
+          <button className="[background:none] [border:none] cursor-pointer text-[#94a3b8] p-1 flex items-center"
             onClick={onClose}
-            style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#94a3b8', padding: 4, display: 'flex', alignItems: 'center' }}
           >
             <X size={22} />
           </button>
         </div>
 
         {/* Scrollable body */}
-        <div style={{ flex: 1, overflowY: 'auto', padding: '20px 28px' }}>
+        <div className="flex-1 overflow-y-auto py-5 px-7">
 
           {/* Full Name */}
-          <div style={{ marginBottom: 18 }}>
+          <div className="mb-4.5">
             <label style={labelStyle}>Full Name</label>
             <input
               style={inputStyle}
@@ -172,7 +155,7 @@ export const AddMemberModal: React.FC<Props> = ({ onClose, onSave }) => {
           </div>
 
           {/* Email */}
-          <div style={{ marginBottom: 18 }}>
+          <div className="mb-4.5">
             <label style={labelStyle}>Email Address</label>
             <input
               style={inputStyle}
@@ -184,7 +167,7 @@ export const AddMemberModal: React.FC<Props> = ({ onClose, onSave }) => {
           </div>
 
           {/* Mobile */}
-          <div style={{ marginBottom: 18 }}>
+          <div className="mb-4.5">
             <label style={labelStyle}>Mobile Number</label>
             <input
               style={inputStyle}
@@ -196,7 +179,7 @@ export const AddMemberModal: React.FC<Props> = ({ onClose, onSave }) => {
           </div>
 
           {/* Date of Birth */}
-          <div style={{ marginBottom: 18 }}>
+          <div className="mb-4.5">
             <label style={labelStyle}>Date of Birth</label>
             <input
               style={inputStyle}
@@ -207,7 +190,7 @@ export const AddMemberModal: React.FC<Props> = ({ onClose, onSave }) => {
           </div>
 
           {/* Blood Group */}
-          <div style={{ marginBottom: 18 }}>
+          <div className="mb-4.5">
             <label style={labelStyle}>Blood Group</label>
             <select style={inputStyle} value={form.bloodGroup} onChange={set('bloodGroup')}>
               <option value="">Select Blood Group</option>
@@ -216,7 +199,7 @@ export const AddMemberModal: React.FC<Props> = ({ onClose, onSave }) => {
           </div>
 
           {/* Emergency Contact */}
-          <div style={{ marginBottom: 18 }}>
+          <div className="mb-4.5">
             <label style={labelStyle}>Emergency Contact</label>
             <input
               style={inputStyle}
@@ -228,7 +211,7 @@ export const AddMemberModal: React.FC<Props> = ({ onClose, onSave }) => {
           </div>
 
           {/* Plan Selection */}
-          <div style={{ marginBottom: 18 }}>
+          <div className="mb-4.5">
             <label style={labelStyle}>Membership Plan</label>
             <select
               style={inputStyle}
@@ -251,7 +234,7 @@ export const AddMemberModal: React.FC<Props> = ({ onClose, onSave }) => {
           </div>
 
           {/* Start Date + Extra Days in one row */}
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 14, marginBottom: 18 }}>
+          <div className="grid [grid-template-columns:1fr_1fr] gap-3.5 mb-4.5">
             <div>
               <label style={labelStyle}>Start Date</label>
               <input
@@ -275,7 +258,7 @@ export const AddMemberModal: React.FC<Props> = ({ onClose, onSave }) => {
           </div>
 
           {/* Auto-calculated End Date */}
-          <div style={{ marginBottom: 18 }}>
+          <div className="mb-4.5">
             <label style={labelStyle}>End Date (Auto Calculated)</label>
             <input
               style={{ ...inputStyle, background: '#f0fdf4', border: '1.5px solid #bbf7d0', color: '#15803d', fontWeight: 700, cursor: 'not-allowed' }}
@@ -287,7 +270,7 @@ export const AddMemberModal: React.FC<Props> = ({ onClose, onSave }) => {
           </div>
 
           {/* Amount Paid */}
-          <div style={{ marginBottom: 18 }}>
+          <div className="mb-4.5">
             <label style={labelStyle}>Amount Paid (₹)</label>
             <input
               style={inputStyle}
@@ -300,7 +283,7 @@ export const AddMemberModal: React.FC<Props> = ({ onClose, onSave }) => {
           </div>
 
           {/* Biometric Device User ID + Device */}
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 14, marginBottom: 8 }}>
+          <div className="grid [grid-template-columns:1fr_1fr] gap-3.5 mb-2">
             <div>
               <label style={labelStyle}>Device User ID</label>
               <input
@@ -331,15 +314,15 @@ export const AddMemberModal: React.FC<Props> = ({ onClose, onSave }) => {
 
           {/* Created Result */}
           {createdResult && (
-            <div style={{ marginTop: 14, padding: '12px 14px', background: '#f0fdf4', border: '1px solid #bbf7d0', borderRadius: 10, color: '#166534', fontSize: 13 }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontWeight: 700, marginBottom: 4 }}>
+            <div className="mt-3.5 py-3 px-3.5 [background:#f0fdf4] [border:1px_solid_#bbf7d0] rounded-[10px] text-[#166534] text-[13px]">
+              <div className="flex items-center gap-1.5 font-bold mb-1">
                 <CheckCircle2 size={16} /> Member Created
               </div>
               {createdResult.user?.deviceUserId !== undefined && (
                 <div>Device User ID: <strong>{createdResult.user.deviceUserId}</strong></div>
               )}
               {createdResult.machineSync && (
-                <div style={{ marginTop: 2 }}>
+                <div className="mt-0.5">
                   Machine Sync: <strong>{typeof createdResult.machineSync === 'string' ? createdResult.machineSync : createdResult.machineSync.status || (createdResult.machineSync.success ? 'Synced' : 'Failed')}</strong>
                   {createdResult.machineSync.message ? ` — ${createdResult.machineSync.message}` : ''}
                 </div>
@@ -349,68 +332,32 @@ export const AddMemberModal: React.FC<Props> = ({ onClose, onSave }) => {
 
           {/* Error */}
           {error && (
-            <div style={{ marginTop: 12, padding: '10px 14px', background: '#fef2f2', border: '1px solid #fecaca', borderRadius: 8, color: '#dc2626', fontSize: 13, fontWeight: 500 }}>
+            <div className="mt-3 py-2.5 px-3.5 [background:#fef2f2] [border:1px_solid_#fecaca] rounded-lg text-[#dc2626] text-[13px] font-medium">
               {error}
             </div>
           )}
         </div>
 
         {/* Footer buttons */}
-        <div style={{ padding: '16px 28px 24px', display: 'flex', gap: 12 }}>
+        <div className="pt-4 pr-7 pb-6 pl-7 flex gap-3">
           {createdResult ? (
-            <button
+            <button className="flex-1 py-3.25 px-0 [background:#16a34a] text-[#fff] [border:none] rounded-[10px] text-[15px] font-bold cursor-pointer"
               onClick={() => onSave(createdResult)}
-              style={{
-                flex: 1,
-                padding: '13px 0',
-                background: '#16a34a',
-                color: '#fff',
-                border: 'none',
-                borderRadius: 10,
-                fontSize: 15,
-                fontWeight: 700,
-                cursor: 'pointer',
-              }}
             >
               Done
             </button>
           ) : (
             <>
-              <button
+              <button className="flex-1 py-3.25 px-0 text-[#fff] [border:none] rounded-[10px] text-[15px] font-bold flex items-center justify-center gap-2"
                 onClick={handleSubmit}
                 disabled={loading}
-                style={{
-                  flex: 1,
-                  padding: '13px 0',
-                  background: loading ? '#93c5fd' : '#2563eb',
-                  color: '#fff',
-                  border: 'none',
-                  borderRadius: 10,
-                  fontSize: 15,
-                  fontWeight: 700,
-                  cursor: loading ? 'not-allowed' : 'pointer',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  gap: 8,
-                }}
+                style={{ background: loading ? '#93c5fd' : '#2563eb', cursor: loading ? 'not-allowed' : 'pointer' }}
               >
                 {loading && <Loader2 size={16} style={{ animation: 'spin 1s linear infinite' }} />}
                 {loading ? 'Adding...' : 'Add Member'}
               </button>
-              <button
+              <button className="flex-1 py-3.25 px-0 [background:#fff] text-[#2563eb] [border:1.5px_solid_#2563eb] rounded-[10px] text-[15px] font-bold cursor-pointer"
                 onClick={onClose}
-                style={{
-                  flex: 1,
-                  padding: '13px 0',
-                  background: '#fff',
-                  color: '#2563eb',
-                  border: '1.5px solid #2563eb',
-                  borderRadius: 10,
-                  fontSize: 15,
-                  fontWeight: 700,
-                  cursor: 'pointer',
-                }}
               >
                 Cancel
               </button>

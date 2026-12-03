@@ -4,13 +4,11 @@ import {
   LayoutDashboard, 
   Dumbbell, 
   LogOut, 
-  ChevronLeft, 
-  ChevronRight,
   BookOpen,
   MessageSquare
 } from "lucide-react";
-import type { AppDispatch } from "../../redux/store";
-import { saLogout } from "../redux/slices/superAdminSlice";
+import type { AppDispatch } from "@/app/store";
+import { saLogout } from "@/features/super-admin/superAdminSlice";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // SuperAdminLayout — Sidebar + topbar shell for all super admin pages
@@ -33,7 +31,7 @@ const NAV_ITEMS: { id: NavTab; label: string; icon: React.ReactNode }[] = [
 
 const SuperAdminLayout: React.FC<SuperAdminLayoutProps> = ({ children }) => {
   const [activeTab, setActiveTab] = useState<NavTab>("dashboard");
-  const [sidebarOpen, setSidebarOpen] = useState(true);
+  const sidebarOpen = true;
   const dispatch = useDispatch<AppDispatch>();
 
   const handleLogout = () => {
@@ -50,11 +48,11 @@ const SuperAdminLayout: React.FC<SuperAdminLayoutProps> = ({ children }) => {
         {/* Logo */}
         <div style={styles.logo}>
           <div style={styles.logoIcon}>
-            <img src="/gym_logo.png" alt="Logo" style={{ height: 44, width: "auto", maxWidth: 70, objectFit: "contain", display: "block" }} />
+            <img className="h-[44px] w-auto max-w-[70px] object-contain block" src="/gym_logo.png" alt="Logo" />
           </div>
           {sidebarOpen && (
             <span style={styles.logoText}>
-              Gym<span style={{ color: '#3b82f6' }}>Invite</span>
+              Gym<span className="text-[#3b82f6]">Invite</span>
             </span>
           )}
         </div>

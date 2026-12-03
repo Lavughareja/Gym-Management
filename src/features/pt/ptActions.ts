@@ -1,5 +1,5 @@
-import type { AppDispatch, RootState } from "../store";
-import { showSnackbar } from "../slices/snackbarSlice";
+import type { AppDispatch, RootState } from "@/app/store";
+import { showSnackbar } from "@/components/GlobalSnackbar/snackbarSlice";
 import {
   ptRequestStart,
   ptRequestFailure,
@@ -17,7 +17,7 @@ import {
   addMeasurement,
   removeMeasurement,
   clearMemberPtData,
-} from "../slices/ptSlice";
+} from "./ptSlice";
 import {
   assignPtApi,
   removePtAssignmentApi,
@@ -35,7 +35,7 @@ import {
   createPtMeasurementApi,
   getPtMeasurementsApi,
   deletePtMeasurementApi,
-} from "../../services/apis/ptApis";
+} from "./ptApi";
 
 // ── Assignment Thunks ──────────────────────────────────────────────────────
 

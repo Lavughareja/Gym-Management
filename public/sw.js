@@ -37,8 +37,8 @@ self.addEventListener("message", (event) => {
           const randomMsg = WATER_MESSAGES[Math.floor(Math.random() * WATER_MESSAGES.length)];
           self.registration.showNotification("💧 Time to Drink Water!", {
             body: randomMsg,
-            icon: "/logo.png",
-            badge: "/logo.png",
+            icon: "/gym_logo.png",
+            badge: "/gym_logo.png",
             vibrate: [200, 100, 200],
             requireInteraction: true,
             data: { url: "/" }

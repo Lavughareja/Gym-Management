@@ -1,6 +1,6 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { Calendar, Bell } from 'lucide-react';
-import { getEventMessagesApi } from '../../services/apis/eventMessageApis';
+import { getEventMessagesApi } from '@/features/announcements/eventMessageApi';
 
 const EventsViewPanel = () => {
   const [events, setEvents] = useState<any[]>([]);
@@ -35,28 +35,22 @@ const EventsViewPanel = () => {
         {loading ? (
           <p>Loading...</p>
         ) : events.length === 0 ? (
-          <div style={{ textAlign: 'center', padding: '40px', color: 'var(--text-muted)' }}>
+          <div className="text-center p-10 text-[color:var(--text-muted)]">
             <Bell size={32} style={{ opacity: 0.5, marginBottom: 16, margin: '0 auto' }} />
             <p>No recent announcements.</p>
           </div>
         ) : (
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+          <div className="flex flex-col gap-4">
             {events.map((ev: any) => (
-              <div key={ev._id} style={{ 
-                padding: 20, 
-                borderRadius: 12, 
-                background: 'var(--bg-secondary)', 
-                border: '1px solid var(--border-color)',
-                boxShadow: '0 4px 6px rgba(0,0,0,0.02)'
-              }}>
-                <h4 style={{ fontWeight: 700, fontSize: '1.2rem', marginBottom: 8, color: 'var(--primary)' }}>
+              <div className="p-5 rounded-xl [background:var(--bg-secondary)] [border:1px_solid_var(--border-color)] [box-shadow:0_4px_6px_rgba(0,0,0,0.02)]" key={ev._id}>
+                <h4 className="font-bold text-[1.2rem] mb-2 text-[color:var(--primary)]">
                   {ev.title}
                 </h4>
-                <p style={{ color: 'var(--text-primary)', marginBottom: 16, whiteSpace: 'pre-wrap', lineHeight: 1.6 }}>
+                <p className="text-[color:var(--text-primary)] mb-4 whitespace-pre-wrap leading-[1.6]">
                   {ev.message}
                 </p>
-                <div style={{ display: 'flex', gap: 16, fontSize: '0.85rem', color: 'var(--text-muted)' }}>
-                  <span style={{ display: 'flex', alignItems: 'center', gap: 6, fontWeight: 500 }}>
+                <div className="flex gap-4 text-[0.85rem] text-[color:var(--text-muted)]">
+                  <span className="flex items-center gap-1.5 font-medium">
                     <Calendar size={16} style={{ color: 'var(--primary)' }} /> 
                     {new Date(ev.scheduledDate).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}
                   </span>

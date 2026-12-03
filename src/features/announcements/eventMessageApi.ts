@@ -1,4 +1,4 @@
-import { AxiosInstance } from '../../axios/axiosInstance';
+import { AxiosInstance } from '@/services/axiosInstance';
 
 export const createEventMessageApi = async (data: { title: string; message: string; scheduledDate: string; sendNow: boolean }) => {
   return await AxiosInstance.post('/events', data);

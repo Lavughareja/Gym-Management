@@ -1,4 +1,4 @@
-import { AxiosInstance } from "../../axios/axiosInstance";
+import { AxiosInstance } from "@/services/axiosInstance";
 
 // ── Assignment APIs ────────────────────────────────────────────────────────
 export const assignPtApi = (data: { memberId: string; trainerId?: string }) =>

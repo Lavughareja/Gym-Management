@@ -1,8 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { Plus, Search } from 'lucide-react';
-import { AxiosInstance as api } from '../../../axios/axiosInstance';
-import { useAppDispatch, useAppSelector } from '../../../utils/reduxHooks';
-import { showSnackbar } from '../../../redux/slices/snackbarSlice';
+import { createTrialApi, getTrialsApi, markTrialConvertedApi } from '@/features/members/trialApi';
+import { addMemberApi } from '@/features/members/memberApi';
+import { useAppDispatch, useAppSelector } from '@/app/hooks';
+import { showSnackbar } from '@/components/GlobalSnackbar/snackbarSlice';
 
 const inputStyle: React.CSSProperties = {
   width: '100%', padding: '10px 14px', border: '1px solid var(--border-color)',
@@ -25,7 +26,7 @@ export default function TrialMembersPanel() {
   const fetchTrials = async () => {
     try {
       setLoading(true);
-      const res = await api.get('/trials');
+      const res = await getTrialsApi();
       setTrials(res.data.trials);
     } catch (err) {
       console.error(err);
@@ -42,7 +43,7 @@ export default function TrialMembersPanel() {
   const handleAddTrial = async (e: React.FormEvent) => {
     e.preventDefault();
     try {
-      await api.post('/trials', addForm);
+      await createTrialApi(addForm);
       dispatch(showSnackbar({ message: 'Trial member added successfully!', type: 'success' }));
       setShowAddModal(false);
       setAddForm({ name: '', phoneNumber: '', email: '', durationInDays: 2 });
@@ -77,9 +78,9 @@ export default function TrialMembersPanel() {
         amountPaid: Number(convertForm.amountPaid),
         startDate: convertForm.startDate
       };
-      await api.post('/members', payload);
+      await addMemberApi(payload);
       // 2. Mark trial as converted
-      await api.put(`/trials/${convertTrial._id}/status`);
+      await markTrialConvertedApi(convertTrial._id);
       
       dispatch(showSnackbar({ message: 'Successfully converted to member!', type: 'success' }));
       setShowConvertModal(false);
@@ -92,72 +93,69 @@ export default function TrialMembersPanel() {
   const filteredTrials = trials.filter(t => t.name.toLowerCase().includes(search.toLowerCase()) || t.phoneNumber.includes(search));
 
   const getStatusBadge = (status: string) => {
-    if (status === 'active') return <span style={{ padding: '4px 8px', background: '#dcfce7', color: '#166534', borderRadius: 20, fontSize: 12, fontWeight: 600 }}>Active</span>;
-    if (status === 'expired') return <span style={{ padding: '4px 8px', background: '#fee2e2', color: '#991b1b', borderRadius: 20, fontSize: 12, fontWeight: 600 }}>Expired</span>;
-    if (status === 'converted') return <span style={{ padding: '4px 8px', background: '#e0e7ff', color: '#3730a3', borderRadius: 20, fontSize: 12, fontWeight: 600 }}>Converted</span>;
+    if (status === 'active') return <span className="py-1 px-2 [background:#dcfce7] text-[#166534] rounded-[20px] text-[12px] font-semibold">Active</span>;
+    if (status === 'expired') return <span className="py-1 px-2 [background:#fee2e2] text-[#991b1b] rounded-[20px] text-[12px] font-semibold">Expired</span>;
+    if (status === 'converted') return <span className="py-1 px-2 [background:#e0e7ff] text-[#3730a3] rounded-[20px] text-[12px] font-semibold">Converted</span>;
     return null;
   };
 
   return (
-    <div style={{ padding: '28px 32px', minHeight: '100%', fontFamily: 'inherit', display: 'flex', flexDirection: 'column', gap: 24 }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 16, marginBottom: 4 }}>
+    <div className="py-7 px-8 min-h-full [font-family:inherit] flex flex-col gap-6">
+      <div className="flex justify-between items-center flex-wrap gap-4 mb-1">
         <div>
-          <h2 style={{ fontSize: 26, fontWeight: 800, color: '#0f172a', margin: '0 0 4px', letterSpacing: '-0.4px' }}>Trial Members</h2>
-          <p style={{ fontSize: 13, color: '#64748b', margin: 0, fontWeight: 500 }}>Track members on temporary trials</p>
+          <h2 className="text-[26px] font-extrabold text-[#0f172a] mt-0 mr-0 mb-1 ml-0 tracking-[-0.4px]">Trial Members</h2>
+          <p className="text-[13px] text-[#64748b] m-0 font-medium">Track members on temporary trials</p>
         </div>
-        <button 
+        <button className="py-2.25 px-5 [background:#4f46e5] [border:none] text-[#fff] rounded-[10px] text-[13px] font-bold cursor-pointer flex items-center gap-2 [box-shadow:0_4px_14px_rgba(79,70,229,0.3)]" 
           onClick={() => setShowAddModal(true)}
-          style={{ padding: '9px 20px', background: '#4f46e5', border: 'none', color: '#fff', borderRadius: 10, fontSize: 13, fontWeight: 700, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 8, boxShadow: '0 4px 14px rgba(79,70,229,0.3)' }}
         >
           <Plus size={16} /> Add Trial Member
         </button>
       </div>
 
-      <div style={{ background: 'var(--bg-secondary)', borderRadius: 16, border: '1px solid var(--border-color)', padding: 20 }}>
-        <div style={{ display: 'flex', alignItems: 'center', background: 'var(--bg-primary)', padding: '8px 16px', borderRadius: 8, border: '1px solid var(--border-color)', width: 300, marginBottom: 20 }}>
+      <div className="[background:var(--bg-secondary)] rounded-2xl [border:1px_solid_var(--border-color)] p-5">
+        <div className="flex items-center [background:var(--bg-primary)] py-2 px-4 rounded-lg [border:1px_solid_var(--border-color)] w-[300px] mb-5">
           <Search size={18} style={{ color: 'var(--text-muted)', marginRight: 8 }} />
-          <input 
+          <input className="[border:none] [background:none] [outline:none] w-full text-[color:var(--text-primary)]" 
             type="text" 
             placeholder="Search trials..." 
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            style={{ border: 'none', background: 'none', outline: 'none', width: '100%', color: 'var(--text-primary)' }}
           />
         </div>
 
         {loading ? (
-          <p style={{ color: 'var(--text-muted)' }}>Loading trials...</p>
+          <p className="text-[color:var(--text-muted)]">Loading trials...</p>
         ) : filteredTrials.length === 0 ? (
-          <p style={{ color: 'var(--text-muted)' }}>No trial members found.</p>
+          <p className="text-[color:var(--text-muted)]">No trial members found.</p>
         ) : (
-          <div style={{ overflowX: 'auto' }}>
-            <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left' }}>
+          <div className="overflow-x-auto">
+            <table className="w-full [border-collapse:collapse] text-left">
               <thead>
-                <tr style={{ borderBottom: '1px solid var(--border-color)' }}>
-                  <th style={{ padding: '12px 16px', color: 'var(--text-secondary)', fontWeight: 600, fontSize: 13 }}>Name</th>
-                  <th style={{ padding: '12px 16px', color: 'var(--text-secondary)', fontWeight: 600, fontSize: 13 }}>Contact</th>
-                  <th style={{ padding: '12px 16px', color: 'var(--text-secondary)', fontWeight: 600, fontSize: 13 }}>Start Date</th>
-                  <th style={{ padding: '12px 16px', color: 'var(--text-secondary)', fontWeight: 600, fontSize: 13 }}>End Date</th>
-                  <th style={{ padding: '12px 16px', color: 'var(--text-secondary)', fontWeight: 600, fontSize: 13 }}>Status</th>
-                  <th style={{ padding: '12px 16px', color: 'var(--text-secondary)', fontWeight: 600, fontSize: 13, textAlign: 'right' }}>Actions</th>
+                <tr className="[border-bottom:1px_solid_var(--border-color)]">
+                  <th className="py-3 px-4 text-[color:var(--text-secondary)] font-semibold text-[13px]">Name</th>
+                  <th className="py-3 px-4 text-[color:var(--text-secondary)] font-semibold text-[13px]">Contact</th>
+                  <th className="py-3 px-4 text-[color:var(--text-secondary)] font-semibold text-[13px]">Start Date</th>
+                  <th className="py-3 px-4 text-[color:var(--text-secondary)] font-semibold text-[13px]">End Date</th>
+                  <th className="py-3 px-4 text-[color:var(--text-secondary)] font-semibold text-[13px]">Status</th>
+                  <th className="py-3 px-4 text-[color:var(--text-secondary)] font-semibold text-[13px] text-right">Actions</th>
                 </tr>
               </thead>
               <tbody>
                 {filteredTrials.map(t => (
-                  <tr key={t._id} style={{ borderBottom: '1px solid var(--border-color)' }}>
-                    <td style={{ padding: '14px 16px', fontWeight: 600, color: 'var(--text-primary)' }}>{t.name}</td>
-                    <td style={{ padding: '14px 16px', color: 'var(--text-secondary)', fontSize: 14 }}>
+                  <tr className="[border-bottom:1px_solid_var(--border-color)]" key={t._id}>
+                    <td className="py-3.5 px-4 font-semibold text-[color:var(--text-primary)]">{t.name}</td>
+                    <td className="py-3.5 px-4 text-[color:var(--text-secondary)] text-[14px]">
                       <div>{t.phoneNumber}</div>
-                      {t.email && <div style={{ fontSize: 12, marginTop: 2 }}>{t.email}</div>}
+                      {t.email && <div className="text-[12px] mt-0.5">{t.email}</div>}
                     </td>
-                    <td style={{ padding: '14px 16px', color: 'var(--text-primary)', fontSize: 14 }}>{new Date(t.startDate).toLocaleDateString('en-GB')}</td>
-                    <td style={{ padding: '14px 16px', color: 'var(--text-primary)', fontSize: 14 }}>{new Date(t.endDate).toLocaleDateString('en-GB')}</td>
-                    <td style={{ padding: '14px 16px' }}>{getStatusBadge(t.status)}</td>
-                    <td style={{ padding: '14px 16px', textAlign: 'right' }}>
+                    <td className="py-3.5 px-4 text-[color:var(--text-primary)] text-[14px]">{new Date(t.startDate).toLocaleDateString('en-GB')}</td>
+                    <td className="py-3.5 px-4 text-[color:var(--text-primary)] text-[14px]">{new Date(t.endDate).toLocaleDateString('en-GB')}</td>
+                    <td className="py-3.5 px-4">{getStatusBadge(t.status)}</td>
+                    <td className="py-3.5 px-4 text-right">
                       {t.status !== 'converted' && (
-                        <button 
+                        <button className="py-1.5 px-3 [background:none] [border:1px_solid_var(--primary)] text-[color:var(--primary)] rounded-md cursor-pointer text-[13px] font-semibold" 
                           onClick={() => handleConvertClick(t)}
-                          style={{ padding: '6px 12px', background: 'none', border: '1px solid var(--primary)', color: 'var(--primary)', borderRadius: 6, cursor: 'pointer', fontSize: 13, fontWeight: 600 }}
                         >
                           Convert to Member
                         </button>
@@ -172,10 +170,10 @@ export default function TrialMembersPanel() {
       </div>
 
       {showAddModal && (
-        <div style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.5)', zIndex: 1000, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-          <div style={{ background: 'var(--bg-primary)', padding: 32, borderRadius: 20, width: '100%', maxWidth: 450, boxShadow: '0 20px 40px rgba(0,0,0,0.2)' }}>
-            <h3 style={{ margin: '0 0 20px', fontSize: 20 }}>Add Trial Member</h3>
-            <form onSubmit={handleAddTrial} style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+        <div className="fixed inset-0 [background:rgba(0,0,0,0.5)] z-1000 flex items-center justify-center">
+          <div className="[background:var(--bg-primary)] p-8 rounded-[20px] w-full max-w-[450px] [box-shadow:0_20px_40px_rgba(0,0,0,0.2)]">
+            <h3 className="mt-0 mr-0 mb-5 ml-0 text-[20px]">Add Trial Member</h3>
+            <form className="flex flex-col gap-4" onSubmit={handleAddTrial}>
               <div>
                 <label style={labelStyle}>Full Name *</label>
                 <input required style={inputStyle} value={addForm.name} onChange={e => setAddForm({...addForm, name: e.target.value})} placeholder="John Doe" />
@@ -192,9 +190,9 @@ export default function TrialMembersPanel() {
                 <label style={labelStyle}>Duration (Days) *</label>
                 <input required type="number" min="1" style={inputStyle} value={addForm.durationInDays || ''} onChange={e => setAddForm({...addForm, durationInDays: Number(e.target.value)})} placeholder="e.g. 3" />
               </div>
-              <div style={{ display: 'flex', gap: 12, marginTop: 10 }}>
-                <button type="button" onClick={() => setShowAddModal(false)} style={{ flex: 1, padding: '12px', background: 'var(--bg-secondary)', border: 'none', borderRadius: 8, cursor: 'pointer', fontWeight: 600, color: 'var(--text-primary)' }}>Cancel</button>
-                <button type="submit" style={{ flex: 1, padding: '12px', background: 'var(--primary)', color: '#fff', border: 'none', borderRadius: 8, cursor: 'pointer', fontWeight: 600 }}>Save Trial</button>
+              <div className="flex gap-3 mt-2.5">
+                <button className="flex-1 p-3 [background:var(--bg-secondary)] [border:none] rounded-lg cursor-pointer font-semibold text-[color:var(--text-primary)]" type="button" onClick={() => setShowAddModal(false)}>Cancel</button>
+                <button className="flex-1 p-3 [background:var(--primary)] text-[#fff] [border:none] rounded-lg cursor-pointer font-semibold" type="submit">Save Trial</button>
               </div>
             </form>
           </div>
@@ -202,10 +200,10 @@ export default function TrialMembersPanel() {
       )}
 
       {showConvertModal && convertTrial && (
-        <div style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.5)', zIndex: 1000, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-          <div style={{ background: 'var(--bg-primary)', padding: 32, borderRadius: 20, width: '100%', maxWidth: 450, boxShadow: '0 20px 40px rgba(0,0,0,0.2)' }}>
-            <h3 style={{ margin: '0 0 20px', fontSize: 20 }}>Convert {convertTrial.name}</h3>
-            <form onSubmit={handleConvertSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+        <div className="fixed inset-0 [background:rgba(0,0,0,0.5)] z-1000 flex items-center justify-center">
+          <div className="[background:var(--bg-primary)] p-8 rounded-[20px] w-full max-w-[450px] [box-shadow:0_20px_40px_rgba(0,0,0,0.2)]">
+            <h3 className="mt-0 mr-0 mb-5 ml-0 text-[20px]">Convert {convertTrial.name}</h3>
+            <form className="flex flex-col gap-4" onSubmit={handleConvertSubmit}>
               <div>
                 <label style={labelStyle}>Select Plan *</label>
                 <select required style={inputStyle} value={convertForm.planId} onChange={e => setConvertForm({...convertForm, planId: e.target.value})}>
@@ -223,9 +221,9 @@ export default function TrialMembersPanel() {
                 <label style={labelStyle}>Start Date *</label>
                 <input required type="date" style={inputStyle} value={convertForm.startDate} onChange={e => setConvertForm({...convertForm, startDate: e.target.value})} />
               </div>
-              <div style={{ display: 'flex', gap: 12, marginTop: 10 }}>
-                <button type="button" onClick={() => setShowConvertModal(false)} style={{ flex: 1, padding: '12px', background: 'var(--bg-secondary)', border: 'none', borderRadius: 8, cursor: 'pointer', fontWeight: 600, color: 'var(--text-primary)' }}>Cancel</button>
-                <button type="submit" style={{ flex: 1, padding: '12px', background: '#3730a3', color: '#fff', border: 'none', borderRadius: 8, cursor: 'pointer', fontWeight: 600 }}>Convert</button>
+              <div className="flex gap-3 mt-2.5">
+                <button className="flex-1 p-3 [background:var(--bg-secondary)] [border:none] rounded-lg cursor-pointer font-semibold text-[color:var(--text-primary)]" type="button" onClick={() => setShowConvertModal(false)}>Cancel</button>
+                <button className="flex-1 p-3 [background:#3730a3] text-[#fff] [border:none] rounded-lg cursor-pointer font-semibold" type="submit">Convert</button>
               </div>
             </form>
           </div>

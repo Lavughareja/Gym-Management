@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { Plus, X, Loader } from "lucide-react";
-import { useAppDispatch, useAppSelector } from "../../utils/reduxHooks";
-import { createPlanAction, deletePlanAction } from "../../redux/actions/planActions";
+import { useAppDispatch, useAppSelector } from "@/app/hooks";
+import { createPlanAction, deletePlanAction } from "@/features/plans/planActions";
 
 interface Props {
   gymName: string;
@@ -44,7 +44,7 @@ const PlansPanel: React.FC<Props> = ({ gymName }) => {
 
   return (
     <div className="page-container">
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 24, flexWrap: "wrap", gap: 12 }}>
+      <div className="flex justify-between items-center mb-6 flex-wrap gap-3">
         <div>
           <h2 className="page-title">Membership Plans</h2>
           <p className="page-subtitle">Plans currently active at {gymName}.</p>
@@ -58,26 +58,26 @@ const PlansPanel: React.FC<Props> = ({ gymName }) => {
 
       {showAddPlan && (
         <div style={overlayStyle}>
-          <div className="gym-card" style={{ maxWidth: 440, width: "100%", padding: "32px" }}>
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 20 }}>
-              <h3 style={{ fontSize: "1.1rem", fontWeight: 700 }}>Add New Plan</h3>
-              <button onClick={() => setShowAddPlan(false)} style={{ background: "none", border: "none", cursor: "pointer", color: "var(--text-muted)" }}><X size={20} /></button>
+          <div className="gym-card max-w-[440px] w-full p-8">
+            <div className="flex justify-between items-center mb-5">
+              <h3 className="text-[1.1rem] font-bold">Add New Plan</h3>
+              <button className="[background:none] [border:none] cursor-pointer text-[color:var(--text-muted)]" onClick={() => setShowAddPlan(false)}><X size={20} /></button>
             </div>
-            <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+            <div className="flex flex-col gap-3.5">
               <div>
                 <label className="form-label">Plan Name</label>
                 <input type="text" value={newPlan.name} onChange={e => setNewPlan({ ...newPlan, name: e.target.value })} placeholder="e.g. Gold Plan" className="form-input" />
               </div>
-              <div style={{ display: "flex", gap: 10 }}>
-                <div style={{ flex: 1 }}>
+              <div className="flex gap-2.5">
+                <div className="flex-1">
                   <label className="form-label">Level</label>
                   <input type="text" value={newPlan.level} onChange={e => setNewPlan({ ...newPlan, level: e.target.value })} placeholder="e.g. Advanced" className="form-input" />
                 </div>
-                <div style={{ flex: 1 }}>
+                <div className="flex-1">
                   <label className="form-label">Base Price</label>
                   <input type="number" value={newPlan.basePrice} onChange={e => setNewPlan({ ...newPlan, basePrice: e.target.value })} placeholder="e.g. 1999" className="form-input" />
                 </div>
-                <div style={{ flex: 1 }}>
+                <div className="flex-1">
                   <label className="form-label">Duration</label>
                   <select value={newPlan.durationMonths} onChange={e => setNewPlan({ ...newPlan, durationMonths: e.target.value })} className="form-input">
                     <option value="1">1 Month</option>
@@ -93,18 +93,17 @@ const PlansPanel: React.FC<Props> = ({ gymName }) => {
                   value={newPlan.features}
                   onChange={e => setNewPlan({ ...newPlan, features: e.target.value })}
                   placeholder="BMI Report, Personal Trainer..."
-                  className="form-input"
+                  className="form-input [resize:vertical] [font-family:inherit]"
                   rows={3}
-                  style={{ resize: "vertical", fontFamily: "inherit" }}
                 />
               </div>
-              <div style={{ display: "flex", gap: 10, marginTop: 8 }}>
-                <button className="btn-blue" style={{ flex: 1, justifyContent: "center" }}
+              <div className="flex gap-2.5 mt-2">
+                <button className="btn-blue flex-1 justify-center"
                   disabled={addingPlan}
                   onClick={handleCreatePlan}>
                   {addingPlan ? <Loader size={16} style={{ animation: "spin 1s linear infinite" }} /> : "Create Plan"}
                 </button>
-                <button className="btn-blue-outline" style={{ flex: 1, justifyContent: "center" }} onClick={() => setShowAddPlan(false)}>Cancel</button>
+                <button className="btn-blue-outline flex-1 justify-center" onClick={() => setShowAddPlan(false)}>Cancel</button>
               </div>
             </div>
           </div>
@@ -112,20 +111,20 @@ const PlansPanel: React.FC<Props> = ({ gymName }) => {
       )}
 
       {loading ? (
-        <div style={{ textAlign: "center", padding: "40px" }}><Loader size={32} style={{ animation: "spin 1s linear infinite", color: "var(--primary)" }} /></div>
+        <div className="text-center p-10"><Loader size={32} style={{ animation: "spin 1s linear infinite", color: "var(--primary)" }} /></div>
       ) : plans.length === 0 ? (
-        <p style={{ color: "var(--text-muted)" }}>No plans created yet. Add one to get started!</p>
+        <p className="text-[color:var(--text-muted)]">No plans created yet. Add one to get started!</p>
       ) : (
         <div className="pricing-grid">
           {plans.map((p: any) => (
-            <div key={p._id || p.id} className="gym-card pricing-card" style={{ borderTop: `3px solid var(--primary)` }}>
-              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start" }}>
+            <div key={p._id || p.id} className="gym-card pricing-card [border-top:3px_solid_var(--primary)]">
+              <div className="flex justify-between items-start">
                 <div>
                   <h3 className="plan-name">{p.name}</h3>
-                  <p style={{ fontSize: "0.75rem", color: "var(--text-muted)" }}>Level: {p.level}</p>
+                  <p className="text-[0.75rem] text-[color:var(--text-muted)]">Level: {p.level}</p>
                 </div>
                 {canEdit && (
-                  <button style={{ background: "none", border: "none", color: "var(--danger)", cursor: "pointer" }} onClick={() => {
+                  <button className="[background:none] [border:none] text-[color:var(--danger)] cursor-pointer" onClick={() => {
                     if (window.confirm("Delete this plan?")) {
                       dispatch(deletePlanAction(p._id || p.id));
                     }
@@ -135,10 +134,10 @@ const PlansPanel: React.FC<Props> = ({ gymName }) => {
                 )}
               </div>
               <div className="plan-price-wrapper">
-                <span className="plan-price" style={{ color: "var(--primary)" }}>₹{p.basePrice}</span>
+                <span className="plan-price text-[color:var(--primary)]">₹{p.basePrice}</span>
                 <span className="plan-period">/ {p.durationMonths} month(s)</span>
               </div>
-              <ul style={{ paddingLeft: 20, fontSize: "0.875rem", color: "var(--text-secondary)", marginTop: 10 }}>
+              <ul className="pl-5 text-[0.875rem] text-[color:var(--text-secondary)] mt-2.5">
                 {p.features?.map((f: string, i: number) => <li key={i}>{f}</li>)}
               </ul>
             </div>

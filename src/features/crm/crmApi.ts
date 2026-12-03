@@ -1,5 +1,5 @@
-import { AxiosInstance as api } from "../../axios/axiosInstance";
-import { apiRoutes } from "../../utils/ApiRoutes";
+import { AxiosInstance as api } from "@/services/axiosInstance";
+import { apiRoutes } from "@/services/apiRoutes";
 
 export const getCrmDashboardApi = async () => {
   return await api.get(apiRoutes.crmDashboard);

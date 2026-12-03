@@ -1,5 +1,5 @@
-import { AxiosInstance } from "../../axios/axiosInstance";
-import { apiRoutes } from "../../utils/ApiRoutes";
+import { AxiosInstance } from "@/services/axiosInstance";
+import { apiRoutes } from "@/services/apiRoutes";
 
 export const bulkImportMembersApi = async (formData: FormData) => {
   const response = await AxiosInstance.post(apiRoutes.bulkImportMembers, formData, {

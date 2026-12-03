@@ -1,9 +1,9 @@
 import React, { useEffect, useState } from "react";
-import { useAppDispatch, useAppSelector } from "../../utils/reduxHooks";
-import { fetchLeadsAction, deleteLeadAction } from "../../redux/actions/crmActions";
+import { useAppDispatch, useAppSelector } from "@/app/hooks";
+import { fetchLeadsAction, deleteLeadAction } from "@/features/crm/crmActions";
 import { Search, Plus, Edit, Trash2, Eye, RefreshCw } from "lucide-react";
-import CreateEditLeadModal from "./CreateEditLeadModal";
-import LeadDetailsModal from "./LeadDetailsModal";
+import CreateEditLeadModal from "@/features/crm/components/CreateEditLeadModal/CreateEditLeadModal";
+import LeadDetailsModal from "@/features/crm/components/LeadDetailsModal/LeadDetailsModal";
 
 const LeadList: React.FC = () => {
   const dispatch = useAppDispatch();
@@ -31,29 +31,27 @@ const LeadList: React.FC = () => {
 
   return (
     <div>
-      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 24, flexWrap: "wrap", gap: 12 }}>
-        <h3 style={{ fontSize: "1.25rem", fontWeight: 700, margin: 0, color: "var(--text-primary)" }}>Manage Leads</h3>
+      <div className="flex items-center justify-between mb-6 flex-wrap gap-3">
+        <h3 className="text-[1.25rem] font-bold m-0 text-[color:var(--text-primary)]">Manage Leads</h3>
         <button className="btn-blue" onClick={() => setShowCreateModal(true)}>
           <Plus size={16} /> Add Lead
         </button>
       </div>
 
-      <div className="gym-card" style={{ display: 'flex', gap: 15, marginBottom: 20, flexWrap: 'wrap', padding: "12px 16px", alignItems: "center" }}>
-        <div style={{ flex: 1, minWidth: 250, display: "flex", alignItems: "center", gap: 10 }}>
+      <div className="gym-card flex gap-3.75 mb-5 flex-wrap py-3 px-4 items-center">
+        <div className="flex-1 min-w-[250px] flex items-center gap-2.5">
           <Search size={16} style={{ color: "var(--text-muted)", flexShrink: 0 }} />
-          <input
+          <input className="[border:none] [outline:none] [background:transparent] text-[0.9rem] text-[color:var(--text-primary)] w-full"
             type="text"
             placeholder="Search leads by name, phone, email..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            style={{ border: "none", outline: "none", background: "transparent", fontSize: "0.9rem", color: "var(--text-primary)", width: "100%" }}
           />
         </div>
         <select 
-          className="form-control" 
+          className="form-control w-[150px]" 
           value={statusFilter} 
           onChange={(e) => setStatusFilter(e.target.value)}
-          style={{ width: 150 }}
         >
           <option value="">All Statuses</option>
           <option value="New">New</option>
@@ -65,16 +63,16 @@ const LeadList: React.FC = () => {
           <option value="Joined">Joined</option>
           <option value="Lost">Lost</option>
         </select>
-        <button className="btn-blue-outline" onClick={fetchLeads} style={{ padding: "8px 12px" }}>
+        <button className="btn-blue-outline py-2 px-3" onClick={fetchLeads}>
           <RefreshCw size={16} />
         </button>
       </div>
 
-      <div className="gym-card" style={{ padding: 0, overflow: "hidden" }}>
-        <div style={{ overflowX: "auto" }}>
-          <table className="gym-table" style={{ width: "100%", borderCollapse: "collapse" }}>
+      <div className="gym-card p-0 overflow-hidden">
+        <div className="overflow-x-auto">
+          <table className="gym-table w-full [border-collapse:collapse]">
             <thead>
-              <tr style={{ background: "var(--bg-secondary)", borderBottom: "1px solid var(--border-color)" }}>
+              <tr className="[background:var(--bg-secondary)] [border-bottom:1px_solid_var(--border-color)]">
               <th>Name</th>
               <th>Phone</th>
               <th>Source</th>
@@ -86,9 +84,9 @@ const LeadList: React.FC = () => {
           </thead>
           <tbody>
             {loading ? (
-              <tr><td colSpan={7} style={{ textAlign: 'center' }}>Loading leads...</td></tr>
+              <tr><td className="text-center" colSpan={7}>Loading leads...</td></tr>
             ) : leads.length === 0 ? (
-              <tr><td colSpan={7} style={{ textAlign: 'center' }}>No leads found.</td></tr>
+              <tr><td className="text-center" colSpan={7}>No leads found.</td></tr>
             ) : (
               leads.map((lead) => (
                 <tr key={lead._id}>

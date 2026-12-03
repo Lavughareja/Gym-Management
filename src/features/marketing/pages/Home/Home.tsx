@@ -1,36 +1,13 @@
 import React, { useState, useEffect } from 'react';
-import { AxiosInstance } from '../axios/axiosInstance';
+import { submitDemoRequestApi } from '@/features/marketing/demoRequestApi';
 import { Link, useNavigate } from 'react-router-dom';
-import '../components/landing/landing.css';
-import { fetchPublicFaqsApi } from '../SuperAdmin/services/superAdminApis';
+import './landing.css';
+import { fetchPublicFaqsApi } from '@/features/super-admin/superAdminApi';
 
 // Icons
-import { Users, UserCheck, CalendarCheck, Fingerprint, CreditCard, FileText, Dumbbell, Salad, Building2, LineChart, PieChart, MessageSquare, Mail, QrCode, ClipboardList, Target, Wallet, Banknote, Shield, Cloud, Smartphone, MessageCircle, Calendar, Video, FileSpreadsheet, Server, CheckCircle2, XCircle, Star, ChevronLeft, ChevronRight, Plus, Minus, ArrowRight, Play, TrendingUp, Activity, Send, Monitor, UserCog, Bell, ShieldCheck, BookOpen } from 'lucide-react';
+import { Users, UserCheck, CalendarCheck, Fingerprint, CreditCard, FileText, Dumbbell, Salad, LineChart, MessageSquare, Mail, QrCode, Target, Wallet, Shield, Cloud, Smartphone, MessageCircle, Calendar, Video, FileSpreadsheet, Server, CheckCircle2, XCircle, Star, ChevronLeft, ChevronRight, Plus, Minus, ArrowRight, Play, TrendingUp, Activity, Send, Monitor, UserCog, Bell, ShieldCheck, BookOpen } from 'lucide-react';
 
 /* ===================== DATA ===================== */
-import "./Home.css";
-const navLinks = [{
-  name: 'Features',
-  href: '/#features'
-}, {
-  name: 'Screenshots',
-  href: '/#screenshots'
-}, {
-  name: 'Pricing',
-  href: '/#pricing'
-}, {
-  name: 'Integrations',
-  href: '/#integrations'
-}, {
-  name: 'Testimonials',
-  href: '/#testimonials'
-}, {
-  name: 'FAQ',
-  href: '/#faq'
-}, {
-  name: 'Contact',
-  href: '/#contact'
-}];
 const features = [
 // Management & Staff
 {
@@ -253,81 +230,81 @@ const featuresMenu = {
   management: [{
     title: 'Member Management',
     desc: 'Complete profiles, history & tracking',
-    icon: <Users className="home-inline-1" />
+    icon: <Users className="w-[18px] h-[18px]" />
   }, {
     title: 'Trainer Management',
     desc: 'Assign trainers & calculate payouts',
-    icon: <UserCheck className="home-inline-2" />
+    icon: <UserCheck className="w-[18px] h-[18px]" />
   }, {
     title: 'PT Management',
     desc: 'Assign & track personal training',
-    icon: <UserCog className="home-inline-3" />
+    icon: <UserCog className="w-[18px] h-[18px]" />
   }, {
     title: 'Announcements',
     desc: 'Broadcast updates to members',
-    icon: <Bell className="home-inline-4" />
+    icon: <Bell className="w-[18px] h-[18px]" />
   }, {
     title: 'Role Permissions',
     desc: 'Granular access control',
-    icon: <Shield className="home-inline-5" />
+    icon: <Shield className="w-[18px] h-[18px]" />
   }, {
     title: 'Mobile Friendly',
     desc: 'Manage your gym on-the-go',
-    icon: <Smartphone className="home-inline-6" />
+    icon: <Smartphone className="w-[18px] h-[18px]" />
   }],
   operations: [{
     title: 'CRM & Leads',
     desc: 'Track inquiries & convert prospects',
-    icon: <Target className="home-inline-7" />
+    icon: <Target className="w-[18px] h-[18px]" />
   }, {
     title: 'Attendance Tracking',
     desc: 'Real-time tracking of visits',
-    icon: <CalendarCheck className="home-inline-8" />
+    icon: <CalendarCheck className="w-[18px] h-[18px]" />
   }, {
     title: 'Biometric & QR',
     desc: 'Fingerprint, face scanners & QR',
-    icon: <Fingerprint className="home-inline-9" />
+    icon: <Fingerprint className="w-[18px] h-[18px]" />
   }, {
     title: 'Workout Library',
     desc: 'Member exercise video tutorials',
-    icon: <Play className="home-inline-10" />
+    icon: <Play className="w-[18px] h-[18px]" />
   }, {
     title: 'Workout Timing',
     desc: 'Live workout logging & timing',
-    icon: <Activity className="home-inline-11" />
+    icon: <Activity className="w-[18px] h-[18px]" />
   }, {
     title: 'Daily Challenges',
     desc: 'Goals, streaks, and XP rewards',
-    icon: <ShieldCheck className="home-inline-12" />
+    icon: <ShieldCheck className="w-[18px] h-[18px]" />
   }, {
     title: 'AI Diet Generation',
     desc: 'Custom diets based on goals',
-    icon: <Salad className="home-inline-13" />
+    icon: <Salad className="w-[18px] h-[18px]" />
   }],
   billing: [{
     title: 'BMI & Macro Reports',
     desc: 'Progress photos & calories tracking',
-    icon: <FileSpreadsheet className="home-inline-14" />
+    icon: <FileSpreadsheet className="w-[18px] h-[18px]" />
   }, {
     title: 'Workout Plans',
     desc: 'Create custom exercise routines',
-    icon: <Dumbbell className="home-inline-15" />
+    icon: <Dumbbell className="w-[18px] h-[18px]" />
   }, {
     title: 'Payment Tracking',
     desc: 'Monitor dues & collect payments',
-    icon: <CreditCard className="home-inline-16" />
+    icon: <CreditCard className="w-[18px] h-[18px]" />
   }, {
     title: 'Invoices & Billing',
     desc: 'Automated billing & invoices',
-    icon: <FileText className="home-inline-17" />
+    icon: <FileText className="w-[18px] h-[18px]" />
   }, {
     title: 'Expense Tracking',
     desc: 'Log expenses to calculate profit',
-    icon: <Wallet className="home-inline-18" />
+    icon: <Wallet className="w-[18px] h-[18px]" />
   }, {
     title: 'Analytics & Reports',
     desc: 'Deep insights into revenue',
-    icon: <LineChart className="home-inline-19" />
+    icon: <LineChart className="w-[18px] h-[18px]" />
   }]
 };
 const primaryLinks = [{
@@ -338,28 +315,28 @@ const primaryLinks = [{
   href: '/#contact'
 }];
 const resourcesLinks = [{
-  href: '/?page=screenshots',
-  icon: <Monitor className="home-inline-20" />,
+  href: '/screenshots',
+  icon: <Monitor className="w-[18px] h-[18px]" />,
   title: 'Screenshots',
   desc: 'See every screen of the platform in detail'
 }, {
-  href: '/?page=integrations',
-  icon: <Cloud className="home-inline-21" />,
+  href: '/integrations',
+  icon: <Cloud className="w-[18px] h-[18px]" />,
   title: 'Integrations',
   desc: 'WhatsApp, Zoom, Stripe, Biometrics & more'
 }, {
-  href: '/?page=testimonials',
-  icon: <Star className="home-inline-22" />,
+  href: '/testimonials',
+  icon: <Star className="w-[18px] h-[18px]" />,
   title: 'Testimonials',
   desc: 'What gym owners say about GymInvite'
 }, {
   href: '/#faq',
-  icon: <MessageSquare className="home-inline-23" />,
+  icon: <MessageSquare className="w-[18px] h-[18px]" />,
   title: 'FAQ',
   desc: 'Common questions answered quickly'
 }, {
-  href: '/?page=blogs',
-  icon: <BookOpen className="home-inline-24" />,
+  href: '/blogs',
+  icon: <BookOpen className="w-[18px] h-[18px]" />,
   title: 'Blog',
   desc: 'Tips, updates, and gym management strategies'
 }];
@@ -405,8 +382,8 @@ export const Navbar: React.FC<{
       <div className="gc-container gc-navbar-container">
         <div className="gc-navbar-inner">
           {/* Logo */}
-          <div className="gc-navbar-logo home-inline-25" onClick={() => navigate('/')}>
-            <img src="/gym_logo.png" alt="GymInvite Logo" style={{ height: 44, width: 'auto', maxWidth: 75, objectFit: 'contain' }} />
+          <div className="gc-navbar-logo cursor-pointer" onClick={() => navigate('/')}>
+            <img className="h-[44px] w-auto max-w-[75px] object-contain" src="/gym_logo.png" alt="GymInvite Logo" />
             <span className="gc-navbar-logo-text">GymInvite</span>
           </div>
 
@@ -517,10 +494,10 @@ const Hero: React.FC = () => {
             </p>
             <div className="gc-hero-btns">
               <button className="gc-hero-btn-main" onClick={() => navigate('/owner-onboarding')}>
-                Start Free Trial <ArrowRight className="home-inline-27" />
+                Start Free Trial <ArrowRight className="w-[18px] h-[18px]" />
               </button>
               <button className="gc-hero-btn-sec">
-                <Play className="home-inline-28" /> Watch Video
+                <Play className="w-[18px] h-[18px] text-[color:var(--gc-primary)]" /> Watch Video
               </button>
             </div>
             <div className="gc-hero-checks">
@@ -667,12 +644,12 @@ const Screenshots: React.FC = () => {
               <div className="gc-dashboard-ui">
                 <div className="gc-dash-topbar">
                   <div className="gc-dash-topbar-left">
-                    <div className="gc-dash-nav-link home-inline-29"></div>
-                    <div className="gc-dash-nav-link home-inline-30"></div>
-                    <div className="gc-dash-nav-link home-inline-31"></div>
+                    <div className="gc-dash-nav-link w-[80px]"></div>
+                    <div className="gc-dash-nav-link w-[60px]"></div>
+                    <div className="gc-dash-nav-link w-[70px]"></div>
                   </div>
                   <div className="gc-dash-topbar-right">
-                    <div className="gc-dash-nav-link home-inline-32"></div>
+                    <div className="gc-dash-nav-link w-[80px]"></div>
                     <div className="gc-dash-avatar"></div>
                   </div>
                 </div>
@@ -721,18 +698,18 @@ const Comparison: React.FC = () => <section className="gc-compare" id="compare">
       <div className="gc-compare-grid">
         <div className="gc-compare-card">
           <div className="gc-compare-label gc-compare-label-red">
-            <XCircle className="home-inline-33" /> The Old Way
+            <XCircle className="w-[18px] h-[18px]" /> The Old Way
           </div>
           <ul className="gc-compare-list gc-compare-list-red">
-            {oldWay.map((item, i) => <li key={i}><XCircle className="home-inline-34" /> {item}</li>)}
+            {oldWay.map((item, i) => <li key={i}><XCircle className="text-[#ef4444]" /> {item}</li>)}
           </ul>
         </div>
         <div className="gc-compare-card gc-compare-card-accent">
           <div className="gc-compare-label gc-compare-label-green">
-            <CheckCircle2 className="home-inline-35" /> Using GymInvite
+            <CheckCircle2 className="w-[18px] h-[18px]" /> Using GymInvite
           </div>
           <ul className="gc-compare-list gc-compare-list-white">
-            {newWay.map((item, i) => <li key={i}><CheckCircle2 className="home-inline-36" /> {item}</li>)}
+            {newWay.map((item, i) => <li key={i}><CheckCircle2 className="text-[color:var(--gc-success)]" /> {item}</li>)}
           </ul>
         </div>
       </div>
@@ -783,7 +760,7 @@ const Pricing: React.FC = () => {
         <div className="gc-section-head">
           <h2 className="gc-section-title">Simple, transparent pricing.</h2>
           <p className="gc-section-subtitle">No hidden fees. No surprise charges. Upgrade, downgrade, or cancel anytime.</p>
-          <div className="home-inline-37">
+          <div className="flex justify-center mt-7">
             <div className="gc-pricing-toggle">
               <button className={`gc-pricing-toggle-btn ${!yearly ? 'gc-pricing-toggle-btn-active' : ''}`} onClick={() => setYearly(false)}>Monthly</button>
               <button className={`gc-pricing-toggle-btn ${yearly ? 'gc-pricing-toggle-btn-active' : ''}`} onClick={() => setYearly(true)}>
@@ -899,21 +876,21 @@ const Contact: React.FC = () => {
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState({ type: '', text: '' });
 
-  const handleChange = (e) => {
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
     setMessage({ type: '', text: '' });
     
     try {
-      await AxiosInstance.post('/demo-requests', formData);
+      await submitDemoRequestApi(formData);
       
       setMessage({ type: 'success', text: 'Thank you! Your demo request has been submitted.' });
       setFormData({ fullName: '', gymName: '', email: '', phone: '', country: 'India' });
-    } catch (error) {
+    } catch (error: any) {
       setMessage({ type: 'error', text: error.response?.data?.message || 'Something went wrong. Please try again.' });
     } finally {
       setLoading(false);
@@ -939,7 +916,7 @@ const Contact: React.FC = () => {
             <div className="gc-contact-form-title">Book your free demo</div>
             
             {message.text && (
-              <div style={{ padding: '12px', marginBottom: '16px', borderRadius: '8px', fontSize: '14px', backgroundColor: message.type === 'success' ? '#dcfce7' : '#fee2e2', color: message.type === 'success' ? '#166534' : '#991b1b' }}>
+              <div className="p-3 mb-4 rounded-lg text-[14px]" style={{ backgroundColor: message.type === 'success' ? '#dcfce7' : '#fee2e2', color: message.type === 'success' ? '#166534' : '#991b1b' }}>
                 {message.text}
               </div>
             )}
@@ -993,7 +970,7 @@ export const Footer: React.FC = () => <footer className="gc-footer">
       <div className="gc-footer-top">
         <div>
           <div className="gc-footer-brand-name">
-            <img src="/gym_logo.png" alt="GymInvite Logo" style={{ height: 40, width: 'auto', maxWidth: 70, objectFit: 'contain', marginRight: 8 }} />
+            <img className="h-[40px] w-auto max-w-[70px] object-contain mr-2" src="/gym_logo.png" alt="GymInvite Logo" />
             GymInvite
           </div>
           <p className="gc-footer-brand-desc">The modern gym management platform built for fitness businesses that want to grow smarter, not harder.</p>

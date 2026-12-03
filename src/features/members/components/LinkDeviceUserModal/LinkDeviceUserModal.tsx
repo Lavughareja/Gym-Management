@@ -1,8 +1,8 @@
 import React, { useState, useEffect } from "react";
 import { X, Loader2 } from "lucide-react";
-import { useAppDispatch, useAppSelector } from "../../../utils/reduxHooks";
-import { fetchDevicesAction } from "../../../redux/actions/deviceActions";
-import { updateMemberDeviceUserAction } from "../../../redux/actions/memberActions";
+import { useAppDispatch, useAppSelector } from "@/app/hooks";
+import { fetchDevicesAction } from "@/features/devices/deviceActions";
+import { updateMemberDeviceUserAction } from "@/features/members/memberActions";
 
 interface Props {
   member: any;
@@ -63,43 +63,24 @@ export const LinkDeviceUserModal: React.FC<Props> = ({ member, onClose, onUpdate
   };
 
   return (
-    <div
-      style={{
-        position: "fixed",
-        inset: 0,
-        background: "rgba(0,0,0,0.5)",
-        zIndex: 10050,
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-        padding: 16,
-      }}
+    <div className="fixed inset-0 [background:rgba(0,0,0,0.5)] z-10050 flex items-center justify-center p-4"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div
-        style={{
-          background: "#fff",
-          borderRadius: 16,
-          width: "100%",
-          maxWidth: 440,
-          padding: 24,
-          boxShadow: "0 12px 40px rgba(0,0,0,0.2)",
-        }}
+      <div className="[background:#fff] rounded-2xl w-full max-w-[440px] p-6 [box-shadow:0_12px_40px_rgba(0,0,0,0.2)]"
       >
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 16 }}>
+        <div className="flex justify-between items-center mb-4">
           <div>
-            <h3 style={{ margin: 0, fontSize: 18, fontWeight: 800, color: "#0f172a" }}>
+            <h3 className="m-0 text-[18px] font-extrabold text-[#0f172a]">
               Link Machine User ID
             </h3>
-            <p style={{ margin: "4px 0 0", fontSize: 13, color: "#64748b" }}>
+            <p className="mt-1 mr-0 mb-0 ml-0 text-[13px] text-[#64748b]">
               {member?.fullName || member?.name}
             </p>
           </div>
-          <button
+          <button className="[background:none] [border:none] cursor-pointer text-[#94a3b8] p-1"
             onClick={onClose}
-            style={{ background: "none", border: "none", cursor: "pointer", color: "#94a3b8", padding: 4 }}
           >
             <X size={20} />
           </button>
@@ -107,81 +88,45 @@ export const LinkDeviceUserModal: React.FC<Props> = ({ member, onClose, onUpdate
 
         {result ? (
           <div>
-            <div
-              style={{
-                padding: 14,
-                borderRadius: 10,
-                background: "#f0fdf4",
-                border: "1px solid #bbf7d0",
-                color: "#166534",
-                fontSize: 13,
-                marginBottom: 16,
-              }}
+            <div className="p-3.5 rounded-[10px] [background:#f0fdf4] [border:1px_solid_#bbf7d0] text-[#166534] text-[13px] mb-4"
             >
-              <div style={{ fontWeight: 700, marginBottom: 4 }}>{result.message || "Machine User ID updated"}</div>
+              <div className="font-bold mb-1">{result.message || "Machine User ID updated"}</div>
               <div>Device User ID: <strong>{result.member?.deviceUserId}</strong></div>
               {result.machineSync && (
-                <div style={{ marginTop: 4 }}>
+                <div className="mt-1">
                   Machine Sync: <strong>{typeof result.machineSync === "string" ? result.machineSync : result.machineSync.status || (result.machineSync.success ? "Synced" : "Failed")}</strong>
                   {result.machineSync.message ? ` — ${result.machineSync.message}` : ""}
                 </div>
               )}
             </div>
-            <button
+            <button className="w-full py-2.5 px-0 [background:#2563eb] text-[#fff] [border:none] rounded-[10px] font-bold cursor-pointer"
               onClick={onClose}
-              style={{
-                width: "100%",
-                padding: "10px 0",
-                background: "#2563eb",
-                color: "#fff",
-                border: "none",
-                borderRadius: 10,
-                fontWeight: 700,
-                cursor: "pointer",
-              }}
             >
               Done
             </button>
           </div>
         ) : (
-          <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+          <form className="flex flex-col gap-3.5" onSubmit={handleSubmit}>
             <div>
-              <label style={{ display: "block", fontSize: 13, fontWeight: 700, color: "#1e293b", marginBottom: 6 }}>
+              <label className="block text-[13px] font-bold text-[#1e293b] mb-1.5">
                 Device User ID
               </label>
-              <input
+              <input className="w-full py-2.5 px-3 [border:1.5px_solid_#e2e8f0] rounded-[10px] text-[14px] box-border"
                 type="number"
                 min="1"
                 value={deviceUserId}
                 onChange={(e) => setDeviceUserId(e.target.value)}
                 placeholder="e.g. 101"
-                style={{
-                  width: "100%",
-                  padding: "10px 12px",
-                  border: "1.5px solid #e2e8f0",
-                  borderRadius: 10,
-                  fontSize: 14,
-                  boxSizing: "border-box",
-                }}
               />
             </div>
 
             <div>
-              <label style={{ display: "block", fontSize: 13, fontWeight: 700, color: "#1e293b", marginBottom: 6 }}>
+              <label className="block text-[13px] font-bold text-[#1e293b] mb-1.5">
                 Biometric Device (Optional)
               </label>
-              <select
+              <select className="w-full py-2.5 px-3 [border:1.5px_solid_#e2e8f0] rounded-[10px] text-[14px] [background:#fff] box-border"
                 value={biometricDeviceId}
                 onChange={(e) => setBiometricDeviceId(e.target.value)}
-                style={{
-                  width: "100%",
-                  padding: "10px 12px",
-                  border: "1.5px solid #e2e8f0",
-                  borderRadius: 10,
-                  fontSize: 14,
-                  background: "#fff",
-                  boxSizing: "border-box",
-                }}
               >
                 <option value="">-- Default / Auto --</option>
                 {devices.map((d: any) => (
@@ -192,7 +137,7 @@ export const LinkDeviceUserModal: React.FC<Props> = ({ member, onClose, onUpdate
               </select>
             </div>
 
-            <label style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 13, color: "#334155", cursor: "pointer" }}>
+            <label className="flex items-center gap-2 text-[13px] text-[#334155] cursor-pointer">
               <input
                 type="checkbox"
                 checked={pushToDevice}
@@ -202,46 +147,23 @@ export const LinkDeviceUserModal: React.FC<Props> = ({ member, onClose, onUpdate
             </label>
 
             {error && (
-              <div style={{ padding: "8px 12px", background: "#fef2f2", border: "1px solid #fecaca", borderRadius: 8, color: "#dc2626", fontSize: 13 }}>
+              <div className="py-2 px-3 [background:#fef2f2] [border:1px_solid_#fecaca] rounded-lg text-[#dc2626] text-[13px]">
                 {error}
               </div>
             )}
 
-            <div style={{ display: "flex", gap: 10, marginTop: 4 }}>
-              <button
+            <div className="flex gap-2.5 mt-1">
+              <button className="flex-1 py-2.5 px-0 text-[#fff] [border:none] rounded-[10px] font-bold flex items-center justify-center gap-1.5"
                 type="submit"
                 disabled={saving}
-                style={{
-                  flex: 1,
-                  padding: "10px 0",
-                  background: saving ? "#93c5fd" : "#2563eb",
-                  color: "#fff",
-                  border: "none",
-                  borderRadius: 10,
-                  fontWeight: 700,
-                  cursor: saving ? "not-allowed" : "pointer",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  gap: 6,
-                }}
+                style={{ background: saving ? "#93c5fd" : "#2563eb", cursor: saving ? "not-allowed" : "pointer" }}
               >
                 {saving && <Loader2 size={15} style={{ animation: "spin 1s linear infinite" }} />}
                 {saving ? "Saving..." : "Save & Link"}
               </button>
-              <button
+              <button className="flex-1 py-2.5 px-0 [background:#fff] text-[#475569] [border:1.5px_solid_#e2e8f0] rounded-[10px] font-bold cursor-pointer"
                 type="button"
                 onClick={onClose}
-                style={{
-                  flex: 1,
-                  padding: "10px 0",
-                  background: "#fff",
-                  color: "#475569",
-                  border: "1.5px solid #e2e8f0",
-                  borderRadius: 10,
-                  fontWeight: 700,
-                  cursor: "pointer",
-                }}
               >
                 Cancel
               </button>

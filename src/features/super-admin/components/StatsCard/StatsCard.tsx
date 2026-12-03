@@ -36,7 +36,7 @@ const StatsCard: React.FC<StatsCardProps> = ({
         {(sub || trendValue) && (
           <span style={styles.sub}>
             {trendValue && (
-              <span style={{ color: trendColor, marginRight: 4 }}>
+              <span className="mr-1" style={{ color: trendColor }}>
                 {trendArrow} {trendValue}
               </span>
             )}

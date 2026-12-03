@@ -1,6 +1,6 @@
-import { AxiosInstance } from "../../axios/axiosInstance";
-import { apiRoutes } from "../../utils/ApiRoutes";
-import type { PlanType } from "../../utils/constant";
+import { AxiosInstance } from "@/services/axiosInstance";
+import { apiRoutes } from "@/services/apiRoutes";
+import type { PlanType } from "@/utils/constants";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Types

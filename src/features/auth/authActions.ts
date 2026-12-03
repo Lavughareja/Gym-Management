@@ -3,14 +3,14 @@ import {
   loginApi,
   logoutApi,
   registerOwnerApi,
-} from "../../services/apis/authApis";
+} from "./authApi";
 import type {
   LoginPayload,
   RegisterOwnerPayload,
-} from "../../services/apis/authApis";
-import { AUTH_TOKEN_KEY } from "../../utils/constant";
-import { showSnackbar } from "../slices/snackbarSlice";
-import { setGymBranding } from "../slices/whiteLabelSlice";
+} from "./authApi";
+import { AUTH_TOKEN_KEY } from "@/utils/constants";
+import { showSnackbar } from "@/components/GlobalSnackbar/snackbarSlice";
+import { setGymBranding } from "@/features/branding/whiteLabelSlice";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Auth Actions (Async Thunks)

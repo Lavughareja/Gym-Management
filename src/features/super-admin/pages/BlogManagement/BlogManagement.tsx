@@ -7,7 +7,7 @@ import {
   saUpdateBlogApi,
   saDeleteBlogApi,
   saUploadImageApi,
-} from "../services/superAdminApis";
+} from "@/features/super-admin/superAdminApi";
 
 interface BlogItem {
   _id: string;
@@ -138,8 +138,8 @@ const BlogManagement: React.FC = () => {
       ) : blogs.length === 0 ? (
         <div className="empty">
           <Globe size={48} color="#cbd5e1" />
-          <h3 style={{ margin: "12px 0 4px", color: "#64748b" }}>No Blogs Yet</h3>
-          <p style={{ color: "#94a3b8", fontSize: 14 }}>Create your first blog post to get started.</p>
+          <h3 className="mt-3 mr-0 mb-1 ml-0 text-[#64748b]">No Blogs Yet</h3>
+          <p className="text-[#94a3b8] text-[14px]">Create your first blog post to get started.</p>
           <button className="add-btn" onClick={openAdd}><Plus size={16} /> Create Blog</button>
         </div>
       ) : (
@@ -147,38 +147,38 @@ const BlogManagement: React.FC = () => {
           {blogs.map((b) => (
             <div key={b._id} className="card">
               {b.imageUrl ? (
-                <div style={{ height: 160, width: "100%", backgroundImage: `url(${b.imageUrl})`, backgroundSize: "cover", backgroundPosition: "center", borderTopLeftRadius: 16, borderTopRightRadius: 16 }} />
+                <div className="h-[160px] w-full [background-size:cover] [background-position:center] [border-top-left-radius:16px] [border-top-right-radius:16px]" style={{ backgroundImage: `url(${b.imageUrl})` }} />
               ) : (
-                <div style={{ height: 160, width: "100%", background: "linear-gradient(135deg, #e0e7ff, #ede9fe)", display: "flex", alignItems: "center", justifyContent: "center", borderTopLeftRadius: 16, borderTopRightRadius: 16 }}>
+                <div className="h-[160px] w-full [background:linear-gradient(135deg,#e0e7ff,#ede9fe)] flex items-center justify-center [border-top-left-radius:16px] [border-top-right-radius:16px]">
                   <Image size={40} color="#818cf8" opacity={0.5} />
                 </div>
               )}
               
-              <div style={{ padding: 20, display: "flex", flexDirection: "column", gap: 12, flex: 1 }}>
-                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 12 }}>
+              <div className="p-5 flex flex-col gap-3 flex-1">
+                <div className="flex justify-between items-start gap-3">
                   <div className="card-title">{b.title}</div>
-                  <span className="status-badge" style={{background: b.isPublished ? "#dcfce7" : "#f1f5f9", color: b.isPublished ? "#16a34a" : "#64748b", flexShrink: 0 }}>
+                  <span className="status-badge shrink-0" style={{ background: b.isPublished ? "#dcfce7" : "#f1f5f9", color: b.isPublished ? "#16a34a" : "#64748b" }}>
                     {b.isPublished ? <><Eye size={10} /> Published</> : <><EyeOff size={10} /> Draft</>}
                   </span>
                 </div>
                 
-                <div style={{ fontSize: 13, color: "#64748b", display: "flex", alignItems: "center", gap: 12 }}>
-                  <span style={{ display: "flex", alignItems: "center", gap: 4 }}><Clock size={12} /> {formatDate(b.createdAt)}</span>
-                  <span style={{ display: "flex", alignItems: "center", gap: 4 }}><User size={12} /> {b.author}</span>
+                <div className="text-[13px] text-[#64748b] flex items-center gap-3">
+                  <span className="flex items-center gap-1"><Clock size={12} /> {formatDate(b.createdAt)}</span>
+                  <span className="flex items-center gap-1"><User size={12} /> {b.author}</span>
                 </div>
 
-                <div style={{ fontSize: 12, color: "#94a3b8", fontFamily: "monospace", background: "#f8fafc", padding: "4px 8px", borderRadius: 4, width: "fit-content" }}>
+                <div className="text-[12px] text-[#94a3b8] [font-family:monospace] [background:#f8fafc] py-1 px-2 rounded-sm w-fit">
                   /{b.slug}
                 </div>
 
-                <div style={{ flex: 1 }}></div>
+                <div className="flex-1"></div>
 
                 <div className="card-actions">
                   <button className="icon-btn" title="Edit" onClick={() => openEdit(b)}>
                     <Pencil size={15} /> Edit
                   </button>
                   <button
-                    className="icon-btn" style={{color: "#ef4444" }}
+                    className="icon-btn text-[#ef4444]"
                     title="Delete"
                     onClick={() => deleteBlog(b)}
                     disabled={deletingId === b._id}
@@ -195,13 +195,13 @@ const BlogManagement: React.FC = () => {
       {/* Modal */}
       {showModal && (
         <div className="overlay" onClick={() => setShowModal(false)}>
-          <div className="modal" style={{maxWidth: 650 }} onClick={(e) => e.stopPropagation()}>
+          <div className="modal max-w-[650px]" onClick={(e) => e.stopPropagation()}>
             <div className="modal-header">
               <h3 className="modal-title">{editingId ? "Edit Blog" : "New Blog"}</h3>
               <button className="close-btn" onClick={() => setShowModal(false)}><X size={18} /></button>
             </div>
             
-            <div style={{ overflowY: "auto", paddingBottom: 24 }}>
+            <div className="overflow-y-auto pb-6">
               <div className="form-group">
                 <label className="label">Title *</label>
                 <input className="input" placeholder="E.g., 5 Ways to Grow Your Gym" value={form.title}
@@ -210,11 +210,10 @@ const BlogManagement: React.FC = () => {
               
               <div className="form-group">
                 <label className="label">Cover Image (Optional)</label>
-                <div style={{ display: "flex", gap: 10, alignItems: "center" }}>
-                  <input 
+                <div className="flex gap-2.5 items-center">
+                  <input className="flex-1 py-2 px-3 [border:1px_dashed_#cbd5e1] rounded-[10px] [background:#f8fafc] cursor-pointer text-[#64748b]" 
                     type="file" 
                     accept="image/*"
-                    style={{ flex: 1, padding: "8px 12px", border: "1px dashed #cbd5e1", borderRadius: 10, background: "#f8fafc", cursor: "pointer", color: "#64748b" }}
                     onChange={async (e) => {
                       const file = e.target.files?.[0];
                       if (!file) return;
@@ -233,8 +232,8 @@ const BlogManagement: React.FC = () => {
                   {uploadingImage && <Loader size={20} color="#3b82f6" style={{ animation: "spin 1s linear infinite" }} />}
                 </div>
                 {form.imageUrl && (
-                  <div style={{ marginTop: 8, display: "flex", alignItems: "center", gap: 12 }}>
-                    <img src={form.imageUrl} alt="Cover" style={{ height: 60, width: 100, borderRadius: 8, objectFit: "cover", border: "1px solid #e2e8f0" }} />
+                  <div className="mt-2 flex items-center gap-3">
+                    <img className="h-[60px] w-[100px] rounded-lg object-cover [border:1px_solid_#e2e8f0]" src={form.imageUrl} alt="Cover" />
                     <button className="icon-btn" onClick={() => setForm({ ...form, imageUrl: "" })} title="Remove Image">
                       <X size={14} /> Remove
                     </button>
@@ -250,15 +249,14 @@ const BlogManagement: React.FC = () => {
               
               <div className="form-group">
                 <label className="label">Content * (Supports markdown/text)</label>
-                <textarea className="input" style={{height: 250, resize: "vertical" }} placeholder="Write your blog post here..." value={form.content}
+                <textarea className="input h-[250px] [resize:vertical]" placeholder="Write your blog post here..." value={form.content}
                   onChange={(e) => setForm({ ...form, content: e.target.value })} />
               </div>
 
               <div className="form-group">
-                <label className="label" style={{display: "flex", alignItems: "center", gap: 10, cursor: "pointer", marginTop: 8 }}>
-                  <input type="checkbox" checked={form.isPublished}
-                    onChange={(e) => setForm({ ...form, isPublished: e.target.checked })}
-                    style={{ width: 16, height: 16 }} />
+                <label className="label flex items-center gap-2.5 cursor-pointer mt-2">
+                  <input className="w-[16px] h-[16px]" type="checkbox" checked={form.isPublished}
+                    onChange={(e) => setForm({ ...form, isPublished: e.target.checked })} />
                   Publish immediately (visible to public)
                 </label>
               </div>

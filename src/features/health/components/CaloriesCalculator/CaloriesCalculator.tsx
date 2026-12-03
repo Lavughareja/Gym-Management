@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Download, Calculator, Info, CheckCircle2, X, AlertCircle, ChevronDown, ChevronRight, Activity, Zap } from 'lucide-react';
+import { Download, Calculator, CheckCircle2, AlertCircle, ChevronDown, ChevronRight, Zap } from 'lucide-react';
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip } from 'recharts';
 
 const ACTIVITY_MULTIPLIERS: Record<string, number> = {
@@ -130,8 +130,8 @@ const CaloriesCalculator: React.FC = () => {
     ];
 
     return (
-      <div style={{ display: "flex", alignItems: "center", gap: "24px", padding: "16px", background: "rgba(0,0,0,0.02)", borderRadius: "12px", marginTop: "12px" }}>
-        <div style={{ width: "120px", height: "120px" }}>
+      <div className="flex items-center gap-6 p-4 [background:rgba(0,0,0,0.02)] rounded-xl mt-3">
+        <div className="w-[120px] h-[120px]">
           <ResponsiveContainer width="100%" height="100%">
             <PieChart>
               <Pie
@@ -148,35 +148,35 @@ const CaloriesCalculator: React.FC = () => {
                   <Cell key={`cell-${index}`} fill={entry.color} />
                 ))}
               </Pie>
-              <Tooltip formatter={(value: number) => `${value.toFixed(1)}g`} />
+              <Tooltip formatter={(value) => `${Number(value ?? 0).toFixed(1)}g`} />
             </PieChart>
           </ResponsiveContainer>
         </div>
-        <div style={{ display: "flex", flexDirection: "column", gap: "12px", flex: 1 }}>
-          <div style={{ fontSize: "0.85rem", fontWeight: 700, color: "var(--text-secondary)", marginBottom: "4px" }}>Recommended Macros (30/40/30)</div>
+        <div className="flex flex-col gap-3 flex-1">
+          <div className="text-[0.85rem] font-bold text-[color:var(--text-secondary)] mb-1">Recommended Macros (30/40/30)</div>
           
-          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-            <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-              <div style={{ width: "12px", height: "12px", borderRadius: "3px", background: MACRO_COLORS.protein }} />
-              <span style={{ fontSize: "0.9rem", fontWeight: 600, color: "var(--text-primary)" }}>Protein (30%)</span>
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-2">
+              <div className="w-[12px] h-[12px] rounded-[3px]" style={{ background: MACRO_COLORS.protein }} />
+              <span className="text-[0.9rem] font-semibold text-[color:var(--text-primary)]">Protein (30%)</span>
             </div>
-            <span style={{ fontWeight: 800 }}>{macros.protein.toFixed(0)}g</span>
+            <span className="font-extrabold">{macros.protein.toFixed(0)}g</span>
           </div>
 
-          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-            <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-              <div style={{ width: "12px", height: "12px", borderRadius: "3px", background: MACRO_COLORS.carbs }} />
-              <span style={{ fontSize: "0.9rem", fontWeight: 600, color: "var(--text-primary)" }}>Carbs (40%)</span>
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-2">
+              <div className="w-[12px] h-[12px] rounded-[3px]" style={{ background: MACRO_COLORS.carbs }} />
+              <span className="text-[0.9rem] font-semibold text-[color:var(--text-primary)]">Carbs (40%)</span>
             </div>
-            <span style={{ fontWeight: 800 }}>{macros.carbs.toFixed(0)}g</span>
+            <span className="font-extrabold">{macros.carbs.toFixed(0)}g</span>
           </div>
 
-          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-            <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-              <div style={{ width: "12px", height: "12px", borderRadius: "3px", background: MACRO_COLORS.fat }} />
-              <span style={{ fontSize: "0.9rem", fontWeight: 600, color: "var(--text-primary)" }}>Fat (30%)</span>
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-2">
+              <div className="w-[12px] h-[12px] rounded-[3px]" style={{ background: MACRO_COLORS.fat }} />
+              <span className="text-[0.9rem] font-semibold text-[color:var(--text-primary)]">Fat (30%)</span>
             </div>
-            <span style={{ fontWeight: 800 }}>{macros.fat.toFixed(0)}g</span>
+            <span className="font-extrabold">{macros.fat.toFixed(0)}g</span>
           </div>
         </div>
       </div>
@@ -191,59 +191,40 @@ const CaloriesCalculator: React.FC = () => {
     const isExpanded = expandedCard === id;
 
     return (
-      <div 
+      <div className="rounded-2xl mb-4 overflow-hidden cursor-pointer [transition:transform_0.2s,box-shadow_0.2s]" 
         key={id} 
-        style={{ 
-          border: `1px solid ${borderColor}`, 
-          borderRadius: "16px", 
-          marginBottom: "16px", 
-          overflow: "hidden",
-          cursor: "pointer",
-          transition: "transform 0.2s, box-shadow 0.2s",
-          boxShadow: isExpanded ? "0 4px 12px rgba(249, 115, 22, 0.15)" : "0 2px 4px rgba(0,0,0,0.02)"
-        }}
+        style={{ border: `1px solid ${borderColor}`, boxShadow: isExpanded ? "0 4px 12px rgba(249, 115, 22, 0.15)" : "0 2px 4px rgba(0,0,0,0.02)" }}
         onClick={() => setExpandedCard(isExpanded ? null : id)}
         onMouseOver={e => e.currentTarget.style.transform = "translateY(-2px)"}
         onMouseOut={e => e.currentTarget.style.transform = "translateY(0)"}
       >
-        <div style={{ display: "flex", minHeight: "80px", position: "relative" }}>
+        <div className="flex min-h-[80px] relative">
           
           {/* Left Side */}
-          <div style={{ flex: 1, background: "#fff", padding: "16px 20px", display: "flex", flexDirection: "column", justifyContent: "center" }}>
-            <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-              <h4 style={{ margin: 0, fontSize: "1.1rem", fontWeight: 800, color: "var(--text-primary)" }}>{title}</h4>
+          <div className="flex-1 [background:#fff] py-4 px-5 flex flex-col justify-center">
+            <div className="flex items-center gap-2">
+              <h4 className="m-0 text-[1.1rem] font-extrabold text-[color:var(--text-primary)]">{title}</h4>
               {isMaintain && <CheckCircle2 size={18} color="#10b981" />}
             </div>
-            {subtext && <p style={{ margin: "4px 0 0 0", fontSize: "0.85rem", color: "var(--text-secondary)", fontWeight: 500 }}>{subtext}</p>}
+            {subtext && <p className="mt-1 mr-0 mb-0 ml-0 text-[0.85rem] text-[color:var(--text-secondary)] font-medium">{subtext}</p>}
           </div>
 
           {/* Arrow Divider */}
-          <div style={{
-             position: "absolute",
-             left: "50%",
-             top: "50%",
-             transform: "translate(-50%, -50%)",
-             width: 0,
-             height: 0,
-             borderTop: "15px solid transparent",
-             borderBottom: "15px solid transparent",
-             borderLeft: "15px solid #fff",
-             zIndex: 10
-          }} />
+          <div className="absolute left-[50%] top-[50%] [transform:translate(-50%,-50%)] w-0 h-0 [border-top:15px_solid_transparent] [border-bottom:15px_solid_transparent] [border-left:15px_solid_#fff] z-10" />
 
           {/* Right Side */}
-          <div style={{ flex: 1, background: bgColor, padding: "16px 20px", display: "flex", flexDirection: "column", justifyContent: "center", alignItems: "flex-end" }}>
-            <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-              <span style={{ fontSize: "1.4rem", fontWeight: 800, color: "var(--text-primary)", letterSpacing: "-0.5px" }}>{formatNum(value)}</span>
-              <span style={{ background: "rgba(0,0,0,0.06)", padding: "2px 6px", borderRadius: "6px", fontSize: "0.75rem", fontWeight: 700, color: "var(--text-primary)" }}>{percentage}%</span>
+          <div className="flex-1 py-4 px-5 flex flex-col justify-center items-end" style={{ background: bgColor }}>
+            <div className="flex items-center gap-2">
+              <span className="text-[1.4rem] font-extrabold text-[color:var(--text-primary)] tracking-[-0.5px]">{formatNum(value)}</span>
+              <span className="[background:rgba(0,0,0,0.06)] py-0.5 px-1.5 rounded-md text-[0.75rem] font-bold text-[color:var(--text-primary)]">{percentage}%</span>
             </div>
-            <span style={{ fontSize: "0.8rem", color: "var(--text-secondary)", fontWeight: 600, marginTop: "2px" }}>Calories/day</span>
+            <span className="text-[0.8rem] text-[color:var(--text-secondary)] font-semibold mt-0.5">Calories/day</span>
           </div>
         </div>
 
         {/* Expanded Macro Breakdown */}
         {isExpanded && (
-          <div style={{ padding: "0 20px 20px 20px", background: "#fff", borderTop: "1px dashed var(--border-color)" }}>
+          <div className="pt-0 pr-5 pb-5 pl-5 [background:#fff] [border-top:1px_dashed_var(--border-color)]">
             {renderMacroBreakdown(value)}
           </div>
         )}
@@ -253,22 +234,21 @@ const CaloriesCalculator: React.FC = () => {
 
   if (showResults && tdee) {
     return (
-      <div style={{ background: "var(--bg-card)", border: "1px solid var(--border-color)", borderRadius: "20px", overflow: "hidden", boxShadow: "0 4px 12px rgba(0,0,0,0.03)" }}>
+      <div className="[background:var(--bg-card)] [border:1px_solid_var(--border-color)] rounded-[20px] overflow-hidden [box-shadow:0_4px_12px_rgba(0,0,0,0.03)]">
         {/* Header */}
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "24px 32px", background: "var(--bg-secondary)", borderBottom: "1px solid var(--border-color)" }}>
-          <div style={{ display: "flex", alignItems: "center", gap: "16px" }}>
-            <button 
+        <div className="flex justify-between items-center py-6 px-8 [background:var(--bg-secondary)] [border-bottom:1px_solid_var(--border-color)]">
+          <div className="flex items-center gap-4">
+            <button className="[background:var(--bg-hover)] [border:none] w-[40px] h-[40px] rounded-[10px] flex items-center justify-center cursor-pointer text-[color:var(--text-primary)]" 
               onClick={() => setShowResults(false)}
-              style={{ background: "var(--bg-hover)", border: "none", width: "40px", height: "40px", borderRadius: "10px", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", color: "var(--text-primary)" }}
             >
               <ChevronRight size={20} style={{ transform: "rotate(180deg)" }} />
             </button>
-            <h3 style={{ fontSize: "1.3rem", fontWeight: 800, color: "var(--text-primary)", margin: 0 }}>Calories Result</h3>
+            <h3 className="text-[1.3rem] font-extrabold text-[color:var(--text-primary)] m-0">Calories Result</h3>
           </div>
-          <button 
+          <button className="flex items-center gap-2 [background:var(--primary)] text-white [border:none] py-2.5 px-4 rounded-[10px] font-semibold text-[0.9rem]" 
             onClick={handleExportPDF}
             disabled={exportingPDF}
-            style={{ display: "flex", alignItems: "center", gap: "8px", background: "var(--primary)", color: "white", border: "none", padding: "10px 16px", borderRadius: "10px", fontWeight: 600, fontSize: "0.9rem", cursor: exportingPDF ? "not-allowed" : "pointer", opacity: exportingPDF ? 0.7 : 1 }}
+            style={{ cursor: exportingPDF ? "not-allowed" : "pointer", opacity: exportingPDF ? 0.7 : 1 }}
           >
             <Download size={18} />
             {exportingPDF ? "Exporting..." : "Download PDF"}
@@ -276,20 +256,19 @@ const CaloriesCalculator: React.FC = () => {
         </div>
 
         {/* Report Content */}
-        <div id="calories-report-content" style={{ padding: "32px", maxWidth: "700px", margin: "0 auto", background: "var(--bg-card)" }}>
-          <p style={{ textAlign: "center", fontSize: "1.1rem", fontWeight: 600, color: "var(--text-secondary)", marginBottom: "32px" }}>
+        <div className="p-8 max-w-[700px] my-0 mx-auto [background:var(--bg-card)]" id="calories-report-content">
+          <p className="text-center text-[1.1rem] font-semibold text-[color:var(--text-secondary)] mb-8">
             The results show a number of daily calorie estimates.
           </p>
 
-          <div style={{ display: "flex", flexDirection: "column" }}>
+          <div className="flex flex-col">
             {renderCard("Maintain weight", "", tdee, true, "maintain")}
             {renderCard("Mild weight loss", "0.25 kg/week", tdee - 250, false, "mild_loss")}
             {renderCard("Weight loss", "0.5 kg/week", tdee - 500, false, "loss")}
             {renderCard("Extreme weight loss", "1 kg/week", tdee - 1000, false, "extreme_loss")}
             
-            <button 
+            <button className="flex items-center justify-center gap-2 [background:transparent] [border:none] text-[color:var(--primary)] font-bold text-[1rem] cursor-pointer p-4 mt-2 [transition:all_0.2s] rounded-xl" 
               onClick={() => setShowGain(!showGain)}
-              style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "8px", background: "transparent", border: "none", color: "var(--primary)", fontWeight: 700, fontSize: "1rem", cursor: "pointer", padding: "16px", marginTop: "8px", transition: "all 0.2s", borderRadius: "12px" }}
               onMouseOver={e => e.currentTarget.style.background = "var(--bg-hover)"}
               onMouseOut={e => e.currentTarget.style.background = "transparent"}
             >
@@ -298,7 +277,7 @@ const CaloriesCalculator: React.FC = () => {
             </button>
 
             {showGain && (
-              <div style={{ marginTop: "16px", animation: "fadeIn 0.3s ease-out" }}>
+              <div className="mt-4 [animation:fadeIn_0.3s_ease-out]">
                 {renderCard("Mild weight gain", "0.25 kg/week", tdee + 250, false, "mild_gain")}
                 {renderCard("Weight gain", "0.5 kg/week", tdee + 500, false, "gain")}
                 {renderCard("Extreme weight gain", "1 kg/week", tdee + 1000, false, "extreme_gain")}
@@ -306,9 +285,9 @@ const CaloriesCalculator: React.FC = () => {
             )}
           </div>
 
-          <div style={{ marginTop: "40px", padding: "20px", background: "rgba(249, 115, 22, 0.05)", borderRadius: "12px", border: "1px solid rgba(249, 115, 22, 0.1)", display: "flex", gap: "12px" }}>
+          <div className="mt-10 p-5 [background:rgba(249,115,22,0.05)] rounded-xl [border:1px_solid_rgba(249,115,22,0.1)] flex gap-3">
             <AlertCircle color="#f97316" size={24} style={{ flexShrink: 0 }} />
-            <p style={{ margin: 0, fontSize: "0.85rem", color: "var(--text-secondary)", lineHeight: 1.6 }}>
+            <p className="m-0 text-[0.85rem] text-[color:var(--text-secondary)] leading-[1.6]">
               <strong>Disclaimer:</strong> This is an estimate based on standard formulas (Mifflin-St Jeor) and is not medical advice. Consult a nutritionist or doctor for personalized plans, especially if you have health conditions.
             </p>
           </div>
@@ -318,27 +297,26 @@ const CaloriesCalculator: React.FC = () => {
   }
 
   return (
-    <div style={{ background: "var(--bg-card)", border: "1px solid var(--border-color)", borderRadius: "20px", overflow: "hidden", boxShadow: "0 4px 12px rgba(0,0,0,0.03)" }}>
+    <div className="[background:var(--bg-card)] [border:1px_solid_var(--border-color)] rounded-[20px] overflow-hidden [box-shadow:0_4px_12px_rgba(0,0,0,0.03)]">
       {/* Header */}
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "24px 32px", background: "var(--bg-secondary)", borderBottom: "1px solid var(--border-color)" }}>
-        <div style={{ display: "flex", alignItems: "center", gap: "16px" }}>
-          <div style={{ background: "rgba(249, 115, 22, 0.1)", color: "#f97316", padding: "12px", borderRadius: "12px" }}>
+      <div className="flex justify-between items-center py-6 px-8 [background:var(--bg-secondary)] [border-bottom:1px_solid_var(--border-color)]">
+        <div className="flex items-center gap-4">
+          <div className="[background:rgba(249,115,22,0.1)] text-[#f97316] p-3 rounded-xl">
             <Zap size={24} />
           </div>
-          <h3 style={{ fontSize: "1.3rem", fontWeight: 800, color: "var(--text-primary)", margin: 0 }}>Calories Calculator</h3>
+          <h3 className="text-[1.3rem] font-extrabold text-[color:var(--text-primary)] m-0">Calories Calculator</h3>
         </div>
       </div>
 
       {/* Form Content */}
-      <div style={{ padding: "32px", display: "flex", flexDirection: "column", gap: "24px", maxWidth: "600px" }}>
+      <div className="p-8 flex flex-col gap-6 max-w-[600px]">
         
         {/* Activity Level */}
         <div>
-          <label style={{ display: "block", fontSize: "0.9rem", fontWeight: 700, color: "var(--text-primary)", marginBottom: "8px" }}>Activity Level</label>
-          <div style={{ position: "relative" }}>
-            <div 
+          <label className="block text-[0.9rem] font-bold text-[color:var(--text-primary)] mb-2">Activity Level</label>
+          <div className="relative">
+            <div className="w-full py-3.5 px-4 rounded-xl [border:1px_solid_var(--border-color)] [background:var(--bg-secondary)] text-[color:var(--text-primary)] text-[0.95rem] cursor-pointer font-medium flex justify-between items-center" 
               onClick={() => setIsActivityDropdownOpen(!isActivityDropdownOpen)}
-              style={{ width: "100%", padding: "14px 16px", borderRadius: "12px", border: "1px solid var(--border-color)", background: "var(--bg-secondary)", color: "var(--text-primary)", fontSize: "0.95rem", cursor: "pointer", fontWeight: 500, display: "flex", justifyContent: "space-between", alignItems: "center" }}
             >
               {activity === "BMR" ? "Basal Metabolic Rate (BMR)" : 
                activity === "Sedentary" ? "Sedentary: little or no exercise" :
@@ -351,7 +329,7 @@ const CaloriesCalculator: React.FC = () => {
             </div>
             
             {isActivityDropdownOpen && (
-              <div style={{ position: "absolute", top: "100%", left: 0, right: 0, marginTop: "8px", background: "var(--bg-card)", border: "1px solid var(--border-color)", borderRadius: "12px", boxShadow: "0 10px 25px rgba(0,0,0,0.1)", zIndex: 50, overflow: "hidden" }}>
+              <div className="absolute top-full left-0 right-0 mt-2 [background:var(--bg-card)] [border:1px_solid_var(--border-color)] rounded-xl [box-shadow:0_10px_25px_rgba(0,0,0,0.1)] z-50 overflow-hidden">
                 {[
                   { id: "BMR", label: "Basal Metabolic Rate (BMR)" },
                   { id: "Sedentary", label: "Sedentary: little or no exercise" },
@@ -361,10 +339,10 @@ const CaloriesCalculator: React.FC = () => {
                   { id: "Very Active", label: "Very Active: intense exercise 6-7 times/week" },
                   { id: "Extra Active", label: "Extra Active: very intense exercise daily, or physical job" }
                 ].map((item) => (
-                  <div 
+                  <div className="py-3 px-4 text-[0.95rem] cursor-pointer" 
                     key={item.id}
                     onClick={() => { setActivity(item.id); setIsActivityDropdownOpen(false); }}
-                    style={{ padding: "12px 16px", fontSize: "0.95rem", cursor: "pointer", background: activity === item.id ? "rgba(99, 102, 241, 0.1)" : "transparent", color: activity === item.id ? "var(--primary)" : "var(--text-primary)", fontWeight: activity === item.id ? 700 : 500 }}
+                    style={{ background: activity === item.id ? "rgba(99, 102, 241, 0.1)" : "transparent", color: activity === item.id ? "var(--primary)" : "var(--text-primary)", fontWeight: activity === item.id ? 700 : 500 }}
                     onMouseOver={(e) => { if(activity !== item.id) e.currentTarget.style.background = "var(--bg-hover)"; }}
                     onMouseOut={(e) => { if(activity !== item.id) e.currentTarget.style.background = "transparent"; }}
                   >
@@ -378,13 +356,13 @@ const CaloriesCalculator: React.FC = () => {
 
         {/* Gender Toggle */}
         <div>
-          <label style={{ display: "block", fontSize: "0.9rem", fontWeight: 700, color: "var(--text-primary)", marginBottom: "8px" }}>Gender</label>
-          <div style={{ display: "flex", gap: "12px", background: "var(--bg-secondary)", padding: "6px", borderRadius: "14px", border: "1px solid var(--border-color)" }}>
+          <label className="block text-[0.9rem] font-bold text-[color:var(--text-primary)] mb-2">Gender</label>
+          <div className="flex gap-3 [background:var(--bg-secondary)] p-1.5 rounded-[14px] [border:1px_solid_var(--border-color)]">
             {(["Male", "Female"] as const).map(g => (
-              <button
+              <button className="flex-1 p-2.5 rounded-[10px] [border:none] cursor-pointer [transition:all_0.2s]"
                 key={g}
                 onClick={() => setGender(g)}
-                style={{ flex: 1, padding: "10px", borderRadius: "10px", border: "none", background: gender === g ? "var(--bg-card)" : "transparent", color: gender === g ? "var(--text-primary)" : "var(--text-secondary)", fontWeight: gender === g ? 700 : 500, cursor: "pointer", boxShadow: gender === g ? "0 2px 8px rgba(0,0,0,0.05)" : "none", transition: "all 0.2s" }}
+                style={{ background: gender === g ? "var(--bg-card)" : "transparent", color: gender === g ? "var(--text-primary)" : "var(--text-secondary)", fontWeight: gender === g ? 700 : 500, boxShadow: gender === g ? "0 2px 8px rgba(0,0,0,0.05)" : "none" }}
               >
                 {g}
               </button>
@@ -392,94 +370,91 @@ const CaloriesCalculator: React.FC = () => {
           </div>
         </div>
 
-        <div style={{ display: "flex", gap: "20px" }}>
+        <div className="flex gap-5">
           {/* Age */}
-          <div style={{ flex: 1 }}>
-            <label style={{ display: "block", fontSize: "0.9rem", fontWeight: 700, color: "var(--text-primary)", marginBottom: "8px" }}>Age (years)</label>
-            <input 
+          <div className="flex-1">
+            <label className="block text-[0.9rem] font-bold text-[color:var(--text-primary)] mb-2">Age (years)</label>
+            <input className="w-full py-3.5 px-4 rounded-xl [background:var(--bg-secondary)] text-[color:var(--text-primary)] text-[0.95rem] [outline:none] box-border" 
               type="number" 
               value={age}
               onChange={(e) => { setAge(e.target.value); setErrors({ ...errors, age: undefined }); }}
               placeholder="e.g. 25"
-              style={{ width: "100%", padding: "14px 16px", borderRadius: "12px", border: errors.age ? "1px solid #ef4444" : "1px solid var(--border-color)", background: "var(--bg-secondary)", color: "var(--text-primary)", fontSize: "0.95rem", outline: "none", boxSizing: "border-box" }}
+              style={{ border: errors.age ? "1px solid #ef4444" : "1px solid var(--border-color)" }}
             />
-            {errors.age && <span style={{ color: "#ef4444", fontSize: "0.75rem", fontWeight: 600, display: "block", marginTop: "6px" }}>{errors.age}</span>}
+            {errors.age && <span className="text-[#ef4444] text-[0.75rem] font-semibold block mt-1.5">{errors.age}</span>}
             {Number(age) > 0 && Number(age) < 18 && (
-              <span style={{ fontSize: "0.75rem", color: "#f97316", display: "block", marginTop: "6px", fontWeight: 500 }}>* Results may be less accurate for growing teens.</span>
+              <span className="text-[0.75rem] text-[#f97316] block mt-1.5 font-medium">* Results may be less accurate for growing teens.</span>
             )}
           </div>
 
           {/* Weight */}
-          <div style={{ flex: 1 }}>
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "8px" }}>
-              <label style={{ fontSize: "0.9rem", fontWeight: 700, color: "var(--text-primary)" }}>Weight</label>
-              <div style={{ display: "flex", background: "var(--bg-secondary)", borderRadius: "6px", border: "1px solid var(--border-color)", overflow: "hidden" }}>
-                <button onClick={() => setWeightUnit("kg")} style={{ border: "none", padding: "4px 8px", fontSize: "0.75rem", fontWeight: 600, background: weightUnit === "kg" ? "var(--border-color)" : "transparent", color: weightUnit === "kg" ? "var(--text-primary)" : "var(--text-muted)", cursor: "pointer" }}>kg</button>
-                <button onClick={() => setWeightUnit("lb")} style={{ border: "none", padding: "4px 8px", fontSize: "0.75rem", fontWeight: 600, background: weightUnit === "lb" ? "var(--border-color)" : "transparent", color: weightUnit === "lb" ? "var(--text-primary)" : "var(--text-muted)", cursor: "pointer" }}>lb</button>
+          <div className="flex-1">
+            <div className="flex justify-between items-center mb-2">
+              <label className="text-[0.9rem] font-bold text-[color:var(--text-primary)]">Weight</label>
+              <div className="flex [background:var(--bg-secondary)] rounded-md [border:1px_solid_var(--border-color)] overflow-hidden">
+                <button className="[border:none] py-1 px-2 text-[0.75rem] font-semibold cursor-pointer" onClick={() => setWeightUnit("kg")} style={{ background: weightUnit === "kg" ? "var(--border-color)" : "transparent", color: weightUnit === "kg" ? "var(--text-primary)" : "var(--text-muted)" }}>kg</button>
+                <button className="[border:none] py-1 px-2 text-[0.75rem] font-semibold cursor-pointer" onClick={() => setWeightUnit("lb")} style={{ background: weightUnit === "lb" ? "var(--border-color)" : "transparent", color: weightUnit === "lb" ? "var(--text-primary)" : "var(--text-muted)" }}>lb</button>
               </div>
             </div>
-            <input 
+            <input className="w-full py-3.5 px-4 rounded-xl [background:var(--bg-secondary)] text-[color:var(--text-primary)] text-[0.95rem] [outline:none] box-border" 
               type="number" 
               value={weight}
               onChange={(e) => { setWeight(e.target.value); setErrors({ ...errors, weight: undefined }); }}
               placeholder={`e.g. ${weightUnit === "kg" ? "70" : "154"}`}
-              style={{ width: "100%", padding: "14px 16px", borderRadius: "12px", border: errors.weight ? "1px solid #ef4444" : "1px solid var(--border-color)", background: "var(--bg-secondary)", color: "var(--text-primary)", fontSize: "0.95rem", outline: "none", boxSizing: "border-box" }}
+              style={{ border: errors.weight ? "1px solid #ef4444" : "1px solid var(--border-color)" }}
             />
-            {errors.weight && <span style={{ color: "#ef4444", fontSize: "0.75rem", fontWeight: 600, display: "block", marginTop: "6px" }}>{errors.weight}</span>}
+            {errors.weight && <span className="text-[#ef4444] text-[0.75rem] font-semibold block mt-1.5">{errors.weight}</span>}
           </div>
         </div>
 
         {/* Height */}
         <div>
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "8px" }}>
-            <label style={{ fontSize: "0.9rem", fontWeight: 700, color: "var(--text-primary)" }}>Height</label>
-            <div style={{ display: "flex", background: "var(--bg-secondary)", borderRadius: "6px", border: "1px solid var(--border-color)", overflow: "hidden" }}>
-              <button onClick={() => setHeightUnit("cm")} style={{ border: "none", padding: "4px 8px", fontSize: "0.75rem", fontWeight: 600, background: heightUnit === "cm" ? "var(--border-color)" : "transparent", color: heightUnit === "cm" ? "var(--text-primary)" : "var(--text-muted)", cursor: "pointer" }}>cm</button>
-              <button onClick={() => setHeightUnit("ft")} style={{ border: "none", padding: "4px 8px", fontSize: "0.75rem", fontWeight: 600, background: heightUnit === "ft" ? "var(--border-color)" : "transparent", color: heightUnit === "ft" ? "var(--text-primary)" : "var(--text-muted)", cursor: "pointer" }}>ft/in</button>
+          <div className="flex justify-between items-center mb-2">
+            <label className="text-[0.9rem] font-bold text-[color:var(--text-primary)]">Height</label>
+            <div className="flex [background:var(--bg-secondary)] rounded-md [border:1px_solid_var(--border-color)] overflow-hidden">
+              <button className="[border:none] py-1 px-2 text-[0.75rem] font-semibold cursor-pointer" onClick={() => setHeightUnit("cm")} style={{ background: heightUnit === "cm" ? "var(--border-color)" : "transparent", color: heightUnit === "cm" ? "var(--text-primary)" : "var(--text-muted)" }}>cm</button>
+              <button className="[border:none] py-1 px-2 text-[0.75rem] font-semibold cursor-pointer" onClick={() => setHeightUnit("ft")} style={{ background: heightUnit === "ft" ? "var(--border-color)" : "transparent", color: heightUnit === "ft" ? "var(--text-primary)" : "var(--text-muted)" }}>ft/in</button>
             </div>
           </div>
           {heightUnit === "cm" ? (
-            <input 
+            <input className="w-full py-3.5 px-4 rounded-xl [background:var(--bg-secondary)] text-[color:var(--text-primary)] text-[0.95rem] [outline:none] box-border" 
               type="number" 
               value={height}
               onChange={(e) => { setHeight(e.target.value); setErrors({ ...errors, height: undefined }); }}
               placeholder="e.g. 175"
-              style={{ width: "100%", padding: "14px 16px", borderRadius: "12px", border: errors.height ? "1px solid #ef4444" : "1px solid var(--border-color)", background: "var(--bg-secondary)", color: "var(--text-primary)", fontSize: "0.95rem", outline: "none", boxSizing: "border-box" }}
+              style={{ border: errors.height ? "1px solid #ef4444" : "1px solid var(--border-color)" }}
             />
           ) : (
-            <div style={{ display: 'flex', gap: '12px' }}>
-              <div style={{ flex: 1, display: 'flex', alignItems: 'center', background: 'var(--bg-secondary)', borderRadius: '12px', border: errors.height ? "1px solid #ef4444" : "1px solid var(--border-color)", paddingRight: '16px' }}>
-                <input 
+            <div className="flex gap-3">
+              <div className="flex-1 flex items-center [background:var(--bg-secondary)] rounded-xl pr-4" style={{ border: errors.height ? "1px solid #ef4444" : "1px solid var(--border-color)" }}>
+                <input className="w-full [background:transparent] [border:none] py-3.5 px-4 [outline:none] text-[color:var(--text-primary)] text-[0.95rem]" 
                   type="number" 
                   min="0" 
                   placeholder="ft" 
-                  style={{ width: '100%', background: 'transparent', border: 'none', padding: '14px 16px', outline: 'none', color: 'var(--text-primary)', fontSize: '0.95rem' }} 
                   value={heightFt} 
                   onChange={e => { setHeightFt(e.target.value); setErrors({ ...errors, height: undefined }); }} 
                 />
-                <span style={{ color: 'var(--text-muted)', fontSize: '0.85rem', fontWeight: 600 }}>ft</span>
+                <span className="text-[color:var(--text-muted)] text-[0.85rem] font-semibold">ft</span>
               </div>
-              <div style={{ flex: 1, display: 'flex', alignItems: 'center', background: 'var(--bg-secondary)', borderRadius: '12px', border: errors.height ? "1px solid #ef4444" : "1px solid var(--border-color)", paddingRight: '16px' }}>
-                <input 
+              <div className="flex-1 flex items-center [background:var(--bg-secondary)] rounded-xl pr-4" style={{ border: errors.height ? "1px solid #ef4444" : "1px solid var(--border-color)" }}>
+                <input className="w-full [background:transparent] [border:none] py-3.5 px-4 [outline:none] text-[color:var(--text-primary)] text-[0.95rem]" 
                   type="number" 
                   min="0" 
                   max="11" 
                   placeholder="in" 
-                  style={{ width: '100%', background: 'transparent', border: 'none', padding: '14px 16px', outline: 'none', color: 'var(--text-primary)', fontSize: '0.95rem' }} 
                   value={heightIn} 
                   onChange={e => { setHeightIn(e.target.value); setErrors({ ...errors, height: undefined }); }} 
                 />
-                <span style={{ color: 'var(--text-muted)', fontSize: '0.85rem', fontWeight: 600 }}>in</span>
+                <span className="text-[color:var(--text-muted)] text-[0.85rem] font-semibold">in</span>
               </div>
             </div>
           )}
-          {errors.height && <span style={{ color: "#ef4444", fontSize: "0.75rem", fontWeight: 600, display: "block", marginTop: "6px" }}>{errors.height}</span>}
+          {errors.height && <span className="text-[#ef4444] text-[0.75rem] font-semibold block mt-1.5">{errors.height}</span>}
         </div>
 
         {/* Action Button */}
-        <button 
+        <button className="[background:var(--primary)] text-white p-4 rounded-xl [border:none] text-[1.05rem] font-bold cursor-pointer flex items-center justify-center gap-2 mt-2 [box-shadow:0_4px_12px_rgba(99,102,241,0.2)]" 
           onClick={calculateResults}
-          style={{ background: "var(--primary)", color: "white", padding: "16px", borderRadius: "12px", border: "none", fontSize: "1.05rem", fontWeight: 700, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", gap: "8px", marginTop: "8px", boxShadow: "0 4px 12px rgba(99, 102, 241, 0.2)" }}
         >
           <Calculator size={20} />
           Calculate

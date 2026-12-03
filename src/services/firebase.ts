@@ -1,6 +1,6 @@
 ﻿import { initializeApp } from 'firebase/app';
 import { getMessaging, getToken, onMessage } from 'firebase/messaging';
-import { AxiosInstance } from '../axios/axiosInstance';
+import { AxiosInstance } from './axiosInstance';
 
 // Fill these from: Firebase Console > Project Settings > General > Your Apps
 const firebaseConfig = {

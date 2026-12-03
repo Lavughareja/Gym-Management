@@ -2,8 +2,8 @@ import { createSlice } from "@reduxjs/toolkit";
 import {
   createOrderAction,
   verifySignatureAction,
-} from "../actions/paymentActions";
-import { PAYMENT_TOKEN_KEY } from "../../utils/constant";
+} from "./paymentActions";
+import { PAYMENT_TOKEN_KEY } from "@/utils/constants";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Payment Slice

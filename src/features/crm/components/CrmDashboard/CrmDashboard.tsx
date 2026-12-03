@@ -1,6 +1,6 @@
 import React, { useEffect } from "react";
-import { useAppDispatch, useAppSelector } from "../../utils/reduxHooks";
-import { fetchCrmDashboardAction } from "../../redux/actions/crmActions";
+import { useAppDispatch, useAppSelector } from "@/app/hooks";
+import { fetchCrmDashboardAction } from "@/features/crm/crmActions";
 import { Users, PhoneCall, CalendarClock, UserCheck, TrendingUp, AlertTriangle } from "lucide-react";
 import { PieChart, Pie, Cell, Tooltip, ResponsiveContainer, BarChart, Bar, XAxis, YAxis, CartesianGrid, Legend } from "recharts";
 
@@ -15,7 +15,7 @@ const CrmDashboard: React.FC = () => {
   }, [dispatch]);
 
   if (loading || !dashboard) {
-    return <div style={{ padding: 40, textAlign: 'center' }}>Loading dashboard...</div>;
+    return <div className="p-10 text-center">Loading dashboard...</div>;
   }
 
   const formatDataForPie = (dataArray: any[]) => {
@@ -28,9 +28,9 @@ const CrmDashboard: React.FC = () => {
 
   return (
     <div className="crm-dashboard">
-      <div className="stats-grid" style={{ marginBottom: 30 }}>
+      <div className="stats-grid mb-7.5">
         <div className="gym-card stat-card">
-          <div className="stat-icon-container" style={{ background: 'rgba(0, 136, 254, 0.1)' }}>
+          <div className="stat-icon-container [background:rgba(0,136,254,0.1)]">
             <Users size={22} style={{ color: '#0088FE' }} />
           </div>
           <div className="stat-info">
@@ -39,7 +39,7 @@ const CrmDashboard: React.FC = () => {
           </div>
         </div>
         <div className="gym-card stat-card">
-          <div className="stat-icon-container" style={{ background: 'rgba(0, 196, 159, 0.1)' }}>
+          <div className="stat-icon-container [background:rgba(0,196,159,0.1)]">
             <PhoneCall size={22} style={{ color: '#00C49F' }} />
           </div>
           <div className="stat-info">
@@ -48,7 +48,7 @@ const CrmDashboard: React.FC = () => {
           </div>
         </div>
         <div className="gym-card stat-card">
-          <div className="stat-icon-container" style={{ background: 'rgba(255, 187, 40, 0.1)' }}>
+          <div className="stat-icon-container [background:rgba(255,187,40,0.1)]">
             <CalendarClock size={22} style={{ color: '#FFBB28' }} />
           </div>
           <div className="stat-info">
@@ -57,7 +57,7 @@ const CrmDashboard: React.FC = () => {
           </div>
         </div>
         <div className="gym-card stat-card">
-          <div className="stat-icon-container" style={{ background: 'rgba(255, 128, 66, 0.1)' }}>
+          <div className="stat-icon-container [background:rgba(255,128,66,0.1)]">
             <UserCheck size={22} style={{ color: '#FF8042' }} />
           </div>
           <div className="stat-info">
@@ -66,7 +66,7 @@ const CrmDashboard: React.FC = () => {
           </div>
         </div>
         <div className="gym-card stat-card">
-          <div className="stat-icon-container" style={{ background: 'rgba(162, 139, 254, 0.1)' }}>
+          <div className="stat-icon-container [background:rgba(162,139,254,0.1)]">
             <TrendingUp size={22} style={{ color: '#a28bfe' }} />
           </div>
           <div className="stat-info">
@@ -75,7 +75,7 @@ const CrmDashboard: React.FC = () => {
           </div>
         </div>
         <div className="gym-card stat-card">
-          <div className="stat-icon-container" style={{ background: 'rgba(253, 121, 168, 0.1)' }}>
+          <div className="stat-icon-container [background:rgba(253,121,168,0.1)]">
             <AlertTriangle size={22} style={{ color: '#fd79a8' }} />
           </div>
           <div className="stat-info">
@@ -87,9 +87,9 @@ const CrmDashboard: React.FC = () => {
 
       <div className="dashboard-grid">
         <div className="gym-card">
-          <h3 style={{ fontSize: "1rem", fontWeight: 700, color: "var(--text-primary)", marginBottom: 16 }}>Lead Sources</h3>
+          <h3 className="text-[1rem] font-bold text-[color:var(--text-primary)] mb-4">Lead Sources</h3>
           {sourceData.length > 0 ? (
-             <div style={{ height: 300 }}>
+             <div className="h-[300px]">
               <ResponsiveContainer width="100%" height="100%">
                 <PieChart>
                   <Pie
@@ -99,9 +99,9 @@ const CrmDashboard: React.FC = () => {
                     outerRadius={100}
                     fill="#8884d8"
                     dataKey="value"
-                    label={({ name, percent }) => `${name} ${(percent * 100).toFixed(0)}%`}
+                    label={({ name, percent }) => `${name} ${((percent ?? 0) * 100).toFixed(0)}%`}
                   >
-                    {sourceData.map((entry, index) => (
+                    {sourceData.map((_, index) => (
                       <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
                     ))}
                   </Pie>
@@ -116,9 +116,9 @@ const CrmDashboard: React.FC = () => {
         </div>
 
         <div className="gym-card">
-          <h3 style={{ fontSize: "1rem", fontWeight: 700, color: "var(--text-primary)", marginBottom: 16 }}>Lead Statuses</h3>
+          <h3 className="text-[1rem] font-bold text-[color:var(--text-primary)] mb-4">Lead Statuses</h3>
           {statusData.length > 0 ? (
-             <div style={{ height: 300 }}>
+             <div className="h-[300px]">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={statusData}>
                   <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="var(--border-color)" />

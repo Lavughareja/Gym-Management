@@ -1,4 +1,4 @@
-import type { AppDispatch } from "../store";
+import type { AppDispatch } from "@/app/store";
 import {
   getDevicesApi,
   addDeviceApi,
@@ -8,9 +8,9 @@ import {
   syncDeviceLogsApi,
   syncAllDevicesApi,
   type DevicePayload,
-} from "../../services/apis/biometricApis";
-import { fetchDevicesStart, fetchDevicesSuccess, fetchDevicesFailure } from "../slices/deviceSlice";
-import { showSnackbar } from "../slices/snackbarSlice";
+} from "./biometricApi";
+import { fetchDevicesStart, fetchDevicesSuccess, fetchDevicesFailure } from "./deviceSlice";
+import { showSnackbar } from "@/components/GlobalSnackbar/snackbarSlice";
 
 export const fetchDevicesAction = () => async (dispatch: AppDispatch) => {
   dispatch(fetchDevicesStart());

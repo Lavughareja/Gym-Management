@@ -6,11 +6,10 @@ import {
   createLeadAction,
   updateLeadAction,
   deleteLeadAction,
-  convertLeadAction,
   fetchFollowUpsAction,
   createFollowUpAction,
   updateFollowUpAction
-} from "../actions/crmActions";
+} from "./crmActions";
 
 interface CrmState {
   dashboard: any;

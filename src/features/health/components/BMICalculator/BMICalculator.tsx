@@ -1,5 +1,5 @@
 ﻿import React, { useState } from 'react';
-import { Download, Calculator, Info, CheckCircle2, X, AlertCircle } from 'lucide-react';
+import { Download, Calculator, Info, CheckCircle2, X } from 'lucide-react';
 
 const BMICalculator: React.FC = () => {
   // Input states
@@ -84,8 +84,8 @@ const BMICalculator: React.FC = () => {
     if (!bodyFat) newErrors.bodyFat = "Enter your Body Fat % or use the estimator.";
     if (!age || Number(age) < 18 || Number(age) > 100) newErrors.age = "Age must be between 18 and 100.";
     
-    let wKg = weightUnit === "kg" ? Number(weight) : Number(weight) * 0.453592;
-    let hCm = heightUnit === "cm" ? Number(height) : (Number(heightFt) * 30.48) + (Number(heightIn) * 2.54);
+    const wKg = weightUnit === "kg" ? Number(weight) : Number(weight) * 0.453592;
+    const hCm = heightUnit === "cm" ? Number(height) : (Number(heightFt) * 30.48) + (Number(heightIn) * 2.54);
 
     if (!wKg || wKg < 20 || wKg > 300) newErrors.weight = "Enter a valid weight (20-300 kg).";
     if (!hCm || hCm < 100 || hCm > 250) newErrors.height = "Enter a valid height (100-250 cm).";
@@ -143,8 +143,8 @@ const BMICalculator: React.FC = () => {
     const minWeight = 18.5 * (hM * hM);
     const maxWeight = (useAsianCutoff ? 22.9 : 24.9) * (hM * hM);
     
-    let minWDisp = weightUnit === "kg" ? minWeight : minWeight * 2.20462;
-    let maxWDisp = weightUnit === "kg" ? maxWeight : maxWeight * 2.20462;
+    const minWDisp = weightUnit === "kg" ? minWeight : minWeight * 2.20462;
+    const maxWDisp = weightUnit === "kg" ? maxWeight : maxWeight * 2.20462;
 
     setReport({
       bmi,
@@ -178,110 +178,110 @@ const BMICalculator: React.FC = () => {
   };
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
+    <div className="flex flex-col gap-6">
       
       {/* Input Form Card */}
-      <div className="gym-card" style={{ padding: "32px", border: "1px solid var(--border-color)", borderRadius: "20px", boxShadow: "0 4px 12px rgba(0,0,0,0.03)" }}>
-        <h3 style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '1.2rem', fontWeight: 700, marginBottom: '24px', borderBottom: '1px solid var(--border-color)', paddingBottom: '12px' }}>
+      <div className="gym-card p-8 [border:1px_solid_var(--border-color)] rounded-[20px] [box-shadow:0_4px_12px_rgba(0,0,0,0.03)]">
+        <h3 className="flex items-center gap-2 text-[1.2rem] font-bold mb-6 [border-bottom:1px_solid_var(--border-color)] pb-3">
           <Calculator size={20} color="var(--primary)" /> Calculator Inputs
         </h3>
 
         {/* Validation Errors are now inline below fields */}
 
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '20px' }}>
+        <div className="grid [grid-template-columns:repeat(auto-fit,minmax(240px,1fr))] gap-5">
           
           {/* Gender */}
           <div>
-            <label className="form-label" style={{ fontWeight: 600 }}>Gender</label>
-            <div style={{ display: 'flex', gap: '12px' }}>
-              <button onClick={() => setGender("Male")} style={{ flex: 1, padding: '10px', borderRadius: '10px', border: `2px solid ${gender === "Male" ? "var(--primary)" : "var(--border-color)"}`, background: gender === "Male" ? "rgba(99, 102, 241, 0.1)" : "var(--bg-secondary)", color: gender === "Male" ? "var(--primary)" : "var(--text-primary)", fontWeight: 700, cursor: 'pointer', transition: 'all 0.2s' }}>Male</button>
-              <button onClick={() => setGender("Female")} style={{ flex: 1, padding: '10px', borderRadius: '10px', border: `2px solid ${gender === "Female" ? "var(--primary)" : "var(--border-color)"}`, background: gender === "Female" ? "rgba(99, 102, 241, 0.1)" : "var(--bg-secondary)", color: gender === "Female" ? "var(--primary)" : "var(--text-primary)", fontWeight: 700, cursor: 'pointer', transition: 'all 0.2s' }}>Female</button>
+            <label className="form-label font-semibold">Gender</label>
+            <div className="flex gap-3">
+              <button className="flex-1 p-2.5 rounded-[10px] font-bold cursor-pointer [transition:all_0.2s]" onClick={() => setGender("Male")} style={{ border: `2px solid ${gender === "Male" ? "var(--primary)" : "var(--border-color)"}`, background: gender === "Male" ? "rgba(99, 102, 241, 0.1)" : "var(--bg-secondary)", color: gender === "Male" ? "var(--primary)" : "var(--text-primary)" }}>Male</button>
+              <button className="flex-1 p-2.5 rounded-[10px] font-bold cursor-pointer [transition:all_0.2s]" onClick={() => setGender("Female")} style={{ border: `2px solid ${gender === "Female" ? "var(--primary)" : "var(--border-color)"}`, background: gender === "Female" ? "rgba(99, 102, 241, 0.1)" : "var(--bg-secondary)", color: gender === "Female" ? "var(--primary)" : "var(--text-primary)" }}>Female</button>
             </div>
           </div>
 
           {/* Age */}
           <div>
-            <label className="form-label" style={{ fontWeight: 600 }}>Age (years)</label>
-            <input type="number" min="18" max="100" className="form-input" placeholder="e.g. 25" value={age} onChange={(e) => { setAge(e.target.value ? Number(e.target.value) : ""); setErrors({ ...errors, age: undefined }); }} style={{ background: 'var(--bg-secondary)', border: errors.age ? "1px solid #ef4444" : "1px solid var(--border-color)" }} />
-            {errors.age && <span style={{ color: "#ef4444", fontSize: "0.75rem", fontWeight: 600, display: "block", marginTop: "6px" }}>{errors.age}</span>}
+            <label className="form-label font-semibold">Age (years)</label>
+            <input type="number" min="18" max="100" className="form-input [background:var(--bg-secondary)]" placeholder="e.g. 25" value={age} onChange={(e) => { setAge(e.target.value ? Number(e.target.value) : ""); setErrors({ ...errors, age: undefined }); }} style={{ border: errors.age ? "1px solid #ef4444" : "1px solid var(--border-color)" }} />
+            {errors.age && <span className="text-[#ef4444] text-[0.75rem] font-semibold block mt-1.5">{errors.age}</span>}
           </div>
 
           {/* Weight */}
           <div>
-            <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-              <label className="form-label" style={{ fontWeight: 600 }}>Weight</label>
-              <div style={{ fontSize: '0.8rem', display: 'flex', gap: '4px', cursor: 'pointer' }}>
+            <div className="flex justify-between">
+              <label className="form-label font-semibold">Weight</label>
+              <div className="text-[0.8rem] flex gap-1 cursor-pointer">
                 <span onClick={() => setWeightUnit("kg")} style={{ fontWeight: weightUnit === "kg" ? 800 : 500, color: weightUnit === "kg" ? "var(--primary)" : "var(--text-muted)" }}>kg</span>
-                <span style={{ color: "var(--border-color)" }}>|</span>
+                <span className="text-[color:var(--border-color)]">|</span>
                 <span onClick={() => setWeightUnit("lb")} style={{ fontWeight: weightUnit === "lb" ? 800 : 500, color: weightUnit === "lb" ? "var(--primary)" : "var(--text-muted)" }}>lb</span>
               </div>
             </div>
-            <input type="number" min="0" className="form-input" placeholder={weightUnit === "kg" ? "e.g. 70" : "e.g. 154"} value={weight} onChange={(e) => { setWeight(e.target.value ? Number(e.target.value) : ""); setErrors({ ...errors, weight: undefined }); }} style={{ background: 'var(--bg-secondary)', border: errors.weight ? "1px solid #ef4444" : "1px solid var(--border-color)" }} />
-            {errors.weight && <span style={{ color: "#ef4444", fontSize: "0.75rem", fontWeight: 600, display: "block", marginTop: "6px" }}>{errors.weight}</span>}
+            <input type="number" min="0" className="form-input [background:var(--bg-secondary)]" placeholder={weightUnit === "kg" ? "e.g. 70" : "e.g. 154"} value={weight} onChange={(e) => { setWeight(e.target.value ? Number(e.target.value) : ""); setErrors({ ...errors, weight: undefined }); }} style={{ border: errors.weight ? "1px solid #ef4444" : "1px solid var(--border-color)" }} />
+            {errors.weight && <span className="text-[#ef4444] text-[0.75rem] font-semibold block mt-1.5">{errors.weight}</span>}
           </div>
 
           {/* Height */}
           <div>
-            <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-              <label className="form-label" style={{ fontWeight: 600 }}>Height</label>
-              <div style={{ fontSize: '0.8rem', display: 'flex', gap: '4px', cursor: 'pointer' }}>
+            <div className="flex justify-between">
+              <label className="form-label font-semibold">Height</label>
+              <div className="text-[0.8rem] flex gap-1 cursor-pointer">
                 <span onClick={() => setHeightUnit("cm")} style={{ fontWeight: heightUnit === "cm" ? 800 : 500, color: heightUnit === "cm" ? "var(--primary)" : "var(--text-muted)" }}>cm</span>
-                <span style={{ color: "var(--border-color)" }}>|</span>
+                <span className="text-[color:var(--border-color)]">|</span>
                 <span onClick={() => setHeightUnit("ft")} style={{ fontWeight: heightUnit === "ft" ? 800 : 500, color: heightUnit === "ft" ? "var(--primary)" : "var(--text-muted)" }}>ft/in</span>
               </div>
             </div>
             {heightUnit === "cm" ? (
-              <input type="number" min="0" className="form-input" placeholder="e.g. 175" value={height} onChange={(e) => { setHeight(e.target.value ? Number(e.target.value) : ""); setErrors({ ...errors, height: undefined }); }} style={{ background: 'var(--bg-secondary)', border: errors.height ? "1px solid #ef4444" : "1px solid var(--border-color)" }} />
+              <input type="number" min="0" className="form-input [background:var(--bg-secondary)]" placeholder="e.g. 175" value={height} onChange={(e) => { setHeight(e.target.value ? Number(e.target.value) : ""); setErrors({ ...errors, height: undefined }); }} style={{ border: errors.height ? "1px solid #ef4444" : "1px solid var(--border-color)" }} />
             ) : (
-              <div style={{ display: 'flex', gap: '8px' }}>
-                <div style={{ flex: 1, display: 'flex', alignItems: 'center', background: 'var(--bg-secondary)', borderRadius: '8px', border: errors.height ? '1px solid #ef4444' : '1px solid var(--border-color)', paddingRight: '12px' }}>
-                  <input type="number" min="0" placeholder="ft" style={{ width: '100%', background: 'transparent', border: 'none', padding: '10px 12px', outline: 'none', color: 'var(--text-primary)' }} value={heightFt} onChange={e => { setHeightFt(e.target.value ? Number(e.target.value) : ""); setErrors({ ...errors, height: undefined }); }} />
-                  <span style={{ color: 'var(--text-muted)', fontSize: '0.8rem', fontWeight: 600 }}>ft</span>
+              <div className="flex gap-2">
+                <div className="flex-1 flex items-center [background:var(--bg-secondary)] rounded-lg pr-3" style={{ border: errors.height ? '1px solid #ef4444' : '1px solid var(--border-color)' }}>
+                  <input className="w-full [background:transparent] [border:none] py-2.5 px-3 [outline:none] text-[color:var(--text-primary)]" type="number" min="0" placeholder="ft" value={heightFt} onChange={e => { setHeightFt(e.target.value ? Number(e.target.value) : ""); setErrors({ ...errors, height: undefined }); }} />
+                  <span className="text-[color:var(--text-muted)] text-[0.8rem] font-semibold">ft</span>
                 </div>
-                <div style={{ flex: 1, display: 'flex', alignItems: 'center', background: 'var(--bg-secondary)', borderRadius: '8px', border: errors.height ? '1px solid #ef4444' : '1px solid var(--border-color)', paddingRight: '12px' }}>
-                  <input type="number" min="0" max="11" placeholder="in" style={{ width: '100%', background: 'transparent', border: 'none', padding: '10px 12px', outline: 'none', color: 'var(--text-primary)' }} value={heightIn} onChange={e => { setHeightIn(e.target.value ? Number(e.target.value) : ""); setErrors({ ...errors, height: undefined }); }} />
-                  <span style={{ color: 'var(--text-muted)', fontSize: '0.8rem', fontWeight: 600 }}>in</span>
+                <div className="flex-1 flex items-center [background:var(--bg-secondary)] rounded-lg pr-3" style={{ border: errors.height ? '1px solid #ef4444' : '1px solid var(--border-color)' }}>
+                  <input className="w-full [background:transparent] [border:none] py-2.5 px-3 [outline:none] text-[color:var(--text-primary)]" type="number" min="0" max="11" placeholder="in" value={heightIn} onChange={e => { setHeightIn(e.target.value ? Number(e.target.value) : ""); setErrors({ ...errors, height: undefined }); }} />
+                  <span className="text-[color:var(--text-muted)] text-[0.8rem] font-semibold">in</span>
                 </div>
               </div>
             )}
-            {errors.height && <span style={{ color: "#ef4444", fontSize: "0.75rem", fontWeight: 600, display: "block", marginTop: "6px" }}>{errors.height}</span>}
+            {errors.height && <span className="text-[#ef4444] text-[0.75rem] font-semibold block mt-1.5">{errors.height}</span>}
           </div>
 
           {/* Body Fat % */}
-          <div style={{ gridColumn: '1 / -1' }}>
-            <label className="form-label" style={{ fontWeight: 600, display: 'flex', justifyContent: 'space-between' }}>
+          <div className="[grid-column:1_/_-1]">
+            <label className="form-label font-semibold flex justify-between">
               Body Fat % (Required)
-              <span onClick={() => setShowEstimator(true)} style={{ color: 'var(--primary)', fontSize: '0.85rem', cursor: 'pointer', fontWeight: 700 }}>
+              <span className="text-[color:var(--primary)] text-[0.85rem] cursor-pointer font-bold" onClick={() => setShowEstimator(true)}>
                 I don't know my body fat %
               </span>
             </label>
-            <input type="number" min="0" max="100" className="form-input" placeholder="e.g. 15" value={bodyFat} onChange={(e) => { setBodyFat(e.target.value ? Number(e.target.value) : ""); setErrors({ ...errors, bodyFat: undefined }); }} style={{ background: 'var(--bg-secondary)', maxWidth: '240px', border: errors.bodyFat ? "1px solid #ef4444" : "1px solid var(--border-color)" }} />
-            {errors.bodyFat && <span style={{ color: "#ef4444", fontSize: "0.75rem", fontWeight: 600, display: "block", marginTop: "6px" }}>{errors.bodyFat}</span>}
+            <input type="number" min="0" max="100" className="form-input [background:var(--bg-secondary)] max-w-[240px]" placeholder="e.g. 15" value={bodyFat} onChange={(e) => { setBodyFat(e.target.value ? Number(e.target.value) : ""); setErrors({ ...errors, bodyFat: undefined }); }} style={{ border: errors.bodyFat ? "1px solid #ef4444" : "1px solid var(--border-color)" }} />
+            {errors.bodyFat && <span className="text-[#ef4444] text-[0.75rem] font-semibold block mt-1.5">{errors.bodyFat}</span>}
           </div>
 
           {/* Options */}
-          <div style={{ gridColumn: '1 / -1', display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <input type="checkbox" id="asian-cutoff" checked={useAsianCutoff} onChange={e => setUseAsianCutoff(e.target.checked)} style={{ width: '16px', height: '16px', cursor: 'pointer' }} />
-            <label htmlFor="asian-cutoff" style={{ fontSize: '0.9rem', cursor: 'pointer', color: 'var(--text-secondary)' }}>Use WHO Asian-specific BMI cutoffs (Normal &lt;23)</label>
+          <div className="[grid-column:1_/_-1] flex items-center gap-2">
+            <input className="w-[16px] h-[16px] cursor-pointer" type="checkbox" id="asian-cutoff" checked={useAsianCutoff} onChange={e => setUseAsianCutoff(e.target.checked)} />
+            <label className="text-[0.9rem] cursor-pointer text-[color:var(--text-secondary)]" htmlFor="asian-cutoff">Use WHO Asian-specific BMI cutoffs (Normal &lt;23)</label>
           </div>
         </div>
 
-        <button className="btn-blue" onClick={handleCalculate} style={{ marginTop: '24px', padding: '12px 24px', width: '100%', justifyContent: 'center', fontSize: '1rem' }}>
+        <button className="btn-blue mt-6 py-3 px-6 w-full justify-center text-[1rem]" onClick={handleCalculate}>
           Calculate Report
         </button>
       </div>
 
       {/* Estimator Modal */}
       {showEstimator && (
-        <div style={{ position: 'fixed', inset: 0, zIndex: 9999, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '20px' }}>
-          <div style={{ position: 'absolute', inset: 0, background: 'rgba(0,0,0,0.5)', backdropFilter: 'blur(4px)' }} onClick={() => setShowEstimator(false)}></div>
-          <div className="gym-card" style={{ position: 'relative', zIndex: 1, width: '100%', maxWidth: '400px', padding: '24px', background: 'var(--bg-card)' }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
-              <h3 style={{ fontSize: '1.2rem', fontWeight: 800, margin: 0 }}>Estimate Body Fat %</h3>
-              <button onClick={() => setShowEstimator(false)} style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--text-muted)' }}><X size={20} /></button>
+        <div className="fixed inset-0 z-9999 flex items-center justify-center p-5">
+          <div className="absolute inset-0 [background:rgba(0,0,0,0.5)] [backdrop-filter:blur(4px)]" onClick={() => setShowEstimator(false)}></div>
+          <div className="gym-card relative z-1 w-full max-w-[400px] p-6 [background:var(--bg-card)]">
+            <div className="flex justify-between items-center mb-5">
+              <h3 className="text-[1.2rem] font-extrabold m-0">Estimate Body Fat %</h3>
+              <button className="[background:none] [border:none] cursor-pointer text-[color:var(--text-muted)]" onClick={() => setShowEstimator(false)}><X size={20} /></button>
             </div>
             
-            <div style={{ marginBottom: '16px', padding: '12px', background: 'var(--bg-secondary)', borderRadius: '8px', fontSize: '0.85rem', color: 'var(--text-secondary)' }}>
+            <div className="mb-4 p-3 [background:var(--bg-secondary)] rounded-lg text-[0.85rem] text-[color:var(--text-secondary)]">
               <strong>Method:</strong> US Navy Body Fat Calculator.<br/>
               Pre-filled from main form:<br/>
               Gender: <strong>{gender}</strong> <br/>
@@ -289,12 +289,12 @@ const BMICalculator: React.FC = () => {
             </div>
 
             {estimatorError && (
-              <div style={{ background: '#fef2f2', border: '1px solid #fecaca', padding: '8px', borderRadius: '6px', color: '#dc2626', marginBottom: '16px', fontSize: '0.85rem' }}>
+              <div className="[background:#fef2f2] [border:1px_solid_#fecaca] p-2 rounded-md text-[#dc2626] mb-4 text-[0.85rem]">
                 {estimatorError}
               </div>
             )}
 
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', marginBottom: '24px' }}>
+            <div className="flex flex-col gap-4 mb-6">
               <div>
                 <label className="form-label">Neck circumference (cm)</label>
                 <input type="number" min="0" className="form-input" value={neck} onChange={e => setNeck(e.target.value ? Number(e.target.value) : "")} />
@@ -312,13 +312,13 @@ const BMICalculator: React.FC = () => {
             </div>
 
             {estimatedBf !== null ? (
-              <div style={{ background: 'rgba(16, 185, 129, 0.1)', border: '1px solid #10b981', padding: '16px', borderRadius: '12px', textAlign: 'center', marginBottom: '20px' }}>
-                <span style={{ fontSize: '0.85rem', color: 'var(--text-secondary)' }}>Estimated Body Fat</span>
-                <div style={{ fontSize: '2rem', fontWeight: 800, color: '#10b981', margin: '4px 0' }}>{estimatedBf}%</div>
-                <button className="btn-blue" onClick={applyEstimation} style={{ width: '100%', justifyContent: 'center', marginTop: '12px' }}>OK, Got it</button>
+              <div className="[background:rgba(16,185,129,0.1)] [border:1px_solid_#10b981] p-4 rounded-xl text-center mb-5">
+                <span className="text-[0.85rem] text-[color:var(--text-secondary)]">Estimated Body Fat</span>
+                <div className="text-[2rem] font-extrabold text-[#10b981] my-1 mx-0">{estimatedBf}%</div>
+                <button className="btn-blue w-full justify-center mt-3" onClick={applyEstimation}>OK, Got it</button>
               </div>
             ) : (
-              <button className="btn-blue" onClick={handleEstimateBF} style={{ width: '100%', justifyContent: 'center' }}>Calculate Estimation</button>
+              <button className="btn-blue w-full justify-center" onClick={handleEstimateBF}>Calculate Estimation</button>
             )}
           </div>
         </div>
@@ -326,53 +326,53 @@ const BMICalculator: React.FC = () => {
 
       {/* Report Section */}
       {report && (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-          <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
-            <button className="btn-blue-outline" onClick={downloadReport} style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+        <div className="flex flex-col gap-4">
+          <div className="flex justify-end">
+            <button className="btn-blue-outline flex items-center gap-2" onClick={downloadReport}>
               <Download size={16} /> Download Report as PDF
             </button>
           </div>
 
-          <div id="bmi-report-content" className="gym-card" style={{ padding: "40px", border: "1px solid var(--border-color)", borderRadius: "20px", boxShadow: "0 4px 12px rgba(0,0,0,0.03)", background: '#fff' }}>
+          <div id="bmi-report-content" className="gym-card p-10 [border:1px_solid_var(--border-color)] rounded-[20px] [box-shadow:0_4px_12px_rgba(0,0,0,0.03)] [background:#fff]">
             {/* Using #fff for pdf export clarity if body is dark, but normally would use var(--bg-card) */}
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '2px solid #e5e7eb', paddingBottom: '20px', marginBottom: '32px' }}>
-              <h2 style={{ fontSize: '1.8rem', fontWeight: 800, margin: 0, color: '#111827' }}>Health Report</h2>
-              <img src="/gym_logo.png" alt="GymInvite" style={{ height: '40px', objectFit: 'contain' }} />
+            <div className="flex justify-between items-center [border-bottom:2px_solid_#e5e7eb] pb-5 mb-8">
+              <h2 className="text-[1.8rem] font-extrabold m-0 text-[#111827]">Health Report</h2>
+              <img className="h-[40px] object-contain" src="/gym_logo.png" alt="GymInvite" />
             </div>
 
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '32px', marginBottom: '40px' }}>
+            <div className="grid [grid-template-columns:repeat(auto-fit,minmax(320px,1fr))] gap-8 mb-10">
               {/* BMI Widget */}
-              <div style={{ background: '#fff', padding: '24px', borderRadius: '16px', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-                <h3 style={{ fontSize: '1.2rem', fontWeight: 700, margin: '0 0 24px 0', color: '#111827' }}>BMI Result</h3>
+              <div className="[background:#fff] p-6 rounded-2xl flex flex-col items-center">
+                <h3 className="text-[1.2rem] font-bold mt-0 mr-0 mb-6 ml-0 text-[#111827]">BMI Result</h3>
                 
                 {/* Visual Gauge */}
-                <div style={{ width: '100%', position: 'relative', marginBottom: '32px', padding: '0 10px' }}>
+                <div className="w-full relative mb-8 py-0 px-2.5">
                   {/* Gauge Bar */}
-                  <div style={{ display: 'flex', width: '100%', height: '24px', borderRadius: '0', overflow: 'hidden' }}>
+                  <div className="flex w-full h-[24px] rounded-none overflow-hidden">
                     {!useAsianCutoff ? (
                       <>
-                        <div style={{ flex: 1, background: '#1d4ed8' }}></div>
-                        <div style={{ flex: 1, background: '#3b82f6' }}></div>
-                        <div style={{ flex: 1, background: '#38bdf8' }}></div>
-                        <div style={{ flex: 4, background: '#22c55e' }}></div>
-                        <div style={{ flex: 3, background: '#eab308' }}></div>
-                        <div style={{ flex: 3, background: '#f97316' }}></div>
-                        <div style={{ flex: 3, background: '#ef4444' }}></div>
-                        <div style={{ flex: 1.5, background: '#dc2626' }}></div>
+                        <div className="flex-1 [background:#1d4ed8]"></div>
+                        <div className="flex-1 [background:#3b82f6]"></div>
+                        <div className="flex-1 [background:#38bdf8]"></div>
+                        <div className="[flex:4] [background:#22c55e]"></div>
+                        <div className="[flex:3] [background:#eab308]"></div>
+                        <div className="[flex:3] [background:#f97316]"></div>
+                        <div className="[flex:3] [background:#ef4444]"></div>
+                        <div className="[flex:1.5] [background:#dc2626]"></div>
                       </>
                     ) : (
                       <>
-                        <div style={{ flex: 2, background: '#3b82f6' }}></div>
-                        <div style={{ flex: 3, background: '#22c55e' }}></div>
-                        <div style={{ flex: 2, background: '#eab308' }}></div>
-                        <div style={{ flex: 3, background: '#ef4444' }}></div>
+                        <div className="[flex:2] [background:#3b82f6]"></div>
+                        <div className="[flex:3] [background:#22c55e]"></div>
+                        <div className="[flex:2] [background:#eab308]"></div>
+                        <div className="[flex:3] [background:#ef4444]"></div>
                       </>
                     )}
                   </div>
                   
                   {/* Ticks */}
                   {!useAsianCutoff ? (
-                    <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.75rem', color: '#6b7280', marginTop: '8px', padding: '0 5%' }}>
+                    <div className="flex justify-between text-[0.75rem] text-[#6b7280] mt-2 py-0 px-[5%]">
                       <span>16</span>
                       <span>17</span>
                       <span>18.5</span>
@@ -382,7 +382,7 @@ const BMICalculator: React.FC = () => {
                       <span>40</span>
                     </div>
                   ) : (
-                    <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.75rem', color: '#6b7280', marginTop: '8px', padding: '0 15%' }}>
+                    <div className="flex justify-between text-[0.75rem] text-[#6b7280] mt-2 py-0 px-[15%]">
                       <span>18.5</span>
                       <span>23</span>
                       <span>25</span>
@@ -390,9 +390,7 @@ const BMICalculator: React.FC = () => {
                   )}
 
                   {/* Marker Pointer */}
-                  <div style={{ 
-                    position: 'absolute', 
-                    left: `${!useAsianCutoff 
+                  <div className="absolute -top-3 [transform:translateX(-50%)] flex flex-col items-center" style={{ left: `${!useAsianCutoff 
                       ? Math.min(95, Math.max(5, (report.bmi <= 16 ? 5 : report.bmi >= 40 ? 95 : 
                         report.bmi < 17 ? 5 + ((report.bmi - 16)/1) * 5 :
                         report.bmi < 18.5 ? 10 + ((report.bmi - 17)/1.5) * 5 :
@@ -404,32 +402,26 @@ const BMICalculator: React.FC = () => {
                       : Math.min(95, Math.max(5, (report.bmi < 18.5 ? 10 : report.bmi >= 25 ? 85 : 
                         report.bmi < 23 ? 20 + ((report.bmi - 18.5)/4.5) * 35 :
                         55 + ((report.bmi - 23)/2) * 20
-                      )))}%`,
-                    top: '-12px', 
-                    transform: 'translateX(-50%)',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    alignItems: 'center'
-                  }}>
-                    <div style={{ width: 0, height: 0, borderLeft: '8px solid transparent', borderRight: '8px solid transparent', borderTop: '12px solid #4b5563' }}></div>
+                      )))}%` }}>
+                    <div className="w-0 h-0 [border-left:8px_solid_transparent] [border-right:8px_solid_transparent] [border-top:12px_solid_#4b5563]"></div>
                   </div>
                 </div>
 
-                <div style={{ textAlign: 'center', marginBottom: '24px' }}>
-                  <span style={{ fontSize: '1rem', color: '#6b7280', display: 'block', marginBottom: '4px' }}>Your BMI is...</span>
-                  <div style={{ fontSize: '2.5rem', fontWeight: 800, color: '#111827', lineHeight: 1 }}>{report.bmi.toFixed(2)}<span style={{ fontSize: '1.2rem', fontWeight: 700 }}>kg/m2</span></div>
-                  <div style={{ color: report.bmiColor, fontWeight: 600, fontSize: '1.1rem', marginTop: '8px' }}>{report.bmiCategory}</div>
+                <div className="text-center mb-6">
+                  <span className="text-[1rem] text-[#6b7280] block mb-1">Your BMI is...</span>
+                  <div className="text-[2.5rem] font-extrabold text-[#111827] leading-[1]">{report.bmi.toFixed(2)}<span className="text-[1.2rem] font-bold">kg/m2</span></div>
+                  <div className="font-semibold text-[1.1rem] mt-2" style={{ color: report.bmiColor }}>{report.bmiCategory}</div>
                 </div>
 
                 {/* BMI Table */}
-                <div style={{ width: '100%', background: '#fff', border: '1px solid #f3f4f6', borderRadius: '16px', padding: '20px', boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.05)' }}>
-                  <h4 style={{ margin: '0 0 16px 0', fontSize: '1.1rem', fontWeight: 600, color: '#111827' }}>BMI table for adults</h4>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', color: '#111827', fontWeight: 600, marginBottom: '12px', fontSize: '0.9rem' }}>
+                <div className="w-full [background:#fff] [border:1px_solid_#f3f4f6] rounded-2xl p-5 [box-shadow:0_4px_6px_-1px_rgba(0,0,0,0.05)]">
+                  <h4 className="mt-0 mr-0 mb-4 ml-0 text-[1.1rem] font-semibold text-[#111827]">BMI table for adults</h4>
+                  <div className="flex justify-between text-[#111827] font-semibold mb-3 text-[0.9rem]">
                     <span>Category</span>
                     <span>BMI range -kg/m2</span>
                   </div>
                   
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', fontSize: '0.9rem' }}>
+                  <div className="flex flex-col gap-3 text-[0.9rem]">
                     {!useAsianCutoff ? (
                       [
                         { label: "Severe Thinness", range: "<16" },
@@ -441,9 +433,9 @@ const BMICalculator: React.FC = () => {
                         { label: "Obese Class II", range: "35-40" },
                         { label: "Obese Class III", range: ">40" }
                       ].map((item, i) => (
-                        <div key={i} style={{ display: 'flex', justifyContent: 'space-between', color: report.bmiCategory === item.label ? report.bmiColor : '#374151' }}>
-                          <span style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                            {report.bmiCategory === item.label ? <div style={{ width: 0, height: 0, borderTop: '5px solid transparent', borderBottom: '5px solid transparent', borderLeft: `6px solid ${report.bmiColor}` }}></div> : <div style={{ width: '6px' }}></div>}
+                        <div className="flex justify-between" key={i} style={{ color: report.bmiCategory === item.label ? report.bmiColor : '#374151' }}>
+                          <span className="flex items-center gap-1.5">
+                            {report.bmiCategory === item.label ? <div className="w-0 h-0 [border-top:5px_solid_transparent] [border-bottom:5px_solid_transparent]" style={{ borderLeft: `6px solid ${report.bmiColor}` }}></div> : <div className="w-[6px]"></div>}
                             {item.label}
                           </span>
                           <span>{item.range}</span>
@@ -456,9 +448,9 @@ const BMICalculator: React.FC = () => {
                         { label: "Overweight", range: "23-25" },
                         { label: "Obese", range: "≥25" }
                       ].map((item, i) => (
-                        <div key={i} style={{ display: 'flex', justifyContent: 'space-between', color: report.bmiCategory === item.label ? report.bmiColor : '#374151' }}>
-                          <span style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                            {report.bmiCategory === item.label ? <div style={{ width: 0, height: 0, borderTop: '5px solid transparent', borderBottom: '5px solid transparent', borderLeft: `6px solid ${report.bmiColor}` }}></div> : <div style={{ width: '6px' }}></div>}
+                        <div className="flex justify-between" key={i} style={{ color: report.bmiCategory === item.label ? report.bmiColor : '#374151' }}>
+                          <span className="flex items-center gap-1.5">
+                            {report.bmiCategory === item.label ? <div className="w-0 h-0 [border-top:5px_solid_transparent] [border-bottom:5px_solid_transparent]" style={{ borderLeft: `6px solid ${report.bmiColor}` }}></div> : <div className="w-[6px]"></div>}
                             {item.label}
                           </span>
                           <span>{item.range}</span>
@@ -470,35 +462,35 @@ const BMICalculator: React.FC = () => {
               </div>
 
               {/* Body Fat Widget */}
-              <div style={{ background: '#f9fafb', padding: '24px', borderRadius: '16px', border: '1px solid #e5e7eb', display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center' }}>
-                <span style={{ fontSize: '0.9rem', color: '#6b7280', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '1px', marginBottom: '8px' }}>Body Fat %</span>
+              <div className="[background:#f9fafb] p-6 rounded-2xl [border:1px_solid_#e5e7eb] flex flex-col items-center text-center">
+                <span className="text-[0.9rem] text-[#6b7280] font-bold uppercase tracking-[1px] mb-2">Body Fat %</span>
                 {report.bodyFat !== null ? (
                   <>
-                    <div style={{ fontSize: '3.5rem', fontWeight: 900, color: report.bfColor, lineHeight: 1 }}>{report.bodyFat}<span style={{ fontSize: '1.5rem' }}>%</span></div>
-                    <div style={{ background: `${report.bfColor}20`, color: report.bfColor, padding: '4px 12px', borderRadius: '20px', fontWeight: 800, fontSize: '0.9rem', marginTop: '12px' }}>{report.bfCategory}</div>
+                    <div className="text-[3.5rem] font-black leading-[1]" style={{ color: report.bfColor }}>{report.bodyFat}<span className="text-[1.5rem]">%</span></div>
+                    <div className="py-1 px-3 rounded-[20px] font-extrabold text-[0.9rem] mt-3" style={{ background: `${report.bfColor}20`, color: report.bfColor }}>{report.bfCategory}</div>
                   </>
                 ) : (
-                  <div style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', color: '#9ca3af' }}>
+                  <div className="flex-1 flex flex-col items-center justify-center text-[#9ca3af]">
                     <Info size={32} style={{ marginBottom: '8px' }} />
-                    <span style={{ fontSize: '0.9rem' }}>Not Provided</span>
+                    <span className="text-[0.9rem]">Not Provided</span>
                   </div>
                 )}
               </div>
             </div>
 
             {/* Ideal Weight */}
-            <div style={{ background: '#ecfdf5', border: '1px solid #a7f3d0', borderRadius: '16px', padding: '20px', display: 'flex', alignItems: 'center', gap: '16px', marginBottom: '32px' }}>
-              <div style={{ background: '#10b981', color: 'white', padding: '12px', borderRadius: '50%' }}>
+            <div className="[background:#ecfdf5] [border:1px_solid_#a7f3d0] rounded-2xl p-5 flex items-center gap-4 mb-8">
+              <div className="[background:#10b981] text-white p-3 rounded-[50%]">
                 <CheckCircle2 size={24} />
               </div>
               <div>
-                <h4 style={{ margin: 0, fontSize: '1.1rem', color: '#065f46', fontWeight: 800 }}>Ideal Weight Range</h4>
-                <p style={{ margin: '4px 0 0', color: '#047857', fontSize: '0.95rem' }}>Based on your height, your healthy weight range is <strong>{report.idealMin} {report.unit} — {report.idealMax} {report.unit}</strong>.</p>
+                <h4 className="m-0 text-[1.1rem] text-[#065f46] font-extrabold">Ideal Weight Range</h4>
+                <p className="mt-1 mr-0 mb-0 ml-0 text-[#047857] text-[0.95rem]">Based on your height, your healthy weight range is <strong>{report.idealMin} {report.unit} — {report.idealMax} {report.unit}</strong>.</p>
               </div>
             </div>
 
             {/* Disclaimer */}
-            <div style={{ fontSize: '0.8rem', color: '#6b7280', lineHeight: 1.5, borderTop: '1px solid #e5e7eb', paddingTop: '20px' }}>
+            <div className="text-[0.8rem] text-[#6b7280] leading-[1.5] [border-top:1px_solid_#e5e7eb] pt-5">
               <strong>Disclaimer:</strong> BMI and body fat estimates provided by this calculator are for informational purposes only and do not constitute a medical diagnosis. The standard BMI categories are intended for adults (18+). For a comprehensive health assessment, please consult a healthcare professional.
             </div>
           </div>

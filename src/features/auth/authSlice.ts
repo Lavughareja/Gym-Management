@@ -3,8 +3,8 @@ import {
   loginAction,
   logoutAction,
   registerOwnerAction,
-} from "../actions/authActions";
-import { AUTH_TOKEN_KEY } from "../../utils/constant";
+} from "./authActions";
+import { AUTH_TOKEN_KEY } from "@/utils/constants";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Auth Slice

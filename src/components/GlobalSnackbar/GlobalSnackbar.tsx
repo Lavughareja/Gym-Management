@@ -1,47 +1,53 @@
-import React from "react";
-import Snackbar from "@mui/material/Snackbar";
-import Alert from "@mui/material/Alert";
-import { useAppDispatch, useAppSelector } from "../../utils/reduxHooks";
-import { hideSnackbar } from "../../redux/slices/snackbarSlice";
+import React, { useEffect } from "react";
+import { CheckCircle2, AlertCircle, AlertTriangle, Info, X } from "lucide-react";
+import { useAppDispatch, useAppSelector } from "@/app/hooks";
+import { hideSnackbar } from "./snackbarSlice";
 
 // ─────────────────────────────────────────────────────────────────────────────
-// GlobalSnackbar — mount this ONCE in App.tsx / root layout.
+// GlobalSnackbar — mounted ONCE in App.tsx.
 // It auto-shows whenever any Redux action calls showSnackbar().
 // ─────────────────────────────────────────────────────────────────────────────
+
+const AUTO_HIDE_MS = 4000;
+
+const VARIANTS = {
+  success: { icon: CheckCircle2, className: "bg-[#2e7d32]" },
+  error: { icon: AlertCircle, className: "bg-[#d32f2f]" },
+  warning: { icon: AlertTriangle, className: "bg-[#ed6c02]" },
+  info: { icon: Info, className: "bg-[#0288d1]" },
+} as const;
 
 const GlobalSnackbar: React.FC = () => {
   const dispatch = useAppDispatch();
   const { open, message, type } = useAppSelector((state) => state.snackbar);
 
-  const handleClose = (_event?: React.SyntheticEvent | Event, reason?: string) => {
-    if (reason === "clickaway") return; // don't close on click-away
-    dispatch(hideSnackbar());
-  };
+  useEffect(() => {
+    if (!open) return;
+    const timer = setTimeout(() => dispatch(hideSnackbar()), AUTO_HIDE_MS);
+    return () => clearTimeout(timer);
+  }, [open, message, type, dispatch]);
+
+  const { icon: Icon, className } = VARIANTS[type];
 
   return (
-    <Snackbar
-      open={open}
-      autoHideDuration={4000}
-      onClose={handleClose}
-      anchorOrigin={{ vertical: "top", horizontal: "right" }}
-      sx={{ zIndex: 99999 }}
+    <div
+      role="alert"
+      aria-live="polite"
+      className={`fixed top-2 right-2 z-[99999] flex min-w-[280px] max-w-[calc(100vw-16px)] min-[600px]:top-6 min-[600px]:right-6 items-start gap-3 rounded-[10px] px-4 py-3 text-sm font-medium text-white shadow-[0_8px_24px_rgba(0,0,0,0.18)] transition-all duration-200 ${className} ${
+        open ? "translate-y-0 opacity-100" : "pointer-events-none -translate-y-2 opacity-0"
+      }`}
     >
-      {/* Alert is always rendered so MUI transition works correctly */}
-      <Alert
-        onClose={handleClose}
-        severity={type}
-        variant="filled"
-        sx={{
-          minWidth: "280px",
-          fontSize: "0.875rem",
-          fontWeight: 500,
-          borderRadius: "10px",
-          boxShadow: "0 8px 24px rgba(0,0,0,0.18)",
-        }}
+      <Icon size={20} className="mt-px shrink-0" />
+      <span className="flex-1 leading-5">{message}</span>
+      <button
+        type="button"
+        aria-label="Close"
+        onClick={() => dispatch(hideSnackbar())}
+        className="-mr-1 shrink-0 cursor-pointer rounded p-0.5 opacity-90 hover:bg-white/15 hover:opacity-100"
       >
-        {message}
-      </Alert>
-    </Snackbar>
+        <X size={18} />
+      </button>
+    </div>
   );
 };
 

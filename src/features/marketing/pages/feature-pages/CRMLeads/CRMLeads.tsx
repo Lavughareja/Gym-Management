@@ -1,10 +1,6 @@
 ﻿import React, { useEffect, useState } from 'react';
 import { ArrowRight, CheckCircle2, ChevronDown, Target, Magnet, MessageSquare, PhoneCall, UserPlus, TrendingUp, Filter, Calendar } from 'lucide-react';
-import { Navbar, Footer } from '../Home';
-import "./CRMLeads.css";
-export interface CRMLeadsProps {
-  onBack: () => void;
-}
+import { Navbar, Footer } from '@/features/marketing/pages/Home/Home';
 const painPoints = [{
   icon: <Magnet size={22} color="#f87171" />,
   title: "Leads scribbled on sticky notes",
@@ -79,109 +75,105 @@ const faqs = [{
   q: "Is there a limit on how many leads I can store?",
   a: "No. You can store unlimited leads in your CRM. We don't charge per lead or per contact."
 }];
-export const CRMLeads: React.FC<CRMLeadsProps> = ({
-  onBack
-}) => {
+export const CRMLeads: React.FC = () => {
   const [activeTab, setActiveTab] = useState(0);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
   const tabIcons = [<UserPlus size={20} />, <PhoneCall size={20} />, <TrendingUp size={20} />];
-  return <div className="crmleads-inline-1">
+  return <div className="[background:#fff] min-h-screen [font-family:Inter,Segoe_UI,sans-serif]">
       <Navbar onLogin={() => {}} />
 
       {/* ══ HERO — Deep Blue / Sky gradient ══ */}
-      <section className="crmleads-inline-2">
-        <div className="crmleads-inline-3" />
-        <div className="crmleads-inline-4" />
+      <section className="[background:linear-gradient(135deg,#082f49_0%,#0369a1_55%,#0284c7_100%)] text-[#fff] pt-35 pb-25 relative overflow-hidden">
+        <div className="absolute top-[-25%] right-[-8%] w-[560px] h-[560px] rounded-[50%] [background:rgba(56,189,248,0.2)] [filter:blur(100px)] pointer-events-none" />
+        <div className="absolute bottom-[-15%] left-[8%] w-[380px] h-[380px] rounded-[50%] [background:rgba(14,165,233,0.15)] [filter:blur(80px)] pointer-events-none" />
 
-        <div className="crmleads-inline-5">
-          <div className="crmleads-inline-6">
+        <div className="max-w-[1200px] my-0 mx-auto py-0 px-8 relative z-1">
+          <div className="grid [grid-template-columns:1fr_1fr] gap-20 items-center">
 
             {/* Left */}
             <div>
-              <div className="crmleads-inline-7">
-                <span className="crmleads-inline-8" />
+              <div className="inline-flex items-center gap-2 [background:rgba(255,255,255,0.1)] [border:1px_solid_rgba(255,255,255,0.18)] py-1.5 px-4 rounded-[100px] text-[11px] font-bold uppercase tracking-[0.1em] mb-6 text-[#bae6fd]">
+                <span className="w-[7px] h-[7px] rounded-[50%] [background:#38bdf8] inline-block" />
                 CRM & Leads
               </div>
 
-              <h1 style={{
-              letterSpacing: -2
-            }} className="crmleads-inline-9">
+              <h1 className="text-[60px] font-black leading-[1.08] mt-0 mr-0 mb-6 ml-0 text-[#fff] tracking-[-2px]">
                 Turn inquiries.{' '}
-                <span className="crmleads-inline-10">
+                <span className="[background:linear-gradient(90deg,#7dd3fc,#bae6fd)] [webkit-background-clip:text] [webkit-text-fill-color:transparent]">
                   Into members.
                 </span>
               </h1>
 
-              <p className="crmleads-inline-11">
+              <p className="text-[18px] leading-[1.7] text-[#e0f2fe] mb-10 max-w-[480px]">
                 Throw away the paper inquiry register. Capture leads digitally, automate follow-up reminders, and track your sales pipeline in real time. Never lose a potential member again.
               </p>
 
-              <div className="crmleads-inline-12">
-                <button className="crmleads-inline-13">
+              <div className="flex gap-4 mb-9 flex-wrap">
+                <button className="py-3.5 px-8 [background:#0284c7] text-[#fff] [border:none] rounded-[14px] text-[15px] font-bold cursor-pointer flex items-center gap-2 [box-shadow:0_8px_32px_rgba(2,132,199,0.4)]">
                   Start Free Trial <ArrowRight size={18} />
                 </button>
-                <button className="crmleads-inline-14">
+                <button className="py-3.5 px-8 [background:transparent] text-[#fff] [border:1.5px_solid_rgba(255,255,255,0.28)] rounded-[14px] text-[15px] font-bold cursor-pointer">
                   Book a Demo
                 </button>
               </div>
 
-              <div className="crmleads-inline-15">
-                {['Visual sales pipeline', 'Follow-up reminders', 'Conversion analytics'].map(t => <span key={t} className="crmleads-inline-16">
+              <div className="flex gap-6 flex-wrap">
+                {['Visual sales pipeline', 'Follow-up reminders', 'Conversion analytics'].map(t => <span key={t} className="flex items-center gap-1.5 text-[13px] font-semibold text-[#bae6fd]">
                     <CheckCircle2 size={14} color="#38bdf8" /> {t}
                   </span>)}
               </div>
             </div>
 
             {/* Right — CRM Kanban Mockup */}
-            <div className="crmleads-inline-17">
-              <div className="crmleads-inline-18">
+            <div className="flex justify-center relative">
+              <div className="w-full max-w-[460px] [background:#f8fafc] rounded-3xl [box-shadow:0_40px_80px_rgba(0,0,0,0.4)] [border:1px_solid_#e2e8f0] overflow-hidden">
                 
                 {/* Header */}
-                <div className="crmleads-inline-19">
+                <div className="[background:#fff] py-5 px-6 [border-bottom:1px_solid_#e2e8f0] flex justify-between items-center">
                   <div>
-                    <div className="crmleads-inline-20">Sales Pipeline</div>
-                    <div className="crmleads-inline-21">43 active leads</div>
+                    <div className="font-extrabold text-[18px] text-[#0f172a]">Sales Pipeline</div>
+                    <div className="text-[12px] text-[#64748b]">43 active leads</div>
                   </div>
-                  <button className="crmleads-inline-22">+ Add Lead</button>
+                  <button className="[background:#0ea5e9] text-[#fff] [border:none] py-2 px-4 rounded-[10px] text-[12px] font-bold">+ Add Lead</button>
                 </div>
 
                 {/* Pipeline Board */}
-                <div className="crmleads-inline-23">
+                <div className="flex gap-3 p-5 overflow-x-auto">
                   {/* Column 1 */}
-                  <div className="crmleads-inline-24">
-                    <div className="crmleads-inline-25">
-                      <span className="crmleads-inline-26">New Lead</span>
-                      <span className="crmleads-inline-27">2</span>
+                  <div className="min-w-[200px]">
+                    <div className="flex justify-between items-center mb-3">
+                      <span className="text-[12px] font-extrabold text-[#475569] uppercase tracking-[0.05em]">New Lead</span>
+                      <span className="[background:#e2e8f0] text-[#475569] text-[11px] font-bold py-0.5 px-2 rounded-[100px]">2</span>
                     </div>
                     
-                    <div className="crmleads-inline-28">
-                      <div className="crmleads-inline-29">Vikram Singh</div>
-                      <div className="crmleads-inline-30">Source: Instagram</div>
-                      <div className="crmleads-inline-31">
+                    <div className="[background:#fff] p-3.5 rounded-xl [border:1px_solid_#e2e8f0] [box-shadow:0_2px_4px_rgba(0,0,0,0.02)] mb-2">
+                      <div className="text-[14px] font-bold text-[#0f172a]">Vikram Singh</div>
+                      <div className="text-[11px] text-[#64748b] mt-1">Source: Instagram</div>
+                      <div className="flex items-center gap-1 mt-3 text-[#ef4444] text-[11px] font-semibold">
                         <PhoneCall size={12} /> Call ASAP
                       </div>
                     </div>
                     
-                    <div className="crmleads-inline-32">
-                      <div className="crmleads-inline-33">Neha Sharma</div>
-                      <div className="crmleads-inline-34">Source: Walk-in</div>
+                    <div className="[background:#fff] p-3.5 rounded-xl [border:1px_solid_#e2e8f0] [box-shadow:0_2px_4px_rgba(0,0,0,0.02)]">
+                      <div className="text-[14px] font-bold text-[#0f172a]">Neha Sharma</div>
+                      <div className="text-[11px] text-[#64748b] mt-1">Source: Walk-in</div>
                     </div>
                   </div>
 
                   {/* Column 2 */}
-                  <div className="crmleads-inline-35">
-                    <div className="crmleads-inline-36">
-                      <span className="crmleads-inline-37">Trial Booked</span>
-                      <span className="crmleads-inline-38">1</span>
+                  <div className="min-w-[200px]">
+                    <div className="flex justify-between items-center mb-3">
+                      <span className="text-[12px] font-extrabold text-[#475569] uppercase tracking-[0.05em]">Trial Booked</span>
+                      <span className="[background:#e0f2fe] text-[#0284c7] text-[11px] font-bold py-0.5 px-2 rounded-[100px]">1</span>
                     </div>
                     
-                    <div className="crmleads-inline-39">
-                      <div className="crmleads-inline-40">Rahul Desai</div>
-                      <div className="crmleads-inline-41">Source: Referral</div>
-                      <div className="crmleads-inline-42">
+                    <div className="[background:#fff] p-3.5 rounded-xl [border:2px_solid_#38bdf8] [box-shadow:0_4px_12px_rgba(56,189,248,0.15)]">
+                      <div className="text-[14px] font-bold text-[#0f172a]">Rahul Desai</div>
+                      <div className="text-[11px] text-[#64748b] mt-1">Source: Referral</div>
+                      <div className="flex items-center gap-1 mt-3 text-[#0284c7] text-[11px] font-bold [background:#e0f2fe] py-1 px-2 rounded-md">
                         <Calendar size={12} /> Today, 6:00 PM
                       </div>
                     </div>
@@ -189,23 +181,16 @@ export const CRMLeads: React.FC<CRMLeadsProps> = ({
                 </div>
               </div>
 
-              <div style={{
-              zIndex: -1,
-              right: -40
-            }} className="crmleads-inline-43" />
-              <div style={{
-              zIndex: -1,
-              left: -30,
-              bottom: -20
-            }} className="crmleads-inline-44" />
+              <div className="absolute top-[20%] w-[130px] h-[130px] rounded-[50%] [background:#38bdf8] [filter:blur(50px)] opacity-30 -z-1 -right-10" />
+              <div className="absolute w-[160px] h-[160px] rounded-[50%] [background:#0284c7] [filter:blur(60px)] opacity-20 -z-1 -left-7.5 -bottom-5" />
             </div>
           </div>
         </div>
       </section>
 
       {/* ══ STAT ROW ══ */}
-      <div className="crmleads-inline-45">
-        <div className="crmleads-inline-46">
+      <div className="[background:#fff] [border-bottom:1px_solid_#f1f5f9]">
+        <div className="max-w-[1100px] my-0 mx-auto py-0 px-8 grid [grid-template-columns:repeat(4,1fr)] gap-0">
           {[{
           val: '+35%',
           label: 'Average conversion lift'
@@ -220,74 +205,68 @@ export const CRMLeads: React.FC<CRMLeadsProps> = ({
           label: 'Lost sticky notes'
         }].map((s, i) => <div key={i} style={{
           borderRight: i < 3 ? '1px solid #f1f5f9' : 'none'
-        }} className="crmleads-inline-47">
-              <div style={{
-            letterSpacing: -1
-          }} className="crmleads-inline-48">{s.val}</div>
-              <div className="crmleads-inline-49">{s.label}</div>
+        }} className="py-8 px-6 text-center">
+              <div className="text-[34px] font-black text-[#0284c7] tracking-[-1px]">{s.val}</div>
+              <div className="text-[13px] text-[#64748b] font-semibold mt-1">{s.label}</div>
             </div>)}
         </div>
       </div>
 
       {/* ══ PAIN POINTS ══ */}
-      <section className="crmleads-inline-50">
-        <div className="crmleads-inline-51">
-          <div className="crmleads-inline-52">
-            <span className="crmleads-inline-53">The Problem</span>
-            <h2 style={{
-            letterSpacing: -1.5
-          }} className="crmleads-inline-54">You are leaking money through bad follow-ups.</h2>
-            <p className="crmleads-inline-55">Getting leads is expensive. Losing them because your staff forgot to call them back or lost the notebook is unacceptable. You need a system.</p>
+      <section className="[background:#f8fafc] py-24 px-0">
+        <div className="max-w-[1200px] my-0 mx-auto py-0 px-8">
+          <div className="text-center max-w-[680px] mt-0 mr-auto mb-16 ml-auto">
+            <span className="[background:#fee2e2] text-[#dc2626] text-[10px] font-bold py-1 px-3.5 rounded-[100px] uppercase tracking-[0.12em] inline-block mb-4">The Problem</span>
+            <h2 className="text-[44px] font-black text-[#0f172a] mt-0 mr-0 mb-4 ml-0 leading-[1.1] tracking-[-1.5px]">You are leaking money through bad follow-ups.</h2>
+            <p className="text-[18px] text-[#64748b] leading-[1.7]">Getting leads is expensive. Losing them because your staff forgot to call them back or lost the notebook is unacceptable. You need a system.</p>
           </div>
-          <div className="crmleads-inline-56">
-            {painPoints.map((p, i) => <div key={i} className="crmleads-inline-57">
-                <div className="crmleads-inline-58">{p.icon}</div>
-                <h3 className="crmleads-inline-59">{p.title}</h3>
-                <p className="crmleads-inline-60">{p.desc}</p>
+          <div className="grid [grid-template-columns:1fr_1fr] gap-6 max-w-[900px] my-0 mx-auto">
+            {painPoints.map((p, i) => <div key={i} className="[background:#fff] p-8 rounded-[20px] [border:1px_solid_#fee2e2] [box-shadow:0_4px_20px_rgba(0,0,0,0.03)]">
+                <div className="w-[48px] h-[48px] [background:#fff1f2] rounded-[14px] flex items-center justify-center mb-5">{p.icon}</div>
+                <h3 className="text-[18px] font-extrabold text-[#0f172a] mb-2.5">{p.title}</h3>
+                <p className="text-[15px] text-[#64748b] leading-[1.65] m-0">{p.desc}</p>
               </div>)}
           </div>
         </div>
       </section>
 
       {/* ══ TABS ══ */}
-      <section className="crmleads-inline-61">
-        <div className="crmleads-inline-62">
-          <div className="crmleads-inline-63">
-            <span className="crmleads-inline-64">How It Works</span>
-            <h2 style={{
-            letterSpacing: -1.5
-          }} className="crmleads-inline-65">Capture. Nurture. Convert.</h2>
+      <section className="[background:#fff] py-24 px-0 [border-top:1px_solid_#f1f5f9]">
+        <div className="max-w-[1200px] my-0 mx-auto py-0 px-8">
+          <div className="text-center max-w-[680px] mt-0 mr-auto mb-16 ml-auto">
+            <span className="[background:#e0f2fe] text-[#0284c7] text-[10px] font-bold py-1 px-3.5 rounded-[100px] uppercase tracking-[0.12em] inline-block mb-4">How It Works</span>
+            <h2 className="text-[44px] font-black text-[#0f172a] mt-0 mr-0 mb-4 ml-0 leading-[1.1] tracking-[-1.5px]">Capture. Nurture. Convert.</h2>
           </div>
 
-          <div className="crmleads-inline-66">
-            <div className="crmleads-inline-67">
+          <div className="[background:#0f172a] rounded-[32px] overflow-hidden max-w-[960px] my-0 mx-auto [box-shadow:0_40px_80px_rgba(0,0,0,0.3)]">
+            <div className="flex gap-2 [border-bottom:1px_solid_rgba(255,255,255,0.08)] p-4">
               {tabs.map((t, i) => <button key={i} onClick={() => setActiveTab(i)} style={{
               border: `1px solid ${activeTab === i ? 'rgba(255,255,255,0.12)' : 'transparent'}`,
               background: activeTab === i ? 'rgba(255,255,255,0.08)' : 'transparent'
-            }} className="crmleads-inline-68">
+            }} className="flex-1 flex flex-col items-center gap-2 py-5 px-3 rounded-2xl cursor-pointer [transition:all_0.2s]">
                   <div style={{
                 background: activeTab === i ? '#0284c7' : 'rgba(255,255,255,0.05)',
                 color: activeTab === i ? '#fff' : '#64748b'
-              }} className="crmleads-inline-69">{tabIcons[i]}</div>
+              }} className="w-[44px] h-[44px] rounded-[50%] flex items-center justify-center">{tabIcons[i]}</div>
                   <span style={{
                 color: activeTab === i ? '#fff' : '#475569'
-              }} className="crmleads-inline-70">{t.label}</span>
-                  <span className="crmleads-inline-71">{t.sub}</span>
+              }} className="font-bold text-[15px]">{t.label}</span>
+                  <span className="text-[11px] text-[#475569] font-medium">{t.sub}</span>
                 </button>)}
             </div>
-            <div className="crmleads-inline-72">
-              <div className="crmleads-inline-73">
-                <h3 className="crmleads-inline-74">{tabs[activeTab].title}</h3>
-                <p className="crmleads-inline-75">{tabs[activeTab].desc}</p>
-                <ul className="crmleads-inline-76">
-                  {tabs[activeTab].bullets.map((b, i) => <li key={i} className="crmleads-inline-77">
-                      <CheckCircle2 size={17} color="#38bdf8" className="crmleads-inline-78" /> {b}
+            <div className="p-12 flex gap-16 items-center">
+              <div className="flex-1">
+                <h3 className="text-[30px] font-black text-[#fff] mb-4 leading-[1.2]">{tabs[activeTab].title}</h3>
+                <p className="text-[16px] text-[#94a3b8] leading-[1.7] mb-8">{tabs[activeTab].desc}</p>
+                <ul className="[list-style:none] p-0 m-0 flex flex-col gap-3.5">
+                  {tabs[activeTab].bullets.map((b, i) => <li key={i} className="flex items-center gap-3 text-[14px] font-semibold text-[#cbd5e1]">
+                      <CheckCircle2 size={17} color="#38bdf8" className="[flex-shrink:0px]" /> {b}
                     </li>)}
                 </ul>
               </div>
-              <div className="crmleads-inline-79">
+              <div className="w-[240px] [flex-shrink:0px] aspect-[4/3] [background:#1e293b] rounded-[20px] [border:5px_solid_#334155] flex flex-col items-center justify-center gap-3 [box-shadow:0_20px_60px_rgba(0,0,0,0.4)]">
                 <Target size={40} color="#334155" />
-                <span className="crmleads-inline-80">📷 Add screenshot</span>
+                <span className="text-[11px] font-bold uppercase tracking-[0.1em] text-[#475569] text-center py-0 px-3 leading-[1.5]">📷 Add screenshot</span>
               </div>
             </div>
           </div>
@@ -295,61 +274,55 @@ export const CRMLeads: React.FC<CRMLeadsProps> = ({
       </section>
 
       {/* ══ SCENARIOS ══ */}
-      <section className="crmleads-inline-81">
-        <div className="crmleads-inline-82">
-          <div className="crmleads-inline-83">
-            <span className="crmleads-inline-84">Real Scenarios</span>
-            <h2 style={{
-            letterSpacing: -1.5
-          }} className="crmleads-inline-85">Sales made simple.</h2>
+      <section className="[background:#f8fafc] py-24 px-0 [border-top:1px_solid_#f1f5f9]">
+        <div className="max-w-[1200px] my-0 mx-auto py-0 px-8">
+          <div className="text-center max-w-[680px] mt-0 mr-auto mb-16 ml-auto">
+            <span className="[background:#e0f2fe] text-[#0284c7] text-[10px] font-bold py-1 px-3.5 rounded-[100px] uppercase tracking-[0.12em] inline-block mb-4">Real Scenarios</span>
+            <h2 className="text-[44px] font-black text-[#0f172a] m-0 leading-[1.1] tracking-[-1.5px]">Sales made simple.</h2>
           </div>
-          <div className="crmleads-inline-86">
-            {scenarios.map((s, i) => <div key={i} className="crmleads-inline-87">
-                <div className="crmleads-inline-88">{s.icon}</div>
-                <h3 className="crmleads-inline-89">{s.title}</h3>
-                <p className="crmleads-inline-90">{s.desc}</p>
+          <div className="grid [grid-template-columns:repeat(3,1fr)] gap-6 max-w-[1100px] my-0 mx-auto">
+            {scenarios.map((s, i) => <div key={i} className="[background:#fff] p-7 rounded-[20px] [border:1px_solid_#f1f5f9] [box-shadow:0_2px_16px_rgba(0,0,0,0.02)]">
+                <div className="w-[40px] h-[40px] [background:#f8fafc] rounded-[10px] flex items-center justify-center mb-5">{s.icon}</div>
+                <h3 className="text-[15px] font-extrabold text-[#0f172a] mb-2">{s.title}</h3>
+                <p className="text-[13px] text-[#64748b] leading-[1.65] m-0">{s.desc}</p>
               </div>)}
           </div>
         </div>
       </section>
 
       {/* ══ FAQ ══ */}
-      <section className="crmleads-inline-91">
-        <div className="crmleads-inline-92">
-          <h2 style={{
-          letterSpacing: -1.5
-        }} className="crmleads-inline-93">Frequently asked</h2>
-          <div className="crmleads-inline-94">
-            {faqs.map((f, i) => <div key={i} className="crmleads-inline-95">
-                <button onClick={() => setOpenFaq(openFaq === i ? null : i)} className="crmleads-inline-96">
+      <section className="[background:#fff] py-24 px-0 [border-top:1px_solid_#f1f5f9]">
+        <div className="max-w-[720px] my-0 mx-auto py-0 px-8">
+          <h2 className="text-[44px] font-black text-[#0f172a] text-center mb-12 tracking-[-1.5px]">Frequently asked</h2>
+          <div className="flex flex-col gap-3">
+            {faqs.map((f, i) => <div key={i} className="[background:#f8fafc] [border:1px_solid_#e2e8f0] rounded-[18px] overflow-hidden [box-shadow:0_2px_10px_rgba(0,0,0,0.02)]">
+                <button onClick={() => setOpenFaq(openFaq === i ? null : i)} className="w-full py-5 px-6 text-left flex justify-between items-center font-bold text-[15px] text-[#0f172a] [background:none] [border:none] cursor-pointer">
                   {f.q}
                   <ChevronDown size={20} color="#94a3b8" style={{
                 transform: openFaq === i ? 'rotate(180deg)' : 'none'
-              }} className="crmleads-inline-97" />
+              }} className="[transition:transform_0.2s] [flex-shrink:0px]" />
                 </button>
-                {openFaq === i && <div className="crmleads-inline-98">{f.a}</div>}
+                {openFaq === i && <div className="pt-0 pr-6 pb-5 pl-6 text-[15px] text-[#64748b] leading-[1.7]">{f.a}</div>}
               </div>)}
           </div>
         </div>
       </section>
 
       {/* ══ CTA ══ */}
-      <section className="crmleads-inline-99">
-        <div className="crmleads-inline-100">
-          <div className="crmleads-inline-101">
+      <section className="[background:linear-gradient(135deg,#0369a1_0%,#0c4a6e_100%)] py-24 px-8 text-center">
+        <div className="max-w-[680px] my-0 mx-auto text-[#fff]">
+          <div className="w-[64px] h-[64px] [background:rgba(255,255,255,0.12)] rounded-[50%] flex items-center justify-center mt-0 mr-auto mb-8 ml-auto">
             <Target size={30} color="#fff" />
           </div>
-          <h2 style={{
-          letterSpacing: -1.5
-        }} className="crmleads-inline-102">Close more memberships today.</h2>
-          <p className="crmleads-inline-103">Throw away the paper register. Manage your sales pipeline digitally and watch your conversion rates soar.</p>
-          <div className="crmleads-inline-104">
-            <button className="crmleads-inline-105">
-              Start Free Trial <ArrowRight size={17} className="crmleads-inline-106" />
+          <h2 className="text-[48px] font-black mb-5 leading-[1.1] tracking-[-1.5px]">Close more memberships today.</h2>
+          <p className="text-[18px] text-[#e0f2fe] leading-[1.7] mb-10">Throw away the paper register. Manage your sales pipeline digitally and watch your conversion rates soar.</p>
+          <div className="flex gap-4 justify-center flex-wrap mb-6">
+            <button className="py-4 px-9 [background:#fff] text-[#0284c7] [border:none] rounded-[14px] text-[15px] font-extrabold cursor-pointer [box-shadow:0_8px_32px_rgba(0,0,0,0.15)]">
+              Start Free Trial <ArrowRight size={17} className="inline [vertical-align:middle] ml-1.5" />
             </button>
-            <button className="crmleads-inline-107">Book a Demo</button>
+            <button className="py-4 px-9 [background:transparent] text-[#fff] [border:2px_solid_rgba(255,255,255,0.35)] rounded-[14px] text-[15px] font-bold cursor-pointer">Book a Demo</button>
           </div>
-          <p className="crmleads-inline-108">No setup fees • Cancel anytime • Built for modern gyms</p>
+          <p className="text-[13px] text-[#e0f2fe] font-medium">No setup fees • Cancel anytime • Built for modern gyms</p>
         </div>
       </section>
 

@@ -3,7 +3,7 @@ import {
   fetchSuperAdminDashboard,
   fetchAllGyms,
   toggleGymStatus,
-} from "../actions/superAdminActions";
+} from "./superAdminActions";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Types

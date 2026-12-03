@@ -1,6 +1,6 @@
 import { createAsyncThunk } from "@reduxjs/toolkit";
-import * as crmApi from "../../services/apis/crmApis";
-import { showSnackbar } from "../slices/snackbarSlice";
+import * as crmApi from "./crmApi";
+import { showSnackbar } from "@/components/GlobalSnackbar/snackbarSlice";
 
 // Dashboard
 export const fetchCrmDashboardAction = createAsyncThunk(

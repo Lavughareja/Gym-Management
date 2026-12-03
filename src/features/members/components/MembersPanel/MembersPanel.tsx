@@ -1,11 +1,11 @@
 import React, { useState } from 'react';
-import { useAppSelector } from "../../utils/reduxHooks";
+import { useAppSelector } from "@/app/hooks";
 import { Users, UserCheck, AlertTriangle, Clock, UserPlus, Download, Upload } from 'lucide-react';
-import { MembersTable } from './Members/MembersTable';
-import { MembersFilter } from './Members/MembersFilter';
-import { AddMemberModal } from './Members/AddMemberModal';
-import { MemberDetails } from './Members/MemberDetails';
-import { CsvImportModal } from './Members/CsvImportModal';
+import { MembersTable } from '@/features/members/components/MembersTable/MembersTable';
+import { MembersFilter } from '@/features/members/components/MembersFilter/MembersFilter';
+import { AddMemberModal } from '@/features/members/components/AddMemberModal/AddMemberModal';
+import { MemberDetails } from '@/features/members/components/MemberDetails/MemberDetails';
+import { CsvImportModal } from '@/features/members/components/CsvImportModal/CsvImportModal';
 
 interface Props {
   role: string;
@@ -71,32 +71,29 @@ const MembersPanel: React.FC<Props> = ({ role, canAddMember, showAddMember, setS
   );
 
   return (
-    <div style={{ padding: '28px 32px', minHeight: '100%', fontFamily: 'inherit' }}>
+    <div className="py-7 px-8 min-h-full [font-family:inherit]">
 
       {/* ── Header ── */}
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 16, marginBottom: 28 }}>
+      <div className="flex justify-between items-center flex-wrap gap-4 mb-7">
         <div>
-          <h1 style={{ fontSize: 26, fontWeight: 800, color: '#0f172a', margin: '0 0 4px', letterSpacing: '-0.4px' }}>Member Management</h1>
-          <p style={{ fontSize: 13, color: '#64748b', margin: 0, fontWeight: 500 }}>Manage all gym members from one centralized dashboard.</p>
+          <h1 className="text-[26px] font-extrabold text-[#0f172a] mt-0 mr-0 mb-1 ml-0 tracking-[-0.4px]">Member Management</h1>
+          <p className="text-[13px] text-[#64748b] m-0 font-medium">Manage all gym members from one centralized dashboard.</p>
         </div>
 
         {((canAddMember || role === "admin" || role === "superadmin" || role === "owner") && !['gymmanager', 'manager', 'trainer'].includes(role?.toLowerCase())) && (
-          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-            <button
+          <div className="flex items-center gap-2.5">
+            <button className="py-2.25 px-4 [background:#fff] [border:1px_solid_#e2e8f0] text-[#475569] rounded-[10px] text-[13px] font-semibold cursor-pointer flex items-center gap-1.75 [box-shadow:0_1px_4px_rgba(0,0,0,0.06)]"
               onClick={handleDownloadTemplate}
-              style={{ padding: '9px 16px', background: '#fff', border: '1px solid #e2e8f0', color: '#475569', borderRadius: 10, fontSize: 13, fontWeight: 600, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 7, boxShadow: '0 1px 4px rgba(0,0,0,0.06)' }}
             >
               <Download size={14} /> Template
             </button>
-            <button
+            <button className="py-2.25 px-4 [background:#fff] [border:1px_solid_#e2e8f0] text-[#475569] rounded-[10px] text-[13px] font-semibold cursor-pointer flex items-center gap-1.75 [box-shadow:0_1px_4px_rgba(0,0,0,0.06)]"
               onClick={() => setShowCsvImport(true)}
-              style={{ padding: '9px 16px', background: '#fff', border: '1px solid #e2e8f0', color: '#475569', borderRadius: 10, fontSize: 13, fontWeight: 600, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 7, boxShadow: '0 1px 4px rgba(0,0,0,0.06)' }}
             >
               <Upload size={14} /> Import
             </button>
-            <button
+            <button className="py-2.25 px-5 [background:#4f46e5] [border:none] text-[#fff] rounded-[10px] text-[13px] font-bold cursor-pointer flex items-center gap-2 [box-shadow:0_4px_14px_rgba(79,70,229,0.3)]"
               onClick={() => setShowAddMember(true)}
-              style={{ padding: '9px 20px', background: '#4f46e5', border: 'none', color: '#fff', borderRadius: 10, fontSize: 13, fontWeight: 700, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 8, boxShadow: '0 4px 14px rgba(79,70,229,0.3)' }}
             >
               <UserPlus size={16} /> Add Member
             </button>
@@ -105,28 +102,27 @@ const MembersPanel: React.FC<Props> = ({ role, canAddMember, showAddMember, setS
       </div>
 
       {/* ── Stats Grid – 5 cols ── */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(5, 1fr)', gap: 14, marginBottom: 24 }}>
+      <div className="grid [grid-template-columns:repeat(5,1fr)] gap-3.5 mb-6">
         {stats.map((s, i) => (
-          <div
+          <div className="[background:#fff] rounded-xl py-3.5 px-4 [border:1px_solid_#f1f5f9] [box-shadow:0_1px_8px_rgba(0,0,0,0.05)] min-w-0"
             key={i}
-            style={{ background: '#fff', borderRadius: 12, padding: '14px 16px', border: '1px solid #f1f5f9', boxShadow: '0 1px 8px rgba(0,0,0,0.05)', minWidth: 0 }}
           >
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 12 }}>
-              <div style={{ width: 38, height: 38, borderRadius: 10, background: s.iconBg, border: `1.5px solid ${s.iconBorder}`, color: s.iconColor, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+            <div className="flex justify-between items-start mb-3">
+              <div className="w-[38px] h-[38px] rounded-[10px] flex items-center justify-center shrink-0" style={{ background: s.iconBg, border: `1.5px solid ${s.iconBorder}`, color: s.iconColor }}>
                 <s.icon size={18} strokeWidth={2.5} />
               </div>
             </div>
-            <p style={{ fontSize: 26, fontWeight: 800, color: '#0f172a', margin: '0 0 4px', lineHeight: 1, letterSpacing: '-0.5px' }}>
+            <p className="text-[26px] font-extrabold text-[#0f172a] mt-0 mr-0 mb-1 ml-0 leading-[1] tracking-[-0.5px]">
               {loading ? '—' : s.value}
             </p>
-            <p style={{ fontSize: 10, fontWeight: 700, color: '#94a3b8', textTransform: 'uppercase', letterSpacing: '0.07em', margin: 0 }}>{s.label}</p>
+            <p className="text-[10px] font-bold text-[#94a3b8] uppercase tracking-[0.07em] m-0">{s.label}</p>
           </div>
         ))}
       </div>
 
       {/* ── Table & Filter Card ── */}
-      <div style={{ background: '#fff', borderRadius: 16, boxShadow: '0 2px 12px rgba(0,0,0,0.04)', border: '1px solid #f1f5f9', overflow: 'hidden', width: '100%' }}>
-        <div style={{ padding: '20px' }}>
+      <div className="[background:#fff] rounded-2xl [box-shadow:0_2px_12px_rgba(0,0,0,0.04)] [border:1px_solid_#f1f5f9] overflow-hidden w-full">
+        <div className="p-5">
           <MembersFilter searchTerm={searchTerm} setSearchTerm={setSearchTerm} />
         </div>
         <MembersTable

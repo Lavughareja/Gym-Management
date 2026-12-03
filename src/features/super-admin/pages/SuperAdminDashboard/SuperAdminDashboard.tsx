@@ -1,12 +1,12 @@
-import DemoRequests from './DemoRequests';
+import DemoRequests from '@/features/super-admin/pages/DemoRequests/DemoRequests';
 import './SuperAdminDashboard.css';
 import React, { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import type { AppDispatch, RootState } from "../../redux/store";
+import type { AppDispatch, RootState } from "@/app/store";
 import {
   fetchSuperAdminDashboard,
   fetchAllGyms,
-} from "../redux/actions/superAdminActions";
+} from "@/features/super-admin/superAdminActions";
 import { 
   BarChart3, 
   Dumbbell, 
@@ -19,12 +19,12 @@ import {
   CreditCard,
   Clock
 } from "lucide-react";
-import SuperAdminLayout from "../components/SuperAdminLayout";
-import StatsCard from "../components/StatsCard";
-import GymTable from "../components/GymTable";
-import WorkoutLibrary from "./WorkoutLibrary";
-import FaqManagement from "./FaqManagement";
-import BlogManagement from "./BlogManagement";
+import SuperAdminLayout from "@/features/super-admin/components/SuperAdminLayout/SuperAdminLayout";
+import StatsCard from "@/features/super-admin/components/StatsCard/StatsCard";
+import GymTable from "@/features/super-admin/components/GymTable/GymTable";
+import WorkoutLibrary from "@/features/super-admin/pages/WorkoutLibraryAdmin/WorkoutLibraryAdmin";
+import FaqManagement from "@/features/super-admin/pages/FaqManagement/FaqManagement";
+import BlogManagement from "@/features/super-admin/pages/BlogManagement/BlogManagement";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // SuperAdminDashboard — Main dashboard page for the super admin portal
@@ -176,7 +176,7 @@ const SuperAdminDashboard: React.FC = () => {
               {/* Plan breakdown */}
               {stats && stats.planBreakdown.length > 0 && (
                 <>
-                  <div className="section-title" style={{marginTop: 36 }}>
+                  <div className="section-title mt-9">
                     <CreditCard size={18} /> Subscription Plan Breakdown
                   </div>
                   <div className="plan-grid">
@@ -194,7 +194,7 @@ const SuperAdminDashboard: React.FC = () => {
               {/* Recent gyms */}
               {stats && stats.recentGyms.length > 0 && (
                 <>
-                  <div className="section-title" style={{marginTop: 36 }}>
+                  <div className="section-title mt-9">
                     <Clock size={18} /> Recently Joined Gyms
                   </div>
                   <div className="recent-grid">

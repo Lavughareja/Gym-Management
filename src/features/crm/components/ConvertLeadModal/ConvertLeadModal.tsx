@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { X } from "lucide-react";
-import { useAppDispatch } from "../../utils/reduxHooks";
-import { convertLeadAction } from "../../redux/actions/crmActions";
+import { useAppDispatch } from "@/app/hooks";
+import { convertLeadAction } from "@/features/crm/crmActions";
 
 interface ConvertLeadModalProps {
   lead: any;
@@ -30,14 +30,14 @@ const ConvertLeadModal: React.FC<ConvertLeadModalProps> = ({ lead, onClose, onCo
   };
 
   return (
-    <div className="modal-overlay" style={{ zIndex: 1050 }}>
-      <div className="modal-content" style={{ maxWidth: 500 }}>
+    <div className="modal-overlay z-1050">
+      <div className="modal-content max-w-[500px]">
         <div className="modal-header">
           <h2 className="modal-title">Convert Lead to Member</h2>
           <button className="close-btn" onClick={onClose}><X size={24} /></button>
         </div>
         <form onSubmit={handleSubmit} className="modal-body">
-          <p style={{ marginBottom: 20 }}>You are converting <strong>{lead.firstName} {lead.lastName}</strong> into a gym member. A user profile will be created.</p>
+          <p className="mb-5">You are converting <strong>{lead.firstName} {lead.lastName}</strong> into a gym member. A user profile will be created.</p>
           
           <div className="form-group">
             <label>Plan Duration (Months)</label>
@@ -54,7 +54,7 @@ const ConvertLeadModal: React.FC<ConvertLeadModalProps> = ({ lead, onClose, onCo
             <input type="date" name="startDate" className="form-control" value={formData.startDate} onChange={handleChange} required />
           </div>
 
-          <div className="modal-footer" style={{ marginTop: 20 }}>
+          <div className="modal-footer mt-5">
             <button type="button" className="btn btn-secondary" onClick={onClose}>Cancel</button>
             <button type="submit" className="btn btn-success">Confirm Conversion</button>
           </div>

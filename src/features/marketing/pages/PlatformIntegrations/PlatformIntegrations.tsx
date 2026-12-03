@@ -1,7 +1,7 @@
 ﻿import React, { useEffect, useState } from 'react';
-import { Navbar, Footer } from './Home';
-import { ArrowRight, CheckCircle2, Cloud, Fingerprint, Calendar, MessageCircle, Video, CreditCard, Mail, Database, Globe } from 'lucide-react';
-import './PlatformIntegrationsPage.css';
+import { Navbar, Footer } from '@/features/marketing/pages/Home/Home';
+import { ArrowRight, CheckCircle2, Fingerprint, Calendar, MessageCircle, Video, CreditCard, Mail, Database, Globe } from 'lucide-react';
+import './PlatformIntegrations.css';
 const INTEGRATIONS = [{
   id: 'whatsapp',
   name: 'WhatsApp',
@@ -60,11 +60,7 @@ const INTEGRATIONS = [{
   category: 'Developers'
 }];
 const CATEGORIES = ['All', 'Payments', 'Communication', 'Hardware', 'Classes', 'Marketing'];
-export const PlatformIntegrations: React.FC<{
-  onBack: () => void;
-}> = ({
-  onBack
-}) => {
+export const PlatformIntegrations: React.FC = () => {
   const [activeCat, setActiveCat] = useState('All');
   const [filtered, setFiltered] = useState(INTEGRATIONS);
   useEffect(() => {
@@ -164,7 +160,7 @@ export const PlatformIntegrations: React.FC<{
                 <li><CheckCircle2 color="#10B981" /> Automatic access control for unpaid members</li>
                 <li><CheckCircle2 color="#10B981" /> Support for fingerprint, face, and RFID</li>
               </ul>
-              <button className="pi-btn pi-btn-primary platform-integrations-page-inline-1">Download Bridge App</button>
+              <button className="pi-btn pi-btn-primary mt-6">Download Bridge App</button>
             </div>
             <div className="pi-highlight-image">
               <div className="pi-scanner-mockup">

@@ -1,4 +1,4 @@
-import { AxiosInstance } from "../../axios/axiosInstance";
+import { AxiosInstance } from "@/services/axiosInstance";
 
 export const inviteTrainerApi = (data: { fullName: string; email: string; mobileNo: string }) => {
   return AxiosInstance.post('/trainers/invite', data);

@@ -1,8 +1,21 @@
 @import "tailwindcss";
-@theme {
-  --font-sans: "Inter", "sans-serif";
-  --color-primary: #4F46E5;
-  --color-secondary: #22C55E;
-  --color-success: #16A34A;
-  --color-dark: #0F172A;
+
+/*
+ * Tailwind colors point at the app's CSS variables (see global.css), so
+ * utilities like `text-muted` or `bg-primary` follow the light/dark theme
+ * and each gym's white-label colors (set at runtime in AppRouter).
+ */
+@theme inline {
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-light: var(--primary-light);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+  --color-muted: var(--text-muted);
+  --color-heading: var(--text-primary);
+  --color-body: var(--text-secondary);
+  --color-surface: var(--bg-card);
+  --color-page: var(--bg-secondary);
+  --color-line: var(--border-color);
 }

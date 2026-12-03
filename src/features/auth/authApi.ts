@@ -1,6 +1,6 @@
-import { AxiosInstance } from "../../axios/axiosInstance";
-import { apiRoutes } from "../../utils/ApiRoutes";
-import type { PlanType } from "../../utils/constant";
+import { AxiosInstance } from "@/services/axiosInstance";
+import { apiRoutes } from "@/services/apiRoutes";
+import type { PlanType } from "@/utils/constants";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Types
@@ -88,4 +88,16 @@ export const sendOtpApi = async (email: string, purpose: string = 'owner_registr
 export const verifyOtpApi = async (email: string, otp: string, purpose: string = 'owner_registration') => {
   const response = await AxiosInstance.post('/auth/verify-otp', { email, otp, purpose });
   return response.data;
+};
+
+export const getCurrentUserApi = async () => {
+  return await AxiosInstance.get(apiRoutes.currentUser);
+};
+
+/** Multipart upload — allows 60s for large profile pictures. */
+export const updateProfileApi = async (formData: FormData) => {
+  return await AxiosInstance.put(apiRoutes.updateProfile, formData, {
+    timeout: 60000,
+    headers: { "Content-Type": "multipart/form-data" },
+  });
 };

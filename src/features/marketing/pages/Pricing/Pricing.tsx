@@ -1,14 +1,13 @@
 ﻿import React, { useState } from "react";
 import { Check, X, ShieldCheck, HelpCircle, Loader } from "lucide-react";
-import { useAppDispatch, useAppSelector } from "../utils/reduxHooks";
-import { createOrderAction, verifySignatureAction } from "../redux/actions/paymentActions";
-import type { PlanType } from "../utils/constant";
-import type { PaymentVerifiedPayload } from "../App";
+import { useAppDispatch, useAppSelector } from "@/app/hooks";
+import { createOrderAction, verifySignatureAction } from "@/features/payments/paymentActions";
+import type { PlanType } from "@/utils/constants";
+import type { PaymentVerifiedPayload } from "@/features/payments/types";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Types
 // ─────────────────────────────────────────────────────────────────────────────
-import "./Pricing.css";
 interface PlanFeature {
   text: string;
   included: boolean;
@@ -261,28 +260,28 @@ export const Pricing: React.FC<PricingProps> = ({
   return <div className="page-container">
       {/* ── Confirm Modal Overlay (step === "confirm") ──────────────────── */}
       {step === "confirm" && selectedPlan && <div style={overlayStyle}>
-          <div className="gym-card pricing-inline-1">
+          <div className="gym-card max-w-[460px] w-full py-9 px-8 text-center relative">
             {/* Close */}
             <button onClick={() => setStep("plans")} style={closeBtnStyle} aria-label="Close">✕</button>
 
-            <div className="brand-icon-wrapper pricing-inline-2">
+            <div className="brand-icon-wrapper w-[52px] h-[52px] mt-0 mr-auto mb-4 ml-auto rounded-[50%]">
               <ShieldCheck size={26} />
             </div>
 
-            <h3 className="pricing-inline-3">Confirm & Pay</h3>
-            <p className="pricing-inline-4">
+            <h3 className="text-[1.3rem] font-bold mb-2">Confirm & Pay</h3>
+            <p className="text-[0.875rem] text-[color:var(--text-secondary)] mb-5.5 leading-[1.6]">
               You're subscribing to&nbsp;
-              <strong className="pricing-inline-5">{selectedPlan.name}</strong>
+              <strong className="text-[color:var(--text-primary)]">{selectedPlan.name}</strong>
               &nbsp;at&nbsp;
-              <strong className="pricing-inline-6">
+              <strong className="text-[color:var(--primary)]">
                 ${billingPeriod === "monthly" ? selectedPlan.priceMonthly : selectedPlan.priceYearly}
                 {billingPeriod === "monthly" ? "/mo" : "/mo (billed yearly)"}
               </strong>.
             </p>
 
             {/* Email input */}
-            <div className="pricing-inline-7">
-              <label className="pricing-inline-8">
+            <div className="text-left mb-4.5">
+              <label className="block text-[0.78rem] font-semibold text-[color:var(--text-secondary)] mb-1.5 uppercase tracking-[0.04em]">
                 Your Email (for account creation)
               </label>
               <input type="email" value={ownerEmail} onChange={e => {
@@ -290,17 +289,17 @@ export const Pricing: React.FC<PricingProps> = ({
             setEmailError("");
           }} placeholder="owner@example.com" style={{
             border: emailError ? "1.5px solid #ef4444" : "1.5px solid var(--border)"
-          }} className="pricing-inline-9" />
-              {emailError && <p className="pricing-inline-10">{emailError}</p>}
+          }} className="w-full py-2.75 px-3.5 rounded-lg [background:var(--bg-card)] text-[color:var(--text-primary)] text-[0.9rem] [outline:none] box-border" />
+              {emailError && <p className="text-[#ef4444] text-[0.8rem] mt-1">{emailError}</p>}
             </div>
 
-            <div className="pricing-inline-11">
-              <button className="btn-blue pricing-inline-12" onClick={handleConfirmAndPay} disabled={paymentLoading}>
-                {paymentLoading ? <span className="pricing-inline-13">
-                    <Loader size={16} className="pricing-inline-14" /> Processing…
+            <div className="flex flex-col gap-2.5">
+              <button className="btn-blue w-full justify-center p-3.25" onClick={handleConfirmAndPay} disabled={paymentLoading}>
+                {paymentLoading ? <span className="flex items-center gap-2">
+                    <Loader size={16} className="[animation:spin_1s_linear_infinite]" /> Processing…
                   </span> : "Proceed to Payment →"}
               </button>
-              <button className="btn-blue-outline pricing-inline-15" onClick={() => setStep("plans")} disabled={paymentLoading}>
+              <button className="btn-blue-outline w-full justify-center p-2.75" onClick={() => setStep("plans")} disabled={paymentLoading}>
                 Cancel
               </button>
             </div>
@@ -323,7 +322,7 @@ export const Pricing: React.FC<PricingProps> = ({
         return <div key={index} className={`gym-card pricing-card ${plan.featured ? "featured" : ""}`}>
               {plan.featured && <div className="pricing-badge">Popular</div>}
               <h3 className="plan-name">{plan.name}</h3>
-              <p className="pricing-inline-16">{plan.desc}</p>
+              <p className="text-[0.85rem] text-[color:var(--text-secondary)] leading-[1.5] min-h-[45px]">{plan.desc}</p>
               <div className="plan-price-wrapper">
                 <span className="plan-price">${price}</span>
                 <span className="plan-period">/month</span>
@@ -334,7 +333,7 @@ export const Pricing: React.FC<PricingProps> = ({
                     <span>{feature.text}</span>
                   </li>)}
               </ul>
-              <button className={`${plan.featured ? "btn-blue" : "btn-blue-outline"} pricing-inline-17`} onClick={() => handleChoosePlan(plan)}>
+              <button className={`${plan.featured ? "btn-blue" : "btn-blue-outline"} w-full mt-auto justify-center`} onClick={() => handleChoosePlan(plan)}>
                 {plan.ctaText}
               </button>
             </div>;
@@ -342,11 +341,11 @@ export const Pricing: React.FC<PricingProps> = ({
       </div>
 
       {/* FAQ Banner */}
-      <div className="gym-card pricing-inline-18">
-        <HelpCircle size={24} className="pricing-inline-19" />
-        <div className="pricing-inline-20">
-          <h4 className="pricing-inline-21">Need custom business corporate plans?</h4>
-          <p className="pricing-inline-22">
+      <div className="gym-card mt-10 flex items-center gap-4 p-5">
+        <HelpCircle size={24} className="text-[color:var(--primary)] [flex-shrink:0px]" />
+        <div className="text-left">
+          <h4 className="text-[0.95rem] font-semibold text-[color:var(--text-primary)]">Need custom business corporate plans?</h4>
+          <p className="text-[0.85rem] text-[color:var(--text-secondary)] mt-0.5">
             We provide multi-user memberships and manager dashboards for corporate offices. Contact our support for customized onboarding solutions.
           </p>
         </div>

@@ -1,75 +1,72 @@
-# React + TypeScript + Vite
+# GymInvite — Gym Management (Frontend)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+React 19 + TypeScript + Vite, Redux Toolkit, React Router 7, Tailwind CSS v4.
 
-Currently, two official plugins are available:
-
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
-
-Note: This will impact Vite dev & build performances.
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm install
+npm run dev      # start dev server
+npm run build    # type-check + production build
+npm run lint
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+API base URL is chosen in `src/utils/constants.ts` (`IS_LOCAL` / `IS_LIVE`).
+Keys (Razorpay, Firebase) go in `.env` — never commit it. Anything prefixed with `VITE_` is visible in the browser.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Folder structure
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+The code is grouped **by feature**: everything for one area of the app lives in one folder.
+
 ```
+src/
+  main.tsx                 entry: store, router, global styles
+  app/                     app shell
+    App.tsx
+    store.ts               Redux store (combines every feature slice)
+    hooks.ts               typed useAppDispatch / useAppSelector
+    router/                AppRouter, ProtectedRoute
+    pages/NotFound/
+  features/
+    <feature>/
+      components/<Name>/<Name>.tsx    UI used inside the dashboard
+      pages/<Name>/<Name>.tsx         full pages that have a route
+      <feature>Api.ts                 HTTP calls for this feature
+      <feature>Slice.ts               Redux state (if needed)
+      <feature>Actions.ts             async thunks (if needed)
+  components/              shared UI used by many features (modals, snackbar, banner)
+  services/                axiosInstance, apiRoutes, firebase
+  styles/                  tailwind.css (theme), global.css (CSS variables), components.css
+  utils/                   constants and small helpers
+```
+
+Features: `announcements`, `attendance`, `auth`, `branding` (white-label), `crm`, `dashboard`,
+`devices` (biometric), `expenses`, `health`, `managers`, `marketing` (public website),
+`members`, `payments`, `plans`, `pt`, `settings`, `super-admin`, `trainers`, `workouts`.
+
+### Rules
+
+- **Imports** use the `@/` alias (`@/features/members/memberApi`), not `../../..`.
+  Files in the same folder use `./`.
+- **One component per folder**: `MembersTable/MembersTable.tsx`. If it ever needs its own CSS,
+  put `MembersTable.css` next to it.
+- **No HTTP calls in components.** Add a function to the feature's `*Api.ts` and call that.
+  Endpoint paths live in `services/apiRoutes.ts`.
+- **Something used by 2+ features** goes in `src/components/` (UI) or `src/utils/` (logic).
+- Big pages are split like `features/dashboard/pages/MemberDashboard/`:
+  a `useXxx` hook holds the state, a context shares it, and each panel is its own file in `panels/`.
+
+## Styling
+
+Use **Tailwind classes** in JSX. Colors come from CSS variables so they follow dark mode and each
+gym's white-label colors:
+
+```tsx
+<p className="text-muted">…</p>                       // theme tokens from styles/tailwind.css
+<div className="bg-[color:var(--bg-card)] p-4 rounded-xl">…</div>   // any variable from global.css
+```
+
+Available theme colors: `primary`, `primary-hover`, `primary-light`, `success`, `warning`,
+`danger`, `muted`, `heading`, `body`, `surface`, `page`, `line`.
+
+Keep plain CSS only for what Tailwind can't express cleanly (complex animations, third-party
+markup). All CSS files are wrapped in `@layer components { … }` so Tailwind utilities always win.
+Use `style={{ … }}` only for values computed at runtime (e.g. `width: progress + "%"`).

@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from "react";
 import { Users, CheckCircle2, Dumbbell, CreditCard, ChevronRight, UserPlus, ClipboardList, UserCog, AlertTriangle, Activity, Target } from "lucide-react";
-import { useAppSelector } from "../../utils/reduxHooks";
-import { AxiosInstance } from "../../axios/axiosInstance";
+import { useAppSelector } from "@/app/hooks";
+import { getDashboardOverviewApi } from "@/features/dashboard/dashboardApi";
+import { getTrialsApi } from "@/features/members/trialApi";
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from "recharts";
 
 interface Props {
@@ -44,14 +45,7 @@ const OverviewPanel: React.FC<Props> = ({
   useEffect(() => {
     const fetchDashboardData = async () => {
       try {
-        let endpoint = '/dashboard/overview';
-        if (role === 'trainer') {
-          endpoint = '/dashboard/trainer-overview';
-        } else if (role === 'gymmanager' || role === 'manager') {
-          endpoint = '/dashboard/manager-overview';
-        }
-
-        const response = await AxiosInstance.get(endpoint);
+        const response = await getDashboardOverviewApi(role);
         if (response.data) {
           setDashboardData((prev: any) => ({
             ...prev,
@@ -65,7 +59,7 @@ const OverviewPanel: React.FC<Props> = ({
 
     const fetchExpiringTrials = async () => {
       try {
-        const response = await AxiosInstance.get('/trials');
+        const response = await getTrialsApi();
         if (response.data && response.data.trials) {
           const today = new Date();
           today.setHours(0, 0, 0, 0);
@@ -86,7 +80,7 @@ const OverviewPanel: React.FC<Props> = ({
     fetchExpiringTrials();
   }, [role]);
 
-  let stats: any = [];
+  let stats: any[] = [];
   if (role === 'trainer') {
     stats = [
       { label: "PT Members", value: dashboardData.totalPtMembers || 0, icon: Users, color: "#2563eb", bg: "rgba(37,99,235,0.1)" },
@@ -122,17 +116,16 @@ const OverviewPanel: React.FC<Props> = ({
       </div>
 
       {expiringTrials.length > 0 && (
-        <div style={{ background: '#fffbeb', border: '1px solid #fef3c7', borderRadius: 12, padding: '16px 20px', marginBottom: 20, display: 'flex', alignItems: 'center', gap: 12 }}>
+        <div className="[background:#fffbeb] [border:1px_solid_#fef3c7] rounded-xl py-4 px-5 mb-5 flex items-center gap-3">
           <AlertTriangle size={24} color="#d97706" />
-          <div style={{ flex: 1 }}>
-            <h4 style={{ margin: 0, color: '#92400e', fontSize: 16 }}>{expiringTrials.length} Trial(s) Expiring Today!</h4>
-            <p style={{ margin: '4px 0 0', color: '#b45309', fontSize: 14 }}>
+          <div className="flex-1">
+            <h4 className="m-0 text-[#92400e] text-[16px]">{expiringTrials.length} Trial(s) Expiring Today!</h4>
+            <p className="mt-1 mr-0 mb-0 ml-0 text-[#b45309] text-[14px]">
               {expiringTrials.map(t => t.name).join(', ')}. Reach out to convert them to members!
             </p>
           </div>
-          <button
+          <button className="py-2 px-4 [background:#d97706] text-[#fff] [border:none] rounded-lg font-semibold cursor-pointer"
             onClick={() => setActiveTab('trial_members')}
-            style={{ padding: '8px 16px', background: '#d97706', color: '#fff', border: 'none', borderRadius: 8, fontWeight: 600, cursor: 'pointer' }}
           >
             View Trials
           </button>
@@ -141,24 +134,24 @@ const OverviewPanel: React.FC<Props> = ({
 
       <div className="stats-grid">
         {stats.map((s, i) => (
-          <div key={i} className="gym-card stat-card" style={{ padding: "16px", minWidth: "220px", display: "flex", gap: "16px", alignItems: "center" }}>
-            <div className="stat-icon-container" style={{ background: s.bg, padding: "12px", borderRadius: "12px", display: "flex", alignItems: "center", justifyContent: "center" }}>
+          <div key={i} className="gym-card stat-card p-4 min-w-[220px] flex gap-4 items-center">
+            <div className="stat-icon-container p-3 rounded-xl flex items-center justify-center" style={{ background: s.bg }}>
               <s.icon size={26} style={{ color: s.color }} />
             </div>
-            <div className="stat-info" style={{ display: "flex", flexDirection: "column" }}>
-              <span className="stat-value" style={{ fontSize: "1.5rem", fontWeight: 700, color: "var(--text-primary)" }}>{s.value}</span>
-              <span className="stat-label" style={{ fontSize: "0.85rem", color: "var(--text-muted)", fontWeight: 500 }}>{s.label}</span>
+            <div className="stat-info flex flex-col">
+              <span className="stat-value text-[1.5rem] font-bold text-[color:var(--text-primary)]">{s.value}</span>
+              <span className="stat-label text-[0.85rem] text-[color:var(--text-muted)] font-medium">{s.label}</span>
             </div>
           </div>
         ))}
       </div>
 
       {/* Chart Section */}
-      <div className="gym-card" style={{ marginBottom: "20px" }}>
-        <h3 style={{ fontSize: "1rem", fontWeight: 700, color: "var(--text-primary)", marginBottom: 20 }}>
+      <div className="gym-card mb-5">
+        <h3 className="text-[1rem] font-bold text-[color:var(--text-primary)] mb-5">
           {role === 'trainer' ? "PT Member Joins (This Year)" : "Member Joins (This Year)"}
         </h3>
-        <div style={{ width: "100%", height: 300 }}>
+        <div className="w-full h-[300px]">
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={dashboardData.chartData || []}>
               <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="var(--border-color, #e5e7eb)" />
@@ -175,11 +168,11 @@ const OverviewPanel: React.FC<Props> = ({
       </div>
 
       {role !== 'trainer' && (
-        <div className="gym-card" style={{ marginBottom: "20px" }}>
-          <h3 style={{ fontSize: "1rem", fontWeight: 700, color: "var(--text-primary)", marginBottom: 20 }}>
+        <div className="gym-card mb-5">
+          <h3 className="text-[1rem] font-bold text-[color:var(--text-primary)] mb-5">
             PT Member Joins (This Year)
           </h3>
-          <div style={{ width: "100%", height: 300 }}>
+          <div className="w-full h-[300px]">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={dashboardData.ptChartData || []}>
                 <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="var(--border-color, #e5e7eb)" />
@@ -199,9 +192,9 @@ const OverviewPanel: React.FC<Props> = ({
       <div className="dashboard-grid" style={{ gridTemplateColumns: role === 'trainer' ? '1fr' : undefined }}>
         {role !== 'trainer' && (
           <div className="gym-card">
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 20 }}>
-              <h3 style={{ fontSize: "1rem", fontWeight: 700, color: "var(--text-primary)" }}>Recent Members</h3>
-              <button className="btn-blue-outline" style={{ fontSize: "0.78rem", padding: "5px 12px" }} onClick={() => setActiveTab("members")}>
+            <div className="flex justify-between items-center mb-5">
+              <h3 className="text-[1rem] font-bold text-[color:var(--text-primary)]">Recent Members</h3>
+              <button className="btn-blue-outline text-[0.78rem] py-1.25 px-3" onClick={() => setActiveTab("members")}>
                 View All <ChevronRight size={14} />
               </button>
             </div>
@@ -209,7 +202,7 @@ const OverviewPanel: React.FC<Props> = ({
               {members.slice(0, 5).map((m: any) => (
                 <div key={m.id} className="checkin-item">
                   <div className="checkin-member">
-                    <div className="checkin-avatar" style={{ background: "var(--primary-light)", color: "var(--primary)", fontSize: "0.78rem", fontWeight: 700 }}>
+                    <div className="checkin-avatar [background:var(--primary-light)] text-[color:var(--primary)] text-[0.78rem] font-bold">
                       {m.avatar}
                     </div>
                     <div>
@@ -226,9 +219,9 @@ const OverviewPanel: React.FC<Props> = ({
           </div>
         )}
 
-        <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
+        <div className="flex flex-col gap-5">
           <div className="gym-card">
-            <h3 style={{ fontSize: "1rem", fontWeight: 700, color: "var(--text-primary)", marginBottom: 16 }}>Quick Actions</h3>
+            <h3 className="text-[1rem] font-bold text-[color:var(--text-primary)] mb-4">Quick Actions</h3>
             <div className="actions-grid">
               {[
                 { label: "Add Member", icon: UserPlus, action: () => { setActiveTab("members"); setShowAddMember(true); }, hide: !canAddMember || ['gymmanager', 'manager', 'trainer'].includes(role?.toLowerCase()) },
@@ -245,18 +238,18 @@ const OverviewPanel: React.FC<Props> = ({
           </div>
 
           <div className="gym-card">
-            <h3 style={{ fontSize: "1rem", fontWeight: 700, color: "var(--text-primary)", marginBottom: 16 }}>Trainers On Duty</h3>
-            <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+            <h3 className="text-[1rem] font-bold text-[color:var(--text-primary)] mb-4">Trainers On Duty</h3>
+            <div className="flex flex-col gap-3">
               {trainers.filter((t: any) => t.status === "Active" || t.isActive).map((t: any) => (
-                <div key={t._id || t.id} style={{ display: "flex", alignItems: "center", gap: 12 }}>
-                  <div className="checkin-avatar" style={{ background: "rgba(245,158,11,0.1)", color: "#f59e0b", fontSize: "0.75rem", fontWeight: 700, width: 38, height: 38, borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
+                <div className="flex items-center gap-3" key={t._id || t.id}>
+                  <div className="checkin-avatar [background:rgba(245,158,11,0.1)] text-[#f59e0b] text-[0.75rem] font-bold w-[38px] h-[38px] rounded-[50%] flex items-center justify-center shrink-0">
                     {t.name?.slice(0, 2).toUpperCase() || t.fullName?.slice(0, 2).toUpperCase() || "??"}
                   </div>
-                  <div style={{ flex: 1, minWidth: 0 }}>
-                    <div style={{ fontSize: "0.875rem", fontWeight: 600, color: "var(--text-primary)", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{t.name || t.fullName}</div>
-                    <div style={{ fontSize: "0.75rem", color: "var(--text-muted)" }}>{t.specialty || "Fitness Trainer"}</div>
+                  <div className="flex-1 min-w-0">
+                    <div className="text-[0.875rem] font-semibold text-[color:var(--text-primary)] whitespace-nowrap overflow-hidden [text-overflow:ellipsis]">{t.name || t.fullName}</div>
+                    <div className="text-[0.75rem] text-[color:var(--text-muted)]">{t.specialty || "Fitness Trainer"}</div>
                   </div>
-                  <span style={{ fontSize: "0.72rem", fontWeight: 600, background: "rgba(16,185,129,0.1)", color: "#10b981", padding: "3px 8px", borderRadius: 12, flexShrink: 0 }}>Active</span>
+                  <span className="text-[0.72rem] font-semibold [background:rgba(16,185,129,0.1)] text-[#10b981] py-0.75 px-2 rounded-xl shrink-0">Active</span>
                 </div>
               ))}
             </div>

@@ -1,10 +1,6 @@
 ﻿import React, { useEffect, useState } from 'react';
 import { ArrowRight, CheckCircle2, ChevronDown, Dumbbell, ClipboardList, Target, CalendarRange, Flame, Activity, ListChecks } from 'lucide-react';
-import { Navbar, Footer } from '../Home';
-import "./WorkoutPlans.css";
-export interface WorkoutPlansProps {
-  onBack: () => void;
-}
+import { Navbar, Footer } from '@/features/marketing/pages/Home/Home';
 const painPoints = [{
   icon: <ClipboardList size={22} color="#a78bfa" />,
   title: "Messy paper cards",
@@ -63,132 +59,128 @@ const faqs = [{
   q: "Is the exercise database customizable?",
   a: "GymInvite comes with 500+ built-in exercises, but you can add your own custom movements, complete with your own video demonstrations."
 }];
-export const WorkoutPlans: React.FC<WorkoutPlansProps> = ({
-  onBack
-}) => {
+export const WorkoutPlans: React.FC = () => {
   const [activeTab, setActiveTab] = useState(0);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
   const tabIcons = [<ClipboardList size={20} />, <Target size={20} />, <Dumbbell size={20} />];
-  return <div className="workout-plans-inline-1">
+  return <div className="[background:#fff] min-h-screen [font-family:Inter,Segoe_UI,sans-serif]">
       <Navbar onLogin={() => {}} />
 
       {/* ══ HERO — Purple gradient ══ */}
-      <section className="workout-plans-inline-2">
-        <div className="workout-plans-inline-3" />
-        <div className="workout-plans-inline-4" />
+      <section className="[background:linear-gradient(135deg,#4c1d95_0%,#6d28d9_50%,#8b5cf6_100%)] text-[#fff] pt-35 pb-25 relative overflow-hidden">
+        <div className="absolute top-[-20%] right-[-5%] w-[600px] h-[600px] rounded-[50%] [background:rgba(167,139,250,0.15)] [filter:blur(120px)] pointer-events-none" />
+        <div className="absolute bottom-[-10%] left-[5%] w-[400px] h-[400px] rounded-[50%] [background:rgba(139,92,246,0.2)] [filter:blur(90px)] pointer-events-none" />
 
-        <div className="workout-plans-inline-5">
-          <div className="workout-plans-inline-6">
+        <div className="max-w-[1200px] my-0 mx-auto py-0 px-8 relative z-1">
+          <div className="grid [grid-template-columns:1fr_1fr] gap-20 items-center">
 
             {/* Left */}
             <div>
-              <div className="workout-plans-inline-7">
-                <span className="workout-plans-inline-8" />
+              <div className="inline-flex items-center gap-2 [background:rgba(255,255,255,0.1)] [border:1px_solid_rgba(255,255,255,0.18)] py-1.5 px-4 rounded-[100px] text-[11px] font-bold uppercase tracking-[0.1em] mb-6 text-[#ddd6fe]">
+                <span className="w-[7px] h-[7px] rounded-[50%] [background:#a78bfa] inline-block" />
                 Workout Plans
               </div>
 
-              <h1 style={{
-              letterSpacing: -2
-            }} className="workout-plans-inline-9">
+              <h1 className="text-[60px] font-black leading-[1.08] mt-0 mr-0 mb-6 ml-0 text-[#fff] tracking-[-2px]">
                 Smarter programming.{' '}
-                <span className="workout-plans-inline-10">
+                <span className="[background:linear-gradient(90deg,#c4b5fd,#f5f3ff)] [webkit-background-clip:text] [webkit-text-fill-color:transparent]">
                   Better results.
                 </span>
               </h1>
 
-              <p className="workout-plans-inline-11">
+              <p className="text-[18px] leading-[1.7] text-[#ede9fe] mb-10 max-w-[480px]">
                 Build, assign, and track custom workout routines. Ditch the paper logbooks and give your members a premium digital coaching experience.
               </p>
 
-              <div className="workout-plans-inline-12">
-                <button className="workout-plans-inline-13">
+              <div className="flex gap-4 mb-9 flex-wrap">
+                <button className="py-3.5 px-8 [background:#7c3aed] text-[#fff] [border:none] rounded-[14px] text-[15px] font-bold cursor-pointer flex items-center gap-2 [box-shadow:0_8px_32px_rgba(124,58,237,0.4)]">
                   Start Free Trial <ArrowRight size={18} />
                 </button>
-                <button className="workout-plans-inline-14">
+                <button className="py-3.5 px-8 [background:transparent] text-[#fff] [border:1.5px_solid_rgba(255,255,255,0.28)] rounded-[14px] text-[15px] font-bold cursor-pointer">
                   View Demo Plan
                 </button>
               </div>
 
-              <div className="workout-plans-inline-15">
-                {['Drag-and-drop builder', 'Superset support', 'In-app logging'].map(t => <span key={t} className="workout-plans-inline-16">
+              <div className="flex gap-6 flex-wrap">
+                {['Drag-and-drop builder', 'Superset support', 'In-app logging'].map(t => <span key={t} className="flex items-center gap-1.5 text-[13px] font-semibold text-[#ddd6fe]">
                     <CheckCircle2 size={14} color="#a78bfa" /> {t}
                   </span>)}
               </div>
             </div>
 
             {/* Right — App Mockup for Stats */}
-            <div className="workout-plans-inline-17">
-              <div className="workout-plans-inline-18">
-                <div className="workout-plans-inline-19"></div>
+            <div className="flex justify-center relative">
+              <div className="w-[280px] [background:#1e293b] rounded-[40px] p-2 [box-shadow:0_40px_80px_rgba(0,0,0,0.5)] relative [border:2px_solid_#334155]">
+                <div className="absolute top-2 left-[50%] [transform:translateX(-50%)] w-[100px] h-[24px] [background:#000] [border-bottom-left-radius:16px] [border-bottom-right-radius:16px] z-10"></div>
                 
-                <div className="workout-plans-inline-20">
+                <div className="[background:#f8fafc] rounded-[32px] overflow-hidden h-[580px] relative flex flex-col">
                   {/* Header */}
-                  <div className="workout-plans-inline-21">
-                    <div className="workout-plans-inline-22">Hypertrophy Block</div>
-                    <div className="workout-plans-inline-23">Week 4 • Day 1: Push</div>
+                  <div className="[background:#0f172a] pt-12 pr-5 pb-6 pl-5 text-[#fff]">
+                    <div className="text-[16px] font-extrabold mb-1">Hypertrophy Block</div>
+                    <div className="text-[12px] text-[#94a3b8]">Week 4 • Day 1: Push</div>
                   </div>
 
                   {/* Content Area */}
-                  <div className="workout-plans-inline-24">
+                  <div className="p-5 flex-1 overflow-y-auto">
                     
                     {/* Exercise Card 1 */}
-                    <div className="workout-plans-inline-25">
-                       <div className="workout-plans-inline-26">
+                    <div className="[background:#fff] p-4 rounded-2xl [border:1px_solid_#e2e8f0] mb-4">
+                       <div className="flex justify-between items-start mb-3">
                          <div>
-                           <div className="workout-plans-inline-27">Bench Press</div>
-                           <div className="workout-plans-inline-28">4 sets • 8-10 reps</div>
+                           <div className="text-[14px] font-extrabold text-[#0f172a]">Bench Press</div>
+                           <div className="text-[12px] text-[#64748b] mt-0.5">4 sets • 8-10 reps</div>
                          </div>
-                         <div className="workout-plans-inline-29">A</div>
+                         <div className="[background:#f3e8ff] text-[#9333ea] w-[24px] h-[24px] rounded-[50%] flex items-center justify-center text-[12px] font-bold">A</div>
                        </div>
                        
                        {/* Sets */}
-                       <div className="workout-plans-inline-30">
-                         <div className="workout-plans-inline-31">
-                           <span className="workout-plans-inline-32">1</span>
-                           <input type="text" value="60 kg" readOnly className="workout-plans-inline-33" />
-                           <input type="text" value="10 reps" readOnly className="workout-plans-inline-34" />
-                           <div className="workout-plans-inline-35"><CheckCircle2 size={14} /></div>
+                       <div className="flex flex-col gap-2">
+                         <div className="grid [grid-template-columns:30px_1fr_1fr_30px] gap-2 items-center text-[12px]">
+                           <span className="text-[#94a3b8] font-semibold">1</span>
+                           <input type="text" value="60 kg" readOnly className="[background:#f1f5f9] [border:none] p-2 rounded-md text-center font-semibold text-[#0f172a]" />
+                           <input type="text" value="10 reps" readOnly className="[background:#f1f5f9] [border:none] p-2 rounded-md text-center font-semibold text-[#0f172a]" />
+                           <div className="w-[24px] h-[24px] rounded-md [background:#22c55e] text-[#fff] flex items-center justify-center"><CheckCircle2 size={14} /></div>
                          </div>
-                         <div className="workout-plans-inline-36">
-                           <span className="workout-plans-inline-37">2</span>
-                           <input type="text" value="65 kg" readOnly className="workout-plans-inline-38" />
-                           <input type="text" value="8 reps" readOnly className="workout-plans-inline-39" />
-                           <div className="workout-plans-inline-40"><CheckCircle2 size={14} /></div>
+                         <div className="grid [grid-template-columns:30px_1fr_1fr_30px] gap-2 items-center text-[12px]">
+                           <span className="text-[#94a3b8] font-semibold">2</span>
+                           <input type="text" value="65 kg" readOnly className="[background:#f1f5f9] [border:none] p-2 rounded-md text-center font-semibold text-[#0f172a]" />
+                           <input type="text" value="8 reps" readOnly className="[background:#f1f5f9] [border:none] p-2 rounded-md text-center font-semibold text-[#0f172a]" />
+                           <div className="w-[24px] h-[24px] rounded-md [background:#22c55e] text-[#fff] flex items-center justify-center"><CheckCircle2 size={14} /></div>
                          </div>
-                         <div className="workout-plans-inline-41">
-                           <span className="workout-plans-inline-42">3</span>
-                           <input type="text" placeholder="kg" className="workout-plans-inline-43" />
-                           <input type="text" placeholder="reps" className="workout-plans-inline-44" />
-                           <div className="workout-plans-inline-45"></div>
+                         <div className="grid [grid-template-columns:30px_1fr_1fr_30px] gap-2 items-center text-[12px]">
+                           <span className="text-[#94a3b8] font-semibold">3</span>
+                           <input type="text" placeholder="kg" className="[background:#fff] [border:1px_solid_#cbd5e1] p-2 rounded-md text-center" />
+                           <input type="text" placeholder="reps" className="[background:#fff] [border:1px_solid_#cbd5e1] p-2 rounded-md text-center" />
+                           <div className="w-[24px] h-[24px] rounded-md [border:2px_solid_#cbd5e1]"></div>
                          </div>
                        </div>
                     </div>
 
                     {/* Superset indicator */}
-                    <div className="workout-plans-inline-46">
-                      <div className="workout-plans-inline-47"></div>
-                      <div className="workout-plans-inline-48">Superset B</div>
-                      <div className="workout-plans-inline-49"></div>
+                    <div className="flex items-center gap-3 mb-4">
+                      <div className="h-[1px] [background:#e2e8f0] flex-1"></div>
+                      <div className="text-[10px] font-bold text-[#8b5cf6] uppercase tracking-[0.05em] [background:#f3e8ff] py-1 px-3 rounded-[100px]">Superset B</div>
+                      <div className="h-[1px] [background:#e2e8f0] flex-1"></div>
                     </div>
 
                     {/* Exercise Card 2 */}
-                    <div className="workout-plans-inline-50">
-                       <div className="workout-plans-inline-51">
+                    <div className="[background:#fff] p-4 rounded-2xl [border:1px_solid_#e2e8f0] mb-4">
+                       <div className="flex justify-between items-start">
                          <div>
-                           <div className="workout-plans-inline-52">Incline DB Press</div>
-                           <div className="workout-plans-inline-53">3 sets • 10-12 reps</div>
+                           <div className="text-[14px] font-extrabold text-[#0f172a]">Incline DB Press</div>
+                           <div className="text-[12px] text-[#64748b] mt-0.5">3 sets • 10-12 reps</div>
                          </div>
                        </div>
                     </div>
                     
-                    <div className="workout-plans-inline-54">
-                       <div className="workout-plans-inline-55">
+                    <div className="[background:#fff] p-4 rounded-2xl [border:1px_solid_#e2e8f0]">
+                       <div className="flex justify-between items-start">
                          <div>
-                           <div className="workout-plans-inline-56">Pec Deck Fly</div>
-                           <div className="workout-plans-inline-57">3 sets • 12-15 reps</div>
+                           <div className="text-[14px] font-extrabold text-[#0f172a]">Pec Deck Fly</div>
+                           <div className="text-[12px] text-[#64748b] mt-0.5">3 sets • 12-15 reps</div>
                          </div>
                        </div>
                     </div>
@@ -196,44 +188,38 @@ export const WorkoutPlans: React.FC<WorkoutPlansProps> = ({
                   </div>
                   
                   {/* Finish Button */}
-                  <div className="workout-plans-inline-58">
-                    <button className="workout-plans-inline-59">Finish Workout</button>
+                  <div className="p-4 [background:#fff] [border-top:1px_solid_#e2e8f0]">
+                    <button className="w-full p-3.5 [background:#8b5cf6] text-[#fff] [border:none] rounded-xl text-[14px] font-bold">Finish Workout</button>
                   </div>
                 </div>
               </div>
-              <div style={{
-              zIndex: -1
-            }} className="workout-plans-inline-60" />
-              <div style={{
-              zIndex: -1
-            }} className="workout-plans-inline-61" />
+              <div className="absolute right-5 top-[20%] w-[160px] h-[160px] rounded-[50%] [background:#7c3aed] [filter:blur(60px)] opacity-40 -z-1" />
+              <div className="absolute left-0 bottom-5 w-[200px] h-[200px] rounded-[50%] [background:#c026d3] [filter:blur(70px)] opacity-30 -z-1" />
             </div>
           </div>
         </div>
       </section>
 
       {/* ══ SCENARIOS ══ */}
-      <section className="workout-plans-inline-62">
-        <div className="workout-plans-inline-63">
-          <div className="workout-plans-inline-64">
-            <span className="workout-plans-inline-65">Real Scenarios</span>
-            <h2 style={{
-            letterSpacing: -1.5
-          }} className="workout-plans-inline-66">Workouts without friction.</h2>
+      <section className="[background:#f8fafc] py-24 px-0 [border-top:1px_solid_#f1f5f9]">
+        <div className="max-w-[1200px] my-0 mx-auto py-0 px-8">
+          <div className="text-center max-w-[680px] mt-0 mr-auto mb-16 ml-auto">
+            <span className="[background:#f3e8ff] text-[#8b5cf6] text-[10px] font-bold py-1 px-3.5 rounded-[100px] uppercase tracking-[0.12em] inline-block mb-4">Real Scenarios</span>
+            <h2 className="text-[44px] font-black text-[#0f172a] m-0 leading-[1.1] tracking-[-1.5px]">Workouts without friction.</h2>
           </div>
-          <div className="workout-plans-inline-67">
-            {scenarios.map((s, i) => <div key={i} className="workout-plans-inline-68">
-                <div className="workout-plans-inline-69">{s.icon}</div>
-                <h3 className="workout-plans-inline-70">{s.title}</h3>
-                <p className="workout-plans-inline-71">{s.desc}</p>
+          <div className="grid [grid-template-columns:repeat(3,1fr)] gap-6 max-w-[1100px] my-0 mx-auto">
+            {scenarios.map((s, i) => <div key={i} className="[background:#fff] p-7 rounded-[20px] [border:1px_solid_#f1f5f9] [box-shadow:0_2px_16px_rgba(0,0,0,0.02)]">
+                <div className="w-[40px] h-[40px] [background:#f8fafc] rounded-[10px] flex items-center justify-center mb-5">{s.icon}</div>
+                <h3 className="text-[15px] font-extrabold text-[#0f172a] mb-2">{s.title}</h3>
+                <p className="text-[13px] text-[#64748b] leading-[1.65] m-0">{s.desc}</p>
               </div>)}
           </div>
         </div>
       </section>
 
       {/* ══ STAT ROW ══ */}
-      <div className="workout-plans-inline-72">
-        <div className="workout-plans-inline-73">
+      <div className="[background:#fff] [border-bottom:1px_solid_#f1f5f9]">
+        <div className="max-w-[1100px] my-0 mx-auto py-0 px-8 grid [grid-template-columns:repeat(4,1fr)] gap-0">
           {[{
           val: 'Minutes',
           label: 'To build a full program'
@@ -248,74 +234,68 @@ export const WorkoutPlans: React.FC<WorkoutPlansProps> = ({
           label: 'Progress tracking'
         }].map((s, i) => <div key={i} style={{
           borderRight: i < 3 ? '1px solid #f1f5f9' : 'none'
-        }} className="workout-plans-inline-74">
-              <div style={{
-            letterSpacing: -1
-          }} className="workout-plans-inline-75">{s.val}</div>
-              <div className="workout-plans-inline-76">{s.label}</div>
+        }} className="py-8 px-6 text-center">
+              <div className="text-[34px] font-black text-[#8b5cf6] tracking-[-1px]">{s.val}</div>
+              <div className="text-[13px] text-[#64748b] font-semibold mt-1">{s.label}</div>
             </div>)}
         </div>
       </div>
 
       {/* ══ PAIN POINTS ══ */}
-      <section className="workout-plans-inline-77">
-        <div className="workout-plans-inline-78">
-          <div className="workout-plans-inline-79">
-            <span className="workout-plans-inline-80">The Problem</span>
-            <h2 style={{
-            letterSpacing: -1.5
-          }} className="workout-plans-inline-81">Paper cards belong in the 90s.</h2>
-            <p className="workout-plans-inline-82">Relying on paper logbooks or scattered WhatsApp messages leads to lost data, confused members, and trainers wasting hours on manual programming.</p>
+      <section className="[background:#f8fafc] py-24 px-0">
+        <div className="max-w-[1200px] my-0 mx-auto py-0 px-8">
+          <div className="text-center max-w-[680px] mt-0 mr-auto mb-16 ml-auto">
+            <span className="[background:#fee2e2] text-[#dc2626] text-[10px] font-bold py-1 px-3.5 rounded-[100px] uppercase tracking-[0.12em] inline-block mb-4">The Problem</span>
+            <h2 className="text-[44px] font-black text-[#0f172a] mt-0 mr-0 mb-4 ml-0 leading-[1.1] tracking-[-1.5px]">Paper cards belong in the 90s.</h2>
+            <p className="text-[18px] text-[#64748b] leading-[1.7]">Relying on paper logbooks or scattered WhatsApp messages leads to lost data, confused members, and trainers wasting hours on manual programming.</p>
           </div>
-          <div className="workout-plans-inline-83">
-            {painPoints.map((p, i) => <div key={i} className="workout-plans-inline-84">
-                <div className="workout-plans-inline-85">{p.icon}</div>
-                <h3 className="workout-plans-inline-86">{p.title}</h3>
-                <p className="workout-plans-inline-87">{p.desc}</p>
+          <div className="grid [grid-template-columns:repeat(3,1fr)] gap-6 max-w-[1000px] my-0 mx-auto">
+            {painPoints.map((p, i) => <div key={i} className="[background:#fff] p-8 rounded-[20px] [border:1px_solid_#fee2e2] [box-shadow:0_4px_20px_rgba(0,0,0,0.03)]">
+                <div className="w-[48px] h-[48px] [background:#fff1f2] rounded-[14px] flex items-center justify-center mb-5">{p.icon}</div>
+                <h3 className="text-[18px] font-extrabold text-[#0f172a] mb-2.5">{p.title}</h3>
+                <p className="text-[15px] text-[#64748b] leading-[1.65] m-0">{p.desc}</p>
               </div>)}
           </div>
         </div>
       </section>
 
       {/* ══ TABS ══ */}
-      <section className="workout-plans-inline-88">
-        <div className="workout-plans-inline-89">
-          <div className="workout-plans-inline-90">
-            <span className="workout-plans-inline-91">How It Works</span>
-            <h2 style={{
-            letterSpacing: -1.5
-          }} className="workout-plans-inline-92">Precision programming.</h2>
+      <section className="[background:#fff] py-24 px-0 [border-top:1px_solid_#f1f5f9]">
+        <div className="max-w-[1200px] my-0 mx-auto py-0 px-8">
+          <div className="text-center max-w-[680px] mt-0 mr-auto mb-16 ml-auto">
+            <span className="[background:#f3e8ff] text-[#8b5cf6] text-[10px] font-bold py-1 px-3.5 rounded-[100px] uppercase tracking-[0.12em] inline-block mb-4">How It Works</span>
+            <h2 className="text-[44px] font-black text-[#0f172a] mt-0 mr-0 mb-4 ml-0 leading-[1.1] tracking-[-1.5px]">Precision programming.</h2>
           </div>
 
-          <div className="workout-plans-inline-93">
-            <div className="workout-plans-inline-94">
+          <div className="[background:#0f172a] rounded-[32px] overflow-hidden max-w-[960px] my-0 mx-auto [box-shadow:0_40px_80px_rgba(0,0,0,0.3)]">
+            <div className="flex gap-2 [border-bottom:1px_solid_rgba(255,255,255,0.08)] p-4">
               {tabs.map((t, i) => <button key={i} onClick={() => setActiveTab(i)} style={{
               border: `1px solid ${activeTab === i ? 'rgba(255,255,255,0.12)' : 'transparent'}`,
               background: activeTab === i ? 'rgba(255,255,255,0.08)' : 'transparent'
-            }} className="workout-plans-inline-95">
+            }} className="flex-1 flex flex-col items-center gap-2 py-5 px-3 rounded-2xl cursor-pointer [transition:all_0.2s]">
                   <div style={{
                 background: activeTab === i ? '#8b5cf6' : 'rgba(255,255,255,0.05)',
                 color: activeTab === i ? '#fff' : '#64748b'
-              }} className="workout-plans-inline-96">{tabIcons[i]}</div>
+              }} className="w-[44px] h-[44px] rounded-[50%] flex items-center justify-center">{tabIcons[i]}</div>
                   <span style={{
                 color: activeTab === i ? '#fff' : '#475569'
-              }} className="workout-plans-inline-97">{t.label}</span>
-                  <span className="workout-plans-inline-98">{t.sub}</span>
+              }} className="font-bold text-[15px]">{t.label}</span>
+                  <span className="text-[11px] text-[#475569] font-medium">{t.sub}</span>
                 </button>)}
             </div>
-            <div className="workout-plans-inline-99">
-              <div className="workout-plans-inline-100">
-                <h3 className="workout-plans-inline-101">{tabs[activeTab].title}</h3>
-                <p className="workout-plans-inline-102">{tabs[activeTab].desc}</p>
-                <ul className="workout-plans-inline-103">
-                  {tabs[activeTab].bullets.map((b, i) => <li key={i} className="workout-plans-inline-104">
-                      <CheckCircle2 size={17} color="#a78bfa" className="workout-plans-inline-105" /> {b}
+            <div className="p-12 flex gap-16 items-center">
+              <div className="flex-1">
+                <h3 className="text-[30px] font-black text-[#fff] mb-4 leading-[1.2]">{tabs[activeTab].title}</h3>
+                <p className="text-[16px] text-[#94a3b8] leading-[1.7] mb-8">{tabs[activeTab].desc}</p>
+                <ul className="[list-style:none] p-0 m-0 flex flex-col gap-3.5">
+                  {tabs[activeTab].bullets.map((b, i) => <li key={i} className="flex items-center gap-3 text-[14px] font-semibold text-[#cbd5e1]">
+                      <CheckCircle2 size={17} color="#a78bfa" className="[flex-shrink:0px]" /> {b}
                     </li>)}
                 </ul>
               </div>
-              <div className="workout-plans-inline-106">
+              <div className="w-[240px] [flex-shrink:0px] aspect-[4/3] [background:#1e293b] rounded-[20px] [border:5px_solid_#334155] flex flex-col items-center justify-center gap-3 [box-shadow:0_20px_60px_rgba(0,0,0,0.4)]">
                 {activeTab === 0 ? <ClipboardList size={40} color="#334155" /> : activeTab === 1 ? <Target size={40} color="#334155" /> : <Dumbbell size={40} color="#334155" />}
-                <span className="workout-plans-inline-107">
+                <span className="text-[11px] font-bold uppercase tracking-[0.1em] text-[#475569] text-center py-0 px-3 leading-[1.5]">
                   {activeTab === 0 ? 'Builder UI' : activeTab === 1 ? 'Template List' : 'Member Logbook'}
                 </span>
               </div>
@@ -325,40 +305,36 @@ export const WorkoutPlans: React.FC<WorkoutPlansProps> = ({
       </section>
 
       {/* ══ FAQ ══ */}
-      <section className="workout-plans-inline-108">
-        <div className="workout-plans-inline-109">
-          <h2 style={{
-          letterSpacing: -1.5
-        }} className="workout-plans-inline-110">Frequently asked</h2>
-          <div className="workout-plans-inline-111">
-            {faqs.map((f, i) => <div key={i} className="workout-plans-inline-112">
-                <button onClick={() => setOpenFaq(openFaq === i ? null : i)} className="workout-plans-inline-113">
+      <section className="[background:#fff] py-24 px-0 [border-top:1px_solid_#f1f5f9]">
+        <div className="max-w-[720px] my-0 mx-auto py-0 px-8">
+          <h2 className="text-[44px] font-black text-[#0f172a] text-center mb-12 tracking-[-1.5px]">Frequently asked</h2>
+          <div className="flex flex-col gap-3">
+            {faqs.map((f, i) => <div key={i} className="[background:#f8fafc] [border:1px_solid_#e2e8f0] rounded-[18px] overflow-hidden [box-shadow:0_2px_10px_rgba(0,0,0,0.02)]">
+                <button onClick={() => setOpenFaq(openFaq === i ? null : i)} className="w-full py-5 px-6 text-left flex justify-between items-center font-bold text-[15px] text-[#0f172a] [background:none] [border:none] cursor-pointer">
                   {f.q}
                   <ChevronDown size={20} color="#94a3b8" style={{
                 transform: openFaq === i ? 'rotate(180deg)' : 'none'
-              }} className="workout-plans-inline-114" />
+              }} className="[transition:transform_0.2s] [flex-shrink:0px]" />
                 </button>
-                {openFaq === i && <div className="workout-plans-inline-115">{f.a}</div>}
+                {openFaq === i && <div className="pt-0 pr-6 pb-5 pl-6 text-[15px] text-[#64748b] leading-[1.7]">{f.a}</div>}
               </div>)}
           </div>
         </div>
       </section>
 
       {/* ══ CTA ══ */}
-      <section className="workout-plans-inline-116">
-        <div className="workout-plans-inline-117">
-          <div className="workout-plans-inline-118">
+      <section className="[background:linear-gradient(135deg,#4c1d95_0%,#3b0764_100%)] py-24 px-8 text-center">
+        <div className="max-w-[680px] my-0 mx-auto text-[#fff]">
+          <div className="w-[64px] h-[64px] [background:rgba(255,255,255,0.12)] rounded-[50%] flex items-center justify-center mt-0 mr-auto mb-8 ml-auto">
             <ClipboardList size={30} color="#fff" />
           </div>
-          <h2 style={{
-          letterSpacing: -1.5
-        }} className="workout-plans-inline-119">Train smarter today.</h2>
-          <p className="workout-plans-inline-120">Transform how your gym programs and tracks workouts with our powerful builder and member app.</p>
-          <div className="workout-plans-inline-121">
-            <button className="workout-plans-inline-122">
-              Start Free Trial <ArrowRight size={17} className="workout-plans-inline-123" />
+          <h2 className="text-[48px] font-black mb-5 leading-[1.1] tracking-[-1.5px]">Train smarter today.</h2>
+          <p className="text-[18px] text-[#d8b4fe] leading-[1.7] mb-10">Transform how your gym programs and tracks workouts with our powerful builder and member app.</p>
+          <div className="flex gap-4 justify-center flex-wrap mb-6">
+            <button className="py-4 px-9 [background:#fff] text-[#4c1d95] [border:none] rounded-[14px] text-[15px] font-extrabold cursor-pointer [box-shadow:0_8px_32px_rgba(0,0,0,0.15)]">
+              Start Free Trial <ArrowRight size={17} className="inline [vertical-align:middle] ml-1.5" />
             </button>
-            <button className="workout-plans-inline-124">Talk to Sales</button>
+            <button className="py-4 px-9 [background:transparent] text-[#fff] [border:2px_solid_rgba(255,255,255,0.35)] rounded-[14px] text-[15px] font-bold cursor-pointer">Talk to Sales</button>
           </div>
         </div>
       </section>

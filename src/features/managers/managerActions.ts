@@ -1,8 +1,8 @@
-import type { AppDispatch } from "../store";
-import { getManagersApi, inviteManagerApi, resendInvitationApi, deleteManagerApi } from "../../services/apis/managerApis";
-import { updatePermissionApi } from "../../services/apis/permissionApis";
-import { fetchManagersStart, fetchManagersSuccess, fetchManagersFailure, updateManagerStatus } from "../slices/managerSlice";
-import { showSnackbar } from "../slices/snackbarSlice";
+import type { AppDispatch } from "@/app/store";
+import { getManagersApi, inviteManagerApi, resendInvitationApi, deleteManagerApi } from "./managerApi";
+import { updatePermissionApi } from "@/features/settings/permissionApi";
+import { fetchManagersStart, fetchManagersSuccess, fetchManagersFailure, updateManagerStatus } from "./managerSlice";
+import { showSnackbar } from "@/components/GlobalSnackbar/snackbarSlice";
 
 export const fetchManagersAction = () => async (dispatch: AppDispatch) => {
   dispatch(fetchManagersStart());

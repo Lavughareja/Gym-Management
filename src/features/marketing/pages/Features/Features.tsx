@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import { Users, CreditCard, Calendar, ShieldCheck, TrendingUp, Activity, Search, Sparkles, Settings, AlertTriangle } from 'lucide-react';
-import "./Features.css";
 interface FeatureItem {
   title: string;
   desc: string;
@@ -84,16 +83,16 @@ export const Features: React.FC = () => {
       </header>
 
       {/* Filter and Search Bar */}
-      <div className="gym-card features-inline-1">
+      <div className="gym-card py-4 px-6 mb-7 flex flex-wrap gap-4 items-center justify-between">
         {/* Search input with icon */}
-        <div className="features-inline-2">
-          <Search size={18} className="features-inline-3" />
-          <input type="text" placeholder="Search features..." value={searchTerm} onChange={e => setSearchTerm(e.target.value)} className="form-input features-inline-4" />
+        <div className="relative w-full max-w-[320px]">
+          <Search size={18} className="absolute left-3 top-[50%] [transform:translateY(-50%)] text-[color:var(--text-muted)]" />
+          <input type="text" placeholder="Search features..." value={searchTerm} onChange={e => setSearchTerm(e.target.value)} className="form-input pl-9.5" />
         </div>
 
         {/* Categories Tab selector */}
-        <div className="features-inline-5">
-          {allTags.map(tag => <button key={tag} onClick={() => setSelectedTag(tag)} className={`toggle-option ${selectedTag === tag ? 'active' : ''} features-inline-6`} style={{
+        <div className="flex gap-2 flex-wrap">
+          {allTags.map(tag => <button key={tag} onClick={() => setSelectedTag(tag)} className={`toggle-option ${selectedTag === tag ? 'active' : ''} py-1.5 px-3.5 text-[0.8rem]`} style={{
           backgroundColor: selectedTag === tag ? 'var(--primary)' : 'var(--accent-light)',
           color: selectedTag === tag ? 'white' : 'var(--text-secondary)'
         }}>
@@ -107,14 +106,14 @@ export const Features: React.FC = () => {
         {filteredFeatures.map((feature, index) => {
         const Icon = feature.icon;
         return <div key={index} className="gym-card feature-card">
-              <div className="features-inline-7">
+              <div className="flex w-full justify-between items-center">
                 <div className="feature-icon-box">
                   <Icon />
                 </div>
                 <span style={{
               backgroundColor: feature.status === 'Ready' ? 'rgba(16, 185, 129, 0.1)' : feature.status === 'In Beta' ? 'rgba(245, 158, 11, 0.1)' : 'rgba(37, 99, 235, 0.1)',
               color: feature.status === 'Ready' ? 'var(--success)' : feature.status === 'In Beta' ? 'var(--warning)' : 'var(--primary)'
-            }} className="features-inline-8">
+            }} className="text-[0.7rem] font-bold py-0.75 px-2 rounded-xl">
                   {feature.status}
                 </span>
               </div>
@@ -128,9 +127,9 @@ export const Features: React.FC = () => {
       </div>
 
       {/* Empty State */}
-      {filteredFeatures.length === 0 && <div className="features-inline-9">
-          <p className="features-inline-10">No modules found matching "{searchTerm}"</p>
-          <p className="features-inline-11">Try adjusting your search criteria or resetting filters.</p>
+      {filteredFeatures.length === 0 && <div className="text-center py-12 px-0 text-[color:var(--text-secondary)]">
+          <p className="font-semibold text-[1.1rem]">No modules found matching "{searchTerm}"</p>
+          <p className="text-[0.85rem] text-[color:var(--text-muted)] mt-1">Try adjusting your search criteria or resetting filters.</p>
         </div>}
     </div>;
 };

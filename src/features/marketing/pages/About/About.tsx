@@ -1,6 +1,5 @@
 ﻿import React, { useState } from 'react';
 import { Award, Compass, Users, Calendar, Dumbbell } from 'lucide-react';
-import "./About.css";
 interface GymZone {
   name: string;
   size: string;
@@ -81,7 +80,7 @@ export const About: React.FC = () => {
   };
   return <div className="page-container">
       {/* Toast */}
-      {bookingSuccess && <div className="alert-success about-inline-1">
+      {bookingSuccess && <div className="alert-success fixed top-5 right-5 z-9999 [box-shadow:var(--shadow-lg)]">
           <Award size={18} />
           <span>{bookingSuccess}</span>
         </div>}
@@ -100,57 +99,57 @@ export const About: React.FC = () => {
             Established in 2018, GymInvite was founded on the idea that high-quality fitness coaching should be supported by professional-grade equipment. We strip away the gimmicks of corporate clubs to focus entirely on results-driven strength, cardiovascular endurance, and recovery.
           </p>
           
-          <div className="about-inline-2">
-            <div className="about-inline-3">
-              <Compass size={20} className="about-inline-4" />
+          <div className="grid [grid-template-columns:1fr_1fr] gap-4 my-6 mx-0">
+            <div className="flex gap-3 items-center">
+              <Compass size={20} className="text-[color:var(--primary)]" />
               <div>
-                <h4 className="about-inline-5">Pure Focus</h4>
-                <p className="about-inline-6">Calibrated gear only</p>
+                <h4 className="text-[0.85rem] font-semibold">Pure Focus</h4>
+                <p className="text-[0.75rem] text-[color:var(--text-secondary)] m-0">Calibrated gear only</p>
               </div>
             </div>
             
-            <div className="about-inline-7">
-              <Users size={20} className="about-inline-8" />
+            <div className="flex gap-3 items-center">
+              <Users size={20} className="text-[color:var(--primary)]" />
               <div>
-                <h4 className="about-inline-9">Elite Community</h4>
-                <p className="about-inline-10">Driven environment</p>
+                <h4 className="text-[0.85rem] font-semibold">Elite Community</h4>
+                <p className="text-[0.75rem] text-[color:var(--text-secondary)] m-0">Driven environment</p>
               </div>
             </div>
           </div>
           
-          <p className="about-inline-11">
+          <p className="text-[0.9rem]">
             Whether you are preparing for a local meet, training for endurance, or looking to build functional longevity, we provide the clean, modern tools required to push limits safely.
           </p>
         </div>
 
         {/* Interactive Zone Visualizer */}
         <div className="gym-card">
-          <h3 className="about-inline-12">Explore Facility Layout</h3>
-          <p className="about-inline-13">Click a sector to view active details and equipment lists.</p>
+          <h3 className="text-[1.1rem] font-semibold mb-3">Explore Facility Layout</h3>
+          <p className="text-[0.8rem] text-[color:var(--text-secondary)] mb-4">Click a sector to view active details and equipment lists.</p>
           
           {/* Layout Map grid */}
-          <div className="about-inline-14">
-            {Object.keys(zones).map(zoneName => <button key={zoneName} onClick={() => setSelectedZone(zoneName)} className="btn-blue-outline about-inline-15" style={{
+          <div className="grid [grid-template-columns:1fr_1fr] gap-2.5 mb-5">
+            {Object.keys(zones).map(zoneName => <button key={zoneName} onClick={() => setSelectedZone(zoneName)} className="btn-blue-outline p-3 text-[0.8rem] justify-center" style={{
             backgroundColor: selectedZone === zoneName ? 'var(--primary-light)' : 'transparent',
             borderColor: selectedZone === zoneName ? 'var(--primary)' : 'var(--border-color)',
             color: selectedZone === zoneName ? 'var(--primary)' : 'var(--text-secondary)'
           }}>
-                <Dumbbell size={14} className="about-inline-16" />
+                <Dumbbell size={14} className="mr-1.5" />
                 {zoneName}
               </button>)}
           </div>
 
           {/* Zone Details */}
-          <div className="about-inline-17">
-            <h4 className="about-inline-18">{zones[selectedZone].name}</h4>
-            <div className="about-inline-19">
+          <div className="p-4 rounded-lg bg-[color:var(--accent-light)] [border-left:4px_solid_var(--primary)]">
+            <h4 className="text-[0.95rem] font-bold text-[color:var(--text-primary)]">{zones[selectedZone].name}</h4>
+            <div className="flex justify-between my-2 mx-0 text-[0.8rem] text-[color:var(--text-secondary)]">
               <span><strong>Zone Size:</strong> {zones[selectedZone].size}</span>
               <span><strong>Capacity:</strong> {zones[selectedZone].capacity}</span>
             </div>
-            <p className="about-inline-20">
+            <p className="text-[0.8rem] text-[color:var(--text-secondary)] leading-[1.5] mt-2 mr-0 mb-0 ml-0">
               {zones[selectedZone].description}
             </p>
-            <div className="about-inline-21">
+            <div className="text-[0.8rem] text-[color:var(--text-primary)] mt-2 [border-top:1px_solid_var(--border-color)] pt-2">
               <strong>Key Gear:</strong> {zones[selectedZone].gear}
             </div>
           </div>
@@ -159,8 +158,8 @@ export const About: React.FC = () => {
 
       {/* Trainer Team Section */}
       <section className="trainer-section">
-        <h3 className="about-inline-22">Our Elite Coaching Team</h3>
-        <p className="about-inline-23">
+        <h3 className="text-[1.3rem] font-bold text-center text-[color:var(--text-primary)]">Our Elite Coaching Team</h3>
+        <p className="text-[0.9rem] text-[color:var(--text-secondary)] text-center max-w-[600px] mt-1.5 mr-auto mb-0 ml-auto">
           Schedule 1-on-1 consultations with our certified staff to audit your form, design programming, and maximize results.
         </p>
 
@@ -175,7 +174,7 @@ export const About: React.FC = () => {
               <span className="trainer-role">{trainer.role}</span>
               <p className="trainer-bio">{trainer.bio}</p>
               
-              <button className="btn-blue-outline about-inline-24" onClick={() => handleBookTrainer(trainer.name)}>
+              <button className="btn-blue-outline mt-4 w-full justify-center text-[0.8rem] py-1.5 px-3" onClick={() => handleBookTrainer(trainer.name)}>
                 <Calendar size={14} /> Book Session
               </button>
             </div>)}

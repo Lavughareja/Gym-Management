@@ -1,8 +1,8 @@
-import type { AppDispatch } from "../store";
-import { getTrainersApi, inviteTrainerApi, resendTrainerInvitationApi, deleteTrainerApi } from "../../services/apis/trainerApis";
-import { updatePermissionApi } from "../../services/apis/permissionApis";
-import { fetchTrainersStart, fetchTrainersSuccess, fetchTrainersFailure, updateTrainerStatus } from "../slices/trainerSlice";
-import { showSnackbar } from "../slices/snackbarSlice";
+import type { AppDispatch } from "@/app/store";
+import { getTrainersApi, inviteTrainerApi, resendTrainerInvitationApi, deleteTrainerApi } from "./trainerApi";
+import { updatePermissionApi } from "@/features/settings/permissionApi";
+import { fetchTrainersStart, fetchTrainersSuccess, fetchTrainersFailure, updateTrainerStatus } from "./trainerSlice";
+import { showSnackbar } from "@/components/GlobalSnackbar/snackbarSlice";
 
 export const fetchTrainersAction = () => async (dispatch: AppDispatch) => {
   dispatch(fetchTrainersStart());

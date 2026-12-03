@@ -1,6 +1,6 @@
 ﻿import React, { useEffect, useState } from 'react';
-import { Navbar, Footer } from './Home';
-import { Play, ArrowRight, Monitor, Smartphone, Maximize2, ShieldCheck, Activity, Search } from 'lucide-react';
+import { Navbar, Footer } from '@/features/marketing/pages/Home/Home';
+import { Play, ArrowRight, Monitor, Smartphone, Maximize2, ShieldCheck, Activity } from 'lucide-react';
 import './PlatformScreenshots.css';
 
 const TABS = ['All', 'Dashboard', 'Member App', 'Billing', 'Trainers', 'Reports'];
@@ -14,7 +14,7 @@ const SCREENSHOTS = [
   { id: 6, title: 'Mobile App Interface', category: 'Member App', desc: 'The mobile view where members can check in via QR code.', img: 'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=800&q=80' },
 ];
 
-export const PlatformScreenshots: React.FC<{ onBack: () => void }> = ({ onBack }) => {
+export const PlatformScreenshots: React.FC = () => {
   const [activeTab, setActiveTab] = useState('All');
   const [filtered, setFiltered] = useState(SCREENSHOTS);
   const [selectedImg, setSelectedImg] = useState<string | null>(null);

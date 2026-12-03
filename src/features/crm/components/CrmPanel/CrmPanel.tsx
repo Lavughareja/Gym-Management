@@ -1,7 +1,7 @@
 import React, { useState } from "react";
-import { LayoutDashboard, Users, Calendar } from "lucide-react";
-import CrmDashboard from "../Crm/CrmDashboard";
-import LeadList from "../Crm/LeadList";
+import { LayoutDashboard, Users } from "lucide-react";
+import CrmDashboard from "@/features/crm/components/CrmDashboard/CrmDashboard";
+import LeadList from "@/features/crm/components/LeadList/LeadList";
 
 interface CrmPanelProps {
   role: string;
@@ -13,7 +13,7 @@ const CrmPanel: React.FC<CrmPanelProps> = () => {
 
   return (
     <div className="page-container">
-      <div className="page-header" style={{ marginBottom: 20 }}>
+      <div className="page-header mb-5">
         <div>
           <h2 className="page-title">CRM & Leads</h2>
           <p className="page-subtitle">Manage enquiries and convert them to members</p>
@@ -21,18 +21,16 @@ const CrmPanel: React.FC<CrmPanelProps> = () => {
       </div>
 
       {/* Sub Tabs */}
-      <div className="crm-tabs" style={{ display: 'flex', gap: 15, marginBottom: 20, borderBottom: '1px solid var(--border-color)', paddingBottom: 10 }}>
+      <div className="crm-tabs flex gap-3.75 mb-5 [border-bottom:1px_solid_var(--border-color)] pb-2.5">
         <button 
           onClick={() => setActiveTab("dashboard")} 
-          className={activeTab === "dashboard" ? "btn-blue" : "btn-blue-outline"}
-          style={{ display: 'flex', alignItems: 'center', gap: 8, padding: "8px 16px" }}
+          className={`flex items-center gap-2 py-2 px-4 ${(activeTab === "dashboard" ? "btn-blue" : "btn-blue-outline")}`}
         >
           <LayoutDashboard size={18} /> Dashboard
         </button>
         <button 
           onClick={() => setActiveTab("leads")} 
-          className={activeTab === "leads" ? "btn-blue" : "btn-blue-outline"}
-          style={{ display: 'flex', alignItems: 'center', gap: 8, padding: "8px 16px" }}
+          className={`flex items-center gap-2 py-2 px-4 ${(activeTab === "leads" ? "btn-blue" : "btn-blue-outline")}`}
         >
           <Users size={18} /> Leads
         </button>
